@@ -1,0 +1,102 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { burstFrom } from "@/components/motion/petals";
+import { useStore } from "@/components/Store";
+import { Icon } from "@/components/Icon";
+import { bySlug, sizeLabel } from "@/lib/catalog";
+import { CURRENCIES, convert, money } from "@/lib/money";
+import { sizeFor } from "@/lib/sizing";
+
+export function BagDrawer() {
+  const { cart, bagOpen, setBagOpen, setQty, remove, subtotal, currency, count, active } = useStore();
+
+  useEffect(() => {
+    document.body.style.overflow = bagOpen ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setBagOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [bagOpen, setBagOpen]);
+
+  const threshold = CURRENCIES[currency].freeShip;
+  const local = convert(subtotal, currency);
+  const pct = Math.min(100, (local / threshold) * 100);
+  const gap = threshold - local;
+  const meter = useRef<HTMLDivElement>(null);
+  const wasShort = useRef<boolean | null>(null);
+  const unlocked = gap <= 0 && cart.length > 0;
+
+  // celebrate the moment free delivery unlocks, not every time the bag opens
+  useEffect(() => {
+    if (wasShort.current === true && unlocked && bagOpen) setTimeout(() => burstFrom(meter.current, { count: 22, power: 7, kinds: ["gold", "gold", "marigold"] }), 450);
+    wasShort.current = cart.length > 0 ? !unlocked : wasShort.current;
+  }, [unlocked, bagOpen, cart.length]);
+
+  return (
+    <div className={"w-bag" + (bagOpen ? " open" : "")} aria-hidden={!bagOpen}>
+      <div className="w-drawer-scrim" onClick={() => setBagOpen(false)} />
+      <aside className="w-bag-panel" role="dialog" aria-label="Your bag">
+        <div className="w-bag-head">
+          <h2>Your bag <span>{count}</span></h2>
+          <button className="w-ico" aria-label="Close bag" onClick={() => setBagOpen(false)}><Icon name="close" /></button>
+        </div>
+        {cart.length > 0 && (
+          <div className="w-bag-ship">
+            <p>{gap > 0 ? <>You are <b>{new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en", { style: "currency", currency, maximumFractionDigits: 0 }).format(gap)}</b> away from free {currency === "INR" ? "delivery" : "express shipping"}</> : <>Free {currency === "INR" ? "delivery" : "express shipping, duties paid"}</>}</p>
+            <div className={"w-bag-meter" + (unlocked ? " done" : "")} ref={meter}><i style={{ width: pct + "%" }} /></div>
+          </div>
+        )}
+        <div className="w-bag-list">
+          {cart.length === 0 && (
+            <div className="w-bag-empty">
+              <Icon name="bag" size={32} />
+              <p>Your bag is empty.</p>
+              <Link href="/collections/winter" className="btn btn-dark" onClick={() => setBagOpen(false)}>Shop the winter wardrobe</Link>
+            </div>
+          )}
+          {cart.map((c) => {
+            const p = bySlug(c.slug);
+            if (!p) return null;
+            const fit = active ? sizeFor(p, active.fit, active.heightIn) : null;
+            return (
+              <div key={c.key} className="w-bag-item">
+                <Link href={`/products/${p.slug}`} className="w-bag-img" onClick={() => setBagOpen(false)}><Image src={p.images[0]} alt="" fill sizes="96px" /></Link>
+                <div className="w-bag-info">
+                  <div className="w-bag-row"><b>{p.name}</b><span>{money(p.price * c.qty, currency)}</span></div>
+                  <p>{c.size ? sizeLabel(p.fit, c.size) : ""}{c.color ? ` · ${c.color}` : ""}{p.madeToOrder ? " · made to order" : ""}</p>
+                  {active && c.size && c.size !== "Free" && (
+                    fit === c.size
+                      ? <p className="w-bag-fit ok"><Icon name="check" size={14} stroke={2} /> Fits {active.name}</p>
+                      : <p className="w-bag-fit"><Icon name="ruler" size={14} /> {active.name} is {active.heightIn}″. {fit ? `Size ${sizeLabel(p.fit, fit)} fits better.` : "Check the size."}</p>
+                  )}
+                  <div className="w-bag-row">
+                    <div className="qty">
+                      <button aria-label="Fewer" onClick={() => setQty(c.key, c.qty - 1)}><Icon name="minus" size={14} /></button>
+                      <span>{c.qty}</span>
+                      <button aria-label="More" onClick={() => setQty(c.key, c.qty + 1)}><Icon name="plus" size={14} /></button>
+                    </div>
+                    <button className="w-bag-rm" onClick={() => remove(c.key)}>Remove</button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {cart.length > 0 && (
+          <div className="w-bag-foot">
+            <div className="w-bag-row total"><span>Subtotal</span><b>{money(subtotal, currency)}</b></div>
+            <p className="w-bag-note">{currency === "INR" ? "Inclusive of GST. UPI, cards and EMI at checkout." : `Final price in ${currency}: duties and taxes are included, nothing to pay at the door.`}</p>
+            <Link href="/checkout" className="btn btn-kumkum btn-block" onClick={() => setBagOpen(false)}>Checkout <Icon name="lock" size={16} /></Link>
+            <p className="w-bag-promise"><Icon name="refresh" size={16} /> Fit Promise: free exchange on any unused piece.</p>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}
+
+export function Toast() {
+  const { toast } = useStore();
+  return <div className={"toast" + (toast ? " on" : "")} role="status" aria-live="polite"><Icon name="check" size={16} stroke={2} />{toast}</div>;
+}
