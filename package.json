@@ -1,0 +1,23 @@
+{
+  "name": "r2s2-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "R2S2 - deity couture e-commerce: website + mobile app (prototype)",
+  "scripts": {
+    "dev": "next dev -p 3020",
+    "build": "next build",
+    "start": "next start -p 3020",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
