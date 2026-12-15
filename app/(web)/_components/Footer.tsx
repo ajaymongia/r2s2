@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { Mark, Wordmark } from "@/components/Logo";
+import { Mark } from "@/components/Logo";
 import { Icon } from "@/components/Icon";
-import { ZariBand } from "@/components/Ornament";
 
 export function Footer() {
   return (
     <footer className="w-foot">
-      <ZariBand id="foot-zari" className="w-foot-zari" tone="rgba(233,196,106,.55)" />
       <div className="w-foot-promise">
         <div><Icon name="ruler" /><b>Sized in inches</b><span>Base to head, crown excluded. No guessing at “No. 4”.</span></div>
         <div><Icon name="refresh" /><b>Fit Promise</b><span>Free exchange on unused pieces. Made-to-order pieces are remade.</span></div>
@@ -15,8 +13,7 @@ export function Footer() {
       </div>
       <div className="w-foot-main">
         <div className="w-foot-brand">
-          <Mark size={46} color="var(--gold-soft)" bg="var(--indigo-2)" />
-          <Wordmark />
+          <Mark size={132} plate />
           <p>Clothing for your Thakurji, made to measure in Vrindavan, Jaipur, Varanasi and Lucknow.</p>
           <Link href="/app" className="w-foot-app"><span><b>R2S2 app</b>Festival countdowns, your Thakurji’s wardrobe, shringar consults</span><Icon name="arrowRight" /></Link>
         </div>
@@ -25,8 +22,11 @@ export function Footer() {
           <Link href="/collections/laddu-gopal">Laddu Gopal</Link>
           <Link href="/collections/radha-krishna">Radha Krishna</Link>
           <Link href="/collections/devi">Mata Rani</Link>
-          <Link href="/collections/mukut">Mukut</Link>
-          <Link href="/collections/seva">Jhula and singhasan</Link>
+          <Link href="/collections/matching">Mandir matching sets</Link>
+          <Link href="/collections/jewellery">Jewellery</Link>
+          <Link href="/collections/mukut">Mukut and bansuri</Link>
+          <Link href="/collections/seva">Shayan and seva</Link>
+          <Link href="/collections/puja">Puja and decor</Link>
           <Link href="/collections/gifting">Gifting</Link>
         </div>
         <div className="w-foot-col">
@@ -35,7 +35,10 @@ export function Footer() {
           <Link href="/size-guide#fit-promise">Fit Promise and exchanges</Link>
           <Link href="/festivals">Order-by dates</Link>
           <Link href="/my-thakurji#orders">Track an order</Link>
-          <a href="#" aria-disabled>WhatsApp: +91 90000 00000</a>
+          <Link href="/info/shipping">Shipping and delivery</Link>
+          <Link href="/info/faq">FAQs</Link>
+          <Link href="/info/contact">Contact us</Link>
+          <Link href="/our-story">Our story</Link>
         </div>
         <div className="w-foot-col">
           <h4>Our ways</h4>
@@ -47,7 +50,8 @@ export function Footer() {
         </div>
       </div>
       <div className="w-foot-base">
-        <span>© 2026 R2S2. Prototype: sample products, prices and karigars. Photographs from Pexels, used under the Pexels licence.</span>
+        <span>© 2026 R2S2. Prototype: sample products, prices and karigars. Product images are AI-generated renders; other photographs are from Pexels, used under the Pexels licence.</span>
+        <span className="w-foot-legal"><Link href="/info/privacy">Privacy</Link><Link href="/info/terms">Terms</Link><Link href="/info/returns">Returns and exchanges</Link></span>
         <span>English · <span className="deva">हिन्दी</span></span>
       </div>
     </footer>

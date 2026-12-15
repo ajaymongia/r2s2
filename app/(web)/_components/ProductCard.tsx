@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
 import { fitRange, sizeLabel, type Product } from "@/lib/catalog";
@@ -10,10 +11,13 @@ import { sizeFor } from "@/lib/sizing";
 import { flyToBag } from "@/components/motion/fly";
 import { burstFrom } from "@/components/motion/petals";
 
+const QuickView = dynamic(() => import("./Shop").then((m) => m.QuickView), { ssr: false });
+
 export function ProductCard({ p, priority }: { p: Product; priority?: boolean }) {
   const { currency, wishlist, toggleWish, add, setBagOpen, notify, active, ready } = useStore();
   const [quick, setQuick] = useState(false);
   const [added, setAdded] = useState<string | null>(null);
+  const [qv, setQv] = useState(false);
   const media = useRef<HTMLDivElement>(null);
   const saved = wishlist.includes(p.slug);
   const fits = ready && active ? sizeFor(p, active.fit, active.heightIn) : null;
@@ -45,6 +49,7 @@ export function ProductCard({ p, priority }: { p: Product; priority?: boolean })
         <button className={"pc-wish" + (saved ? " on" : "")} aria-pressed={saved} aria-label={saved ? "Remove from saved" : "Save"} onClick={wish}>
           <Icon name="heart" size={18} fill={saved ? "currentColor" : "none"} />
         </button>
+        <button className="pc-qv" onClick={() => setQv(true)} aria-label={`Quick view: ${p.name}`}><Icon name="search" size={15} /> Quick view</button>
         {added && <span className="pc-added-flag pop-in"><Icon name="check" size={14} stroke={2.4} /> Added {sizeLabel(p.fit, added)}</span>}
         <div className={"pc-quick" + (quick ? " open" : "")}>
           {!quick ? (
@@ -84,6 +89,7 @@ export function ProductCard({ p, priority }: { p: Product; priority?: boolean })
           </div>
         )}
       </div>
+      {qv && <QuickView slug={p.slug} onClose={() => setQv(false)} />}
     </article>
   );
 }

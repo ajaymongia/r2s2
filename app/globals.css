@@ -1,8 +1,8 @@
 /* R2S2 · shared tokens. Website styles live in (web)/web.css, app styles in app/app.css */
 :root {
-  /* ---- Sindoor and Midnight · R2S2 design system ---- */
+  /* ---- R2S2 design system · oxblood #1C7C73 on ivory ---- */
   /* neutrals: warm off-white canvas, white surfaces, ink text */
-  --ivory: #F8F4EE;            /* canvas */
+  --ivory: #F6F1E9;            /* canvas */
   --paper: #FCFAF6;            /* raised canvas */
   --white: #FFFFFF;            /* surface */
   --sunk: #F1EBE2;             /* sunken surface, inputs at rest */
@@ -12,14 +12,14 @@
   --line: rgba(40, 28, 18, .10);
   --line-2: rgba(40, 28, 18, .18);
   /* brand */
-  --kumkum: #8A1C33;           /* signature: actions, selection */
-  --kumkum-2: #6D1427;
-  --kumkum-tint: #F7E8E8;
-  --indigo: #17213F;           /* midnight: depth, dark sections */
-  --indigo-2: #0D1429;
+  --kumkum: #1C7C73;           /* signature: actions, selection */
+  --kumkum-2: #135F58;
+  --kumkum-tint: #E2F0ED;
+  --indigo: #0F3B37;           /* midnight: depth, dark sections */
+  --indigo-2: #0A2826;
   --indigo-tint: #E8EAF3;
   --gold: #BE8E3C;             /* accent only: ornament, stars, highlights */
-  --gold-ink: #8A6420;
+  --gold-ink: #85612A;
   --gold-soft: #EEDCB3;
   --peacock: #0E6E60;          /* success */
   --peacock-tint: #E1F1EC;
@@ -39,7 +39,7 @@
   --sh-1: 0 1px 2px rgba(40, 24, 12, .06), 0 1px 1px rgba(40, 24, 12, .03);
   --sh-2: 0 6px 18px -8px rgba(40, 24, 12, .18), 0 2px 5px -2px rgba(40, 24, 12, .08);
   --sh-3: 0 28px 64px -24px rgba(30, 18, 10, .32), 0 10px 24px -12px rgba(30, 18, 10, .14);
-  --ring: 0 0 0 3px var(--ivory), 0 0 0 5px rgba(138, 28, 51, .45);
+  --ring: 0 0 0 3px var(--ivory), 0 0 0 5px rgba(28, 124, 115, .45);
   /* motion */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur: .22s;
@@ -135,3 +135,12 @@ input, select, textarea { font: inherit; color: inherit; }
   .rv [data-reveal], .rv [data-stagger] > * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .mq-track, .mandala, .diya-flame, .diya-glow, .foil { animation: none !important; }
 }
+
+/* Sans-serif across the site and app (logo keeps its Bodoni mark) */
+em, i, cite { font-style: normal; }
+
+/* ---------- Brand sans: Bricolage Grotesque headings, Hanken Grotesk text ---------- */
+:root { --display: var(--sans); }
+html[data-font="2"] { --sans: var(--font-hanken), system-ui, sans-serif; --display: var(--font-bricolage), system-ui, sans-serif; --display-ls: -.035em; --display-w: 500; }
+html[data-font]:not([data-font="0"]) :is(h1, h2, h3, .w-foot-mark span, .js-card b, .os-copy blockquote) { font-family: var(--display) !important; font-weight: var(--display-w) !important; letter-spacing: var(--display-ls) !important; }
+html[data-font]:not([data-font="0"]) .w-foot-mark span { font-weight: 600 !important; }

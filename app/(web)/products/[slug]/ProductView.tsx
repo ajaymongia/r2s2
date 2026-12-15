@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { rememberView } from "../../_components/Shop";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
@@ -27,6 +29,8 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
   const [err, setErr] = useState(false);
   const [sticky, setSticky] = useState(false);
   const atc = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  useEffect(() => { rememberView(p.slug); }, [p.slug]);
   const saved = wishlist.includes(p.slug);
   const fitsActive = ready && active ? sizeFor(p, active.fit, active.heightIn) : null;
 
@@ -58,6 +62,11 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
     burstFrom(e?.currentTarget, { count: 30, power: 10 });
     flyToBag(document.querySelector(".pdp-main"), p.images[img] ?? p.images[0]).then(() => setTimeout(() => setBagOpen(true), 160));
   };
+  const buyNow = () => {
+    if (!size) { setErr(true); document.getElementById("size-block")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    add(p.slug, size, color);
+    router.push("/checkout");
+  };
   const wish = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!saved) burstFrom(e.currentTarget, { count: 14, power: 6, spread: 1.4, kinds: ["heart", "heart", "rose"] });
     toggleWish(p.slug);
@@ -69,7 +78,7 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
   return (
     <>
       <section className="pdp">
-        <div className="pdp-gallery">
+        <div className={"pdp-gallery" + (p.images.length < 2 ? " single" : "")}>
           <div className="pdp-thumbs" role="tablist" aria-label="Photos">
             {p.images.map((src, k) => (
               <button key={src} role="tab" aria-selected={k === img} className={k === img ? "on" : ""} onClick={() => setImg(k)}>
@@ -157,6 +166,7 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
             <button className={"pdp-wish" + (saved ? " on" : "")} aria-pressed={saved} aria-label="Save" onClick={wish}>
               <Icon name="heart" size={20} fill={saved ? "currentColor" : "none"} />
             </button>
+            {!p.madeToOrder && <button className="btn btn-line pdp-buy" onClick={buyNow}>Buy now</button>}
           </div>
 
           <a href="#" className="pdp-wa" onClick={(e) => e.preventDefault()}>

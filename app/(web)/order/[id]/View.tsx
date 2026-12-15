@@ -20,7 +20,7 @@ export function OrderView({ o }: { o: Order }) {
     <div className="ord">
       <Celebrate id={o.id} />
       <div className="ord-head">
-        <span className="ord-seal" data-seal><Mandala className="ord-seal-m" /><span className="ord-seal-in"><Mark size={52} color="#E9C46A" bg="#5C0F1E" /></span></span>
+        <span className="ord-seal" data-seal><Mandala className="ord-seal-m" /><span className="ord-seal-in"><Mark size={60} plate /></span></span>
         <Flourish />
         <p className="eyebrow">Jai Shri Radhe</p>
         <h1>Thank you. Your order is placed.</h1>
@@ -67,7 +67,7 @@ export function OrderView({ o }: { o: Order }) {
 export function Missing({ id }: { id: string }) {
   return (
       <div className="co-empty">
-        <Mark size={48} color="var(--kumkum)" bg="var(--ivory)" />
+        <Mark size={72} />
         <h1>Order {id}</h1>
         <p className="lede">We could not find this order on this device. Orders placed from this browser show here; place a new order to see tracking.</p>
         <Link href="/collections/all" className="btn btn-dark">Continue shopping</Link>

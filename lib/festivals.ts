@@ -11,18 +11,18 @@ export interface Festival {
 }
 
 export const FESTIVALS: Festival[] = [
-  { slug: "gita-jayanti", name: "Gita Jayanti", hindi: "गीता जयंती", date: "2026-12-20", blurb: "Mokshada Ekadashi. Pitambar and a fresh mor mukut.", collection: "festive", img: "/img/kr-peacock.jpg", colour: "#D4A017" },
-  { slug: "makar-sankranti", name: "Makar Sankranti", hindi: "मकर संक्रांति", date: "2027-01-14", blurb: "Til-gud, kites and velvet for cold mornings.", collection: "winter", img: "/img/lg-red-2.jpg", colour: "#C2401F" },
-  { slug: "basant-panchami", name: "Basant Panchami", hindi: "बसंत पंचमी", date: "2027-02-11", blurb: "The first yellow of spring.", collection: "basant", img: "/img/lg-pitambar-2.jpg", colour: "#E2B33B" },
-  { slug: "mahashivratri", name: "Mahashivratri", hindi: "महाशिवरात्रि", date: "2027-03-06", blurb: "Rudraksha, bel-patra and chandan.", collection: "shivratri", img: "/img/sv-2.jpg", colour: "#5A6B7D" },
-  { slug: "holi", name: "Holi and Rangbhari", hindi: "होली", date: "2027-03-22", blurb: "Phool Bangla opens. Mulmul and flowers.", collection: "holi", img: "/img/kr-pink-flute.jpg", colour: "#D45C86" },
+  { slug: "gita-jayanti", name: "Gita Jayanti", hindi: "गीता जयंती", date: "2026-12-20", blurb: "Mokshada Ekadashi. Pitambar and a fresh mor mukut.", collection: "festive", img: "/img/p/mor-pankh-kundan-mukut.jpg", colour: "#D4A017" },
+  { slug: "makar-sankranti", name: "Makar Sankranti", hindi: "मकर संक्रांति", date: "2027-01-14", blurb: "Til-gud, kites and velvet for cold mornings.", collection: "winter", img: "/img/p/kambal-oon-poshak.jpg", colour: "#C2401F" },
+  { slug: "basant-panchami", name: "Basant Panchami", hindi: "बसंत पंचमी", date: "2027-02-11", blurb: "The first yellow of spring.", collection: "basant", img: "/img/p/rajkumar-zardozi-poshak.jpg", colour: "#E2B33B" },
+  { slug: "mahashivratri", name: "Mahashivratri", hindi: "महाशिवरात्रि", date: "2027-03-06", blurb: "Rudraksha, bel-patra and chandan.", collection: "shivratri", img: "/img/p/mahadev-rudra-shringar.jpg", colour: "#5A6B7D" },
+  { slug: "holi", name: "Holi and Rangbhari", hindi: "होली", date: "2027-03-22", blurb: "Phool Bangla opens. Mulmul and flowers.", collection: "holi", img: "/img/p/makhmal-moti-poshak.jpg", colour: "#D45C86" },
   { slug: "ram-navami", name: "Ram Navami", hindi: "राम नवमी", date: "2027-04-15", blurb: "Pitambar for the Raghukul.", collection: "festive", img: "/img/tm-ram.jpg", colour: "#D9701E" },
-  { slug: "chandan-yatra", name: "Akshaya Tritiya and Chandan Yatra", hindi: "चंदन यात्रा", date: "2027-05-09", blurb: "White chikan and chandan for the heat.", collection: "holi", img: "/img/rk-white.jpg", colour: "#CDBB98" },
-  { slug: "hariyali-teej", name: "Hariyali Teej and Jhulan", hindi: "हरियाली तीज", date: "2027-08-04", blurb: "Leheriya, gota and the swing.", collection: "teej", img: "/img/rk-swing.jpg", colour: "#3E7D3A" },
-  { slug: "janmashtami", name: "Janmashtami", hindi: "जन्माष्टमी", date: "2027-08-25", blurb: "Our biggest night. Pre-orders open in June.", collection: "janmashtami", img: "/img/kr-night-1.jpg", colour: "#1D2C5E" },
-  { slug: "radhashtami", name: "Radhashtami", hindi: "राधाष्टमी", date: "2027-09-08", blurb: "Radha Rani's day. Lehenga and odhni.", collection: "radha-krishna", img: "/img/rk-blue.jpg", colour: "#C2477A" },
-  { slug: "sharad-navratri", name: "Sharad Navratri", hindi: "शारदीय नवरात्रि", date: "2027-09-30", blurb: "Nine days of Mata Rani's shringar.", collection: "navratri", img: "/img/dv-1.jpg", colour: "#B0192B" },
-  { slug: "diwali", name: "Diwali and Annakut", hindi: "दीपावली", date: "2027-10-29", blurb: "Gold tissue and kundan.", collection: "diwali", img: "/img/rk-gold.jpg", colour: "#C99632" },
+  { slug: "chandan-yatra", name: "Akshaya Tritiya and Chandan Yatra", hindi: "चंदन यात्रा", date: "2027-05-09", blurb: "White chikan and chandan for the heat.", collection: "holi", img: "/img/p/yugal-shishir-oon-set.jpg", colour: "#CDBB98" },
+  { slug: "hariyali-teej", name: "Hariyali Teej and Jhulan", hindi: "हरियाली तीज", date: "2027-08-04", blurb: "Leheriya, gota and the swing.", collection: "teej", img: "/img/p/makhmal-aasan.jpg", colour: "#3E7D3A" },
+  { slug: "janmashtami", name: "Janmashtami", hindi: "जन्माष्टमी", date: "2027-08-25", blurb: "Our biggest night. Pre-orders open in June.", collection: "janmashtami", img: "/img/p/shyam-dhoti-patka.jpg", colour: "#1D2C5E" },
+  { slug: "radhashtami", name: "Radhashtami", hindi: "राधाष्टमी", date: "2027-09-08", blurb: "Radha Rani's day. Lehenga and odhni.", collection: "radha-krishna", img: "/img/p/yugal-rajsi-tissue-set.jpg", colour: "#C2477A" },
+  { slug: "sharad-navratri", name: "Sharad Navratri", hindi: "शारदीय नवरात्रि", date: "2027-09-30", blurb: "Nine days of Mata Rani's shringar.", collection: "navratri", img: "/img/p/devi-banarasi-tissue-lehenga.jpg", colour: "#B0192B" },
+  { slug: "diwali", name: "Diwali and Annakut", hindi: "दीपावली", date: "2027-10-29", blurb: "Gold tissue and kundan.", collection: "diwali", img: "/img/p/yugal-rajsi-tissue-set.jpg", colour: "#C99632" },
 ];
 
 export const ORDER_BY_DAYS = { india: 5, abroad: 14 } as const;

@@ -2,12 +2,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PRODUCTS, bySlug, deityName, type Product } from "@/lib/catalog";
+import { PRODUCTS, bySlug, deityName, type Product, CATEGORIES } from "@/lib/catalog";
 import { POSTS, REVIEWS } from "@/lib/community";
 import { upcoming } from "@/lib/festivals";
 import { Icon } from "@/components/Icon";
 import { ProductView } from "./ProductView";
 import { Reviews } from "./Reviews";
+import { RecentlyViewed } from "../../_components/Shop";
 import { ProductCard } from "../../_components/ProductCard";
 import { Rail } from "../../_components/Rail";
 
@@ -40,13 +41,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <nav className="crumbs pdp-crumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span>/</span>
         <Link href={`/collections/${d0}`}>{deityName(d0)}</Link><span>/</span>
-        <Link href={`/collections/${p.category}`}>{p.category === "yugal" ? "Yugal sets" : p.category[0].toUpperCase() + p.category.slice(1)}</Link><span>/</span>
+        <Link href={`/collections/${p.category}`}>{CATEGORIES.find((c) => c.id === p.category)?.name}</Link><span>/</span>
         <span aria-current="page">{p.name}</span>
       </nav>
       <ProductView p={p} festivals={fest} />
 
       <section className="making">
-        <div className="making-img"><Image src={p.karigar.craft.includes("zari") ? "/img/cr-karigar.jpg" : p.category === "mukut" || p.category === "shringar" ? "/img/jw-gold.jpg" : "/img/cr-hands.jpg"} alt="" fill sizes="(max-width: 900px) 100vw, 40vw" /></div>
+        <div className="making-img"><Image src={p.karigar.craft.includes("zari") ? "/img/cr-yellow.jpg" : p.category !== "poshak" && p.category !== "matching" ? "/img/cr-hands.jpg" : "/img/cr-hands.jpg"} alt="" fill sizes="(max-width: 900px) 100vw, 40vw" /></div>
         <div className="making-copy">
           <p className="eyebrow">The karigar card</p>
           <h2>{p.karigar.workshop}, {p.karigar.place.split(",")[0]}</h2>
@@ -86,6 +87,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       )}
+
+      <RecentlyViewed exclude={p.slug} />
 
       {more.length > 0 && (
         <section className="sec">

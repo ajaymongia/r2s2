@@ -18,6 +18,7 @@ interface State {
   orders: PlacedOrder[];
   onboarded: boolean;
   reminders: { festivals: boolean; weekly: boolean; season: boolean };
+  user?: { name: string; phone: string };
 }
 
 const DEFAULT: State = {
@@ -43,6 +44,8 @@ interface Ctx extends State {
   addOrder: (o: PlacedOrder) => void;
   setOnboarded: (v: boolean) => void;
   setReminder: (k: keyof State["reminders"], v: boolean) => void;
+  signIn: (u: { name: string; phone: string }) => void;
+  signOut: () => void;
   bagOpen: boolean;
   setBagOpen: (v: boolean) => void;
   toast: string | null;
@@ -117,6 +120,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addOrder: (o) => setS((p) => ({ ...p, orders: [o, ...p.orders] })),
       setOnboarded: (onboarded) => setS((p) => ({ ...p, onboarded })),
       setReminder: (k, v) => setS((p) => ({ ...p, reminders: { ...p.reminders, [k]: v } })),
+      signIn: (user) => setS((p) => ({ ...p, user })),
+      signOut: () => setS((p) => ({ ...p, user: undefined })),
     };
   }, [s, ready, bagOpen, toast, notify, add]);
 

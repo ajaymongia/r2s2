@@ -26,7 +26,7 @@ export default function SizeGuide() {
 
       <section className="sg-tool">
         <div className="sg-tool-img">
-          <Image src="/img/lg-pitambar-3.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 35vw" />
+          <Image src="/img/p/rajkumar-zardozi-poshak.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 35vw" />
           <span className="sg-tool-cap">Not sure? Send a photo with a ruler on WhatsApp and a stylist confirms the size in about 15 minutes.</span>
         </div>
         <div className="sg-tool-body">

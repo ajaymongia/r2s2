@@ -66,7 +66,7 @@ export function AppOrderView({ o }: { o: Order }) {
 export function Missing({ id }: { id: string }) {
   return (
       <div className="m-page m-order-miss">
-        <Mark size={52} color="var(--kumkum)" bg="#FFFBF5" />
+        <Mark size={80} />
         <b>Order {id}</b>
         <p>We could not find this order on this device.</p>
         <Link href="/app" className="m-btn primary">Back to Aaj</Link>

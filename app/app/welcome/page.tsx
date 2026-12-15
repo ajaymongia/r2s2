@@ -18,15 +18,14 @@ export default function Welcome() {
   return (
     <div className="m-welcome">
       <div className={"m-welcome-bg" + (step > 0 ? " dim" : "")}>
-        <Image src="/img/kr-night-1.jpg" alt="" fill sizes="430px" priority />
+        <Image src="/img/p/shyam-dhoti-patka.jpg" alt="" fill sizes="430px" priority />
       </div>
       <div className="m-welcome-dots" aria-hidden>{[0, 1, 2].map((k) => <i key={k} className={k === step ? "on" : ""} />)}</div>
       {step < 2 && <button className="m-welcome-skip" onClick={done}>{t("Skip", "छोड़ें")}</button>}
 
       {step === 0 && (
         <div className="m-welcome-in">
-          <Mark size={72} color="var(--gold-soft)" bg="#0B1A2C" />
-          <p className="deva m-welcome-tag">राधा रानी · श्याम सुन्दर</p>
+          <Mark size={120} plate />
           <h1>{t("Dress your Thakurji the way you would dress family.", "अपने ठाकुर जी को परिवार की तरह सजाएँ।")}</h1>
           <p>{t("Poshak, mukut and shringar made by hand in Vrindavan, Jaipur and Bareilly. Sized in inches, so it fits the first time.", "वृंदावन, जयपुर और बरेली में हाथ से बनी पोशाक, मुकुट और श्रृंगार।")}</p>
           <div className="m-welcome-lang">

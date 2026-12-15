@@ -7,7 +7,7 @@ import { useStore } from "@/components/Store";
 import { money } from "@/lib/money";
 import type { Product } from "@/lib/catalog";
 
-const POPULAR = ["Velvet", "Mor mukut", "Radha Krishna", "Navratri", "Pitambar", "Jhula", "Chikankari"];
+const POPULAR = ["Woollen", "Velvet", "Mor mukut", "Kangan", "Radha Krishna", "Navratri", "Razai"];
 
 export function SearchPanel({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");

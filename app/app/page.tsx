@@ -14,21 +14,21 @@ import { Avatar, MCard, Sheet, ThakurjiForm, fitsThakurji, useT, device } from "
 
 /* Weekday colours as many homes follow them. Sampradayas differ, so this is a suggestion. */
 const WEEK = [
-  { en: "Sun", hi: "रवि", colour: "Gulabi", hex: "#D45C86", seated: "saptahik-nitya-set", standing: "phool-bangla-poshak", devi: "mata-rani-banarasi-lehenga" },
-  { en: "Mon", hi: "सोम", colour: "Shwet", hex: "#EFE8D8", seated: "saptahik-nitya-set", standing: "yugal-shwet-chandan-set", devi: "devi-solah-shringar" },
-  { en: "Tue", hi: "मंगल", colour: "Laal", hex: "#B0192B", seated: "shishir-velvet-poshak", standing: "yugal-kumkum-set", devi: "navratri-gota-chunari" },
-  { en: "Wed", hi: "बुध", colour: "Hara", hex: "#3E7D3A", seated: "shishir-velvet-poshak", standing: "yugal-haryali-teej-set", devi: "mata-rani-banarasi-lehenga" },
-  { en: "Thu", hi: "गुरु", colour: "Peela", hex: "#E2B33B", seated: "pitambar-zari-poshak", standing: "shyam-pitambari-jama", devi: "navratri-gota-chunari" },
-  { en: "Fri", hi: "शुक्र", colour: "Aasmani", hex: "#7FA7D3", seated: "saptahik-nitya-set", standing: "yugal-neelambari-set", devi: "devi-solah-shringar" },
-  { en: "Sat", hi: "शनि", colour: "Neela", hex: "#1D2C5E", seated: "shishir-velvet-poshak", standing: "neelambar-mukaish-poshak", devi: "mata-rani-banarasi-lehenga" },
+  { en: "Sun", hi: "रवि", colour: "Gulabi", hex: "#D45C86", seated: "gota-phool-poshak", standing: "kishori-lehenga", devi: "devi-chanderi-lehenga" },
+  { en: "Mon", hi: "सोम", colour: "Shwet", hex: "#EFE8D8", seated: "rajkumar-zardozi-poshak", standing: "yugal-rajsi-tissue-set", devi: "devi-chanderi-lehenga" },
+  { en: "Tue", hi: "मंगल", colour: "Laal", hex: "#B0192B", seated: "gota-phool-poshak", standing: "yugal-makhmal-set", devi: "devi-banarasi-tissue-lehenga" },
+  { en: "Wed", hi: "बुध", colour: "Hara", hex: "#3E7D3A", seated: "makhmal-moti-poshak", standing: "yugal-shishir-oon-set", devi: "gota-lehenga-patka" },
+  { en: "Thu", hi: "गुरु", colour: "Peela", hex: "#E2B33B", seated: "kambal-oon-poshak", standing: "shyam-dhoti-patka", devi: "devi-banarasi-tissue-lehenga" },
+  { en: "Fri", hi: "शुक्र", colour: "Aasmani", hex: "#7FA7D3", seated: "grishma-mulmul-jhabla", standing: "yugal-grishma-cotton-set", devi: "devi-makhmal-poshak" },
+  { en: "Sat", hi: "शनि", colour: "Neela", hex: "#1D2C5E", seated: "grishma-mulmul-jhabla", standing: "yugal-grishma-cotton-set", devi: "devi-makhmal-poshak" },
 ] as const;
 
 const STORIES = [
-  { id: "aaj", label: "Aaj", img: "/img/lg-red-2.jpg", title: "Today’s shringar", text: "Sindoor velvet and a kundan mor mukut for a cold Monday in Vrindavan.", href: "/app/p/shishir-velvet-poshak", cta: "Shop this look" },
-  { id: "gita", label: "Gita Jayanti", img: "/img/kr-peacock.jpg", title: "Gita Jayanti, 20 Dec", text: "Pitambar and a fresh mor mukut. Order by 15 December for delivery in India.", href: "/app/shop?c=festive", cta: "See the edit" },
-  { id: "new", label: "New", img: "/img/lg-red-1.jpg", title: "Shishir is here", text: "Velvet with a wool-felt lining. Light enough for summer-weight idols, warm enough for December.", href: "/app/shop?c=winter", cta: "Shop winter" },
+  { id: "aaj", label: "Aaj", img: "/img/p/kambal-oon-poshak.jpg", title: "Today’s shringar", text: "Hand-knitted wool and a kundan mor mukut for a cold morning in Vrindavan.", href: "/app/p/kambal-oon-poshak", cta: "Shop this look" },
+  { id: "gita", label: "Gita Jayanti", img: "/img/p/mor-pankh-kundan-mukut.jpg", title: "Gita Jayanti, 20 Dec", text: "Pitambar and a fresh mor mukut. Order by 15 December for delivery in India.", href: "/app/shop?c=festive", cta: "See the edit" },
+  { id: "new", label: "New", img: "/img/p/makhmal-moti-poshak.jpg", title: "Winter is here", text: "Wool, velvet and razai sets, sized in inches for every Thakurji.", href: "/app/shop?c=winter", cta: "Shop winter" },
   { id: "karigar", label: "Karigar", img: "/img/cr-karigar.jpg", title: "Meet Rafiq bhai", text: "Third-generation zardozi in Bareilly. Every Utsav poshak passes through his frame.", href: "/app/darshan", cta: "Watch him work" },
-  { id: "consult", label: "Live", img: "/img/rk-temple.jpg", title: "Ask a sevak", text: "Unsure of a size or a festival look? A 15-minute video call with our Vrindavan team, free.", href: "/app?consult=1", cta: "Book a call" },
+  { id: "consult", label: "Live", img: "/img/p/yugal-shishir-oon-set.jpg", title: "Ask a sevak", text: "Unsure of a size or a festival look? A 15-minute video call with our Vrindavan team, free.", href: "/app?consult=1", cta: "Book a call" },
 ];
 
 const NOTES = [
@@ -146,7 +146,7 @@ export default function Aaj() {
       </section>
 
       <button className="m-consult" onClick={() => setConsult(true)}>
-        <span className="m-consult-img"><Image src="/img/rk-temple.jpg" alt="" fill sizes="80px" /></span>
+        <span className="m-consult-img"><Image src="/img/p/yugal-shishir-oon-set.jpg" alt="" fill sizes="80px" /></span>
         <span className="m-consult-copy"><b>{t("Ask a sevak", "सेवक से पूछें")}</b><span>{t("Free 15-minute video call for sizing and festival looks.", "नाप और उत्सव के लिए मुफ़्त वीडियो कॉल।")}</span></span>
         <span className="m-consult-go"><Icon name="video" size={20} /></span>
       </button>

@@ -1,43 +1,17 @@
-/* Darpan monogram (logo route B): R and S mirrored, as Radha Rani and Shyam Sundar reflect each other. */
-const BF = "var(--font-bodoni), 'Bodoni Moda', serif";
-
-function T({ ch, x, y, fs, mir, it, ko }: { ch: string; x: number; y: number; fs: number; mir?: boolean; it?: boolean; ko?: string }) {
-  return (
-    <text
-      x={mir ? -x : x}
-      y={y}
-      fontFamily={BF}
-      fontWeight={500}
-      fontSize={fs}
-      fontStyle={it ? "italic" : undefined}
-      transform={mir ? "scale(-1 1)" : undefined}
-      textAnchor="middle"
-      style={ko ? { stroke: ko, strokeWidth: 5, paintOrder: "stroke", strokeLinejoin: "round" } : undefined}
-    >
-      {ch}
-    </text>
-  );
-}
-
-export function Mark({ size = 40, color = "currentColor", bg = "var(--mark-bg, #F7F2EA)", className }: { size?: number; color?: string; bg?: string; className?: string }) {
-  return (
-    <svg viewBox="-88 -82 176 196" width={size} height={(size * 196) / 176} className={className} role="img" aria-label="R2S2">
-      <g fill={color}>
-        <T ch="R" x={-30} y={104} fs={130} mir />
-        <T ch="R" x={30} y={104} fs={130} />
-        <T ch="S" x={-13} y={10} fs={98} mir it ko={bg} />
-        <T ch="S" x={13} y={10} fs={98} it ko={bg} />
-        <circle cy={-70} r={3.4} />
-      </g>
-    </svg>
-  );
+import Image from "next/image";
+/** The R2S2 emblem: peacock-feather chakra, bansuri and lotus, with राधा राधा श्याम श्याम.
+ *  On dark surfaces pass `plate` so it sits on an ivory disc and the navy tagline stays legible. */
+export function Mark({ size = 40, className, plate }: { size?: number; color?: string; bg?: string; className?: string; plate?: boolean }) {
+  const h = Math.round((size * 1264) / 1238);
+  const img = <Image src={size > 120 ? "/brand/r2s2-logo.png" : "/brand/r2s2-logo-sm.png"} width={size} height={h} alt="R2S2, Radha Radha Shyam Shyam" className={plate ? undefined : className} priority={size >= 56} />;
+  return plate ? <span className={"logo-plate " + (className ?? "")}>{img}</span> : img;
 }
 
 export function Wordmark({ className, tagline = true }: { className?: string; tagline?: boolean }) {
   return (
     <span className={"wordmark " + (className ?? "")}>
       <span className="wm-name">R2S2</span>
-      {tagline && <span className="wm-tag">राधा रानी · श्याम सुन्दर</span>}
+      {tagline && <span className="wm-tag">राधा राधा श्याम श्याम</span>}
     </span>
   );
 }

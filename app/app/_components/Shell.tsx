@@ -43,7 +43,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="m-stage">
       <aside className="m-aside">
         <Link href="/" className="m-aside-back"><Icon name="arrowLeft" size={16} /> Website</Link>
-        <Mark size={54} color="var(--gold-soft)" bg="#0B1A2C" />
+        <Mark size={84} plate />
         <h1>The R2S2 app</h1>
         <p>For the daily seva, not just the shopping. Built mobile-first for the homes that dress their Thakurji every morning.</p>
         <ul>
@@ -65,7 +65,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </span>
         </div>
         <div className={"m-screen" + (dark ? " dark" : "") + (hideTabs ? " no-tabs" : "")} id="m-screen">
-          {ready ? children : <div className="m-splash"><Mark size={56} color="var(--kumkum)" bg="#FFFBF5" /></div>}
+          {ready ? children : <div className="m-splash"><Mark size={96} /></div>}
         </div>
         {!hideTabs && (
           <nav className={"m-tabs" + (dark ? " dark" : "")} aria-label="App">

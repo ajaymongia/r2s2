@@ -60,7 +60,7 @@ export default function Checkout() {
   if (s.ready && s.cart.length === 0 && !busy) {
     return (
       <div className="co-empty">
-        <Mark size={48} color="var(--kumkum)" bg="var(--ivory)" />
+        <Mark size={72} />
         <h1>Your bag is empty</h1>
         <p className="lede">Start with the winter wardrobe, or measure your Thakurji first.</p>
         <div><Link href="/collections/winter" className="btn btn-dark">Shop winter</Link> <Link href="/size-guide" className="btn btn-line">Measure</Link></div>
