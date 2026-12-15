@@ -89,7 +89,7 @@ export function PView({ slug }: { slug: string }) {
         </div>
         <h1>{p.name}</h1>
         <p className="m-pdp-hi deva">{p.hindi}</p>
-        <div className="m-pdp-price"><b>{money(p.price, s.currency)}</b><span>{india ? t("incl. GST · or 3 × " + money(Math.ceil(p.price / 3), "INR") + " with UPI EMI", "GST सहित") : t("Duties and shipping included", "शुल्क सहित")}</span></div>
+        <div className="m-pdp-price"><b>{money(p.price, s.currency)}</b><span>{india ? t("Inclusive of GST", "GST सहित") : t("Duties and shipping included", "शुल्क सहित")}</span></div>
         <p className="m-pdp-tag">{p.tagline}</p>
 
         {p.fit !== "free" && (

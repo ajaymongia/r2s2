@@ -53,7 +53,6 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
   const days = currency === "INR" ? (p.madeToOrder ? 14 : 4) : p.madeToOrder ? 18 : 8;
   const eta = new Date(Date.now() + days * DAY);
   const fest = festivals.find((f) => new Date(f.date + "T00:00:00").getTime() >= eta.getTime() - DAY);
-  const emi = Math.ceil(p.price / 3);
 
   const addToBag = (e?: React.MouseEvent<HTMLButtonElement>) => {
     if (!size) { setErr(true); document.getElementById("size-block")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
@@ -112,7 +111,7 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
           </a>
           <div className="pdp-price">
             <b>{money(p.price, currency)}</b>
-            <span>{currency === "INR" ? <>Inclusive of GST · or 3 × {money(emi)} with UPI EMI</> : <>Duties and taxes paid · nothing due at the door</>}</span>
+            <span>{currency === "INR" ? <>Inclusive of GST</> : <>Duties and taxes paid · nothing due at the door</>}</span>
           </div>
           <p className="pdp-tag">{p.tagline}.</p>
 

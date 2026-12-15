@@ -71,7 +71,6 @@ export default function Checkout() {
   const PAYS: { id: Pay; t: string; d: string; icon: string; off?: string }[] = [
     { id: "upi", t: "UPI", d: "Any UPI app. Approve on your phone.", icon: "upi" },
     { id: "card", t: "Credit or debit card", d: india ? "Visa, Mastercard, RuPay, Amex" : "Visa, Mastercard, Amex. Charged in " + cur, icon: "card" },
-    { id: "emi", t: "EMI", d: `3 or 6 months. From ${money(Math.ceil(total / 3), cur)} a month.`, icon: "calendar" },
     { id: "netbanking", t: "Net banking", d: "All major Indian banks", icon: "bank", off: india ? undefined : "India only" },
     { id: "cod", t: "Pay on delivery", d: "₹49 handling. Prepaid orders are dispatched first.", icon: "cash", off: !india ? "India only" : hasCustom ? "Not for made-to-order pieces" : undefined },
   ];
@@ -145,7 +144,8 @@ export default function Checkout() {
         <h2>Your order</h2>
         <ul>
           {s.cart.map((c) => {
-            const p = bySlug(c.slug)!;
+            const p = bySlug(c.slug);
+            if (!p) return null;
             return (
               <li key={c.key}>
                 <span className="co-sum-img"><Image src={p.images[0]} alt="" fill sizes="64px" /><i>{c.qty}</i></span>

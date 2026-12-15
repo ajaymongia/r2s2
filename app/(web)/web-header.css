@@ -178,3 +178,89 @@
   .w .bi { padding: 56px var(--pad) 48px; }
   .w .bi-body p { font-size: 15.5px; }
 }
+
+/* Home banner carousel: full-width banners that slide right to left */
+.bh { position: relative; overflow: hidden; background: #EFE4D2; user-select: none; }
+.bh-view { position: relative; aspect-ratio: 2000 / 857; max-height: calc(100svh - 160px); min-height: 160px; overflow: hidden; touch-action: pan-y; }
+.bh-track { --drag: 0px; display: flex; height: 100%; transform: translate3d(calc(var(--i) * -100% + var(--drag)), 0, 0); transition: transform 1.05s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
+.bh-track.no-anim, .bh-track.no-anim .bh-slide img { transition: none !important; animation: none !important; }
+.bh-slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; display: block; -webkit-user-drag: none; }
+.bh-slide img { object-fit: cover; object-position: center; transform-origin: 70% 50%; }
+.bh-slide.on img { animation: bhZoom 6.5s cubic-bezier(.2, .6, .3, 1) both; }
+@keyframes bhZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+
+.bh-arrow { position: absolute; top: 50%; z-index: 2; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(30, 24, 16, .12); background: rgba(255, 253, 249, .88); color: var(--rh-ink, #1E2A2A); cursor: pointer; opacity: 0; transition: opacity .3s, background-color .2s, transform .2s; }
+.bh-arrow.prev { left: 24px; }
+.bh-arrow.next { right: 24px; }
+.bh:hover .bh-arrow, .bh-arrow:focus-visible { opacity: 1; }
+.bh-arrow:hover { background: #fff; }
+.bh-arrow:active { transform: scale(.94); }
+
+.bh-dots { position: absolute; left: 50%; bottom: 20px; z-index: 2; transform: translateX(-50%); display: flex; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(255, 253, 249, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.bh-dots button { position: relative; width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: rgba(30, 42, 42, .2); overflow: hidden; cursor: pointer; transition: width .3s var(--ease); }
+.bh-dots button.on { width: 48px; }
+.bh-dots button i { position: absolute; inset: 0; background: var(--kumkum); transform: scaleX(0); transform-origin: left; }
+.bh-dots button.on i { animation: bhFill linear both; }
+.bh.paused .bh-dots button.on i { animation-play-state: paused; }
+@keyframes bhFill { to { transform: scaleX(1); } }
+.bh-dots button::before { content: ""; position: absolute; inset: -10px -2px; }
+
+@media (max-width: 700px) {
+  .bh-view { max-height: none; }
+  .bh-arrow { display: none; }
+  .bh-dots { bottom: 8px; padding: 6px 8px; gap: 6px; }
+  .bh-dots button { width: 18px; height: 3px; }
+  .bh-dots button.on { width: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bh-track { transition-duration: .01s; }
+  .bh-slide.on img { animation: none; }
+}
+.rh-msg span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+@media (min-width: 961px) and (max-width: 1120px) {
+  .rh-nav { gap: 0; }
+  .rh-nav-a { padding: 0 9px; font-size: 12.5px; letter-spacing: .04em; }
+  .rh-nav-a::after { left: 9px; right: 9px; }
+}
+
+/* Readable text on dark backgrounds (winter band, footer): secondary text at 80%+, nothing below ~4.5:1 */
+.wb .pc-hindi, .wb .pc-rate { color: rgba(237, 230, 218, .82); }
+.wb .pc-emi { color: rgba(237, 230, 218, .78); }
+.wb .pc-meta { color: rgba(237, 230, 218, .82); }
+.wb .pc-chips button { border-color: rgba(237, 230, 218, .42); }
+.wb .pc-chips .more { color: rgba(237, 230, 218, .82); border-color: rgba(237, 230, 218, .42); }
+.wb .wb-side p { color: rgba(237, 230, 218, .86); }
+.w .w-foot-col a, .w .w-foot-col span, .w .w-foot-col p { color: rgba(247, 242, 234, .86); }
+.w .w-foot-col a:hover { color: #fff; }
+.w .w-foot-base, .w .w-foot-base span, .w .w-foot-base a, .w .w-foot-legal, .w .w-foot-legal a { color: rgba(247, 242, 234, .78); opacity: 1; }
+.w .w-foot-base a:hover, .w .w-foot-legal a:hover { color: #fff; }
+
+/* Decorative chakras hug the browser edge, not the content column.
+   (100% - 100vw) / 2 is the gap between the centred section and the window edge. */
+.w { overflow-x: clip; }
+.w .sec-deity, .w .uc { overflow: visible; }
+.w .chakra-tr { right: calc((100% - 100vw) / 2 - 200px); }
+.w .chakra-bl { left: calc((100% - 100vw) / 2 - 210px); }
+@media (max-width: 700px) {
+  .w .chakra-tr { right: calc((100% - 100vw) / 2 - 120px); }
+  .w .chakra-bl { left: calc((100% - 100vw) / 2 - 120px); }
+}
+
+/* Phones: product cards show image, name and price only; sizes are chosen on the product page */
+@media (max-width: 700px) { .w .pc-chips { display: none; } }
+
+/* "Measure your Thakurji" card in collection grids: solid brand teal, readable label and button */
+.w .col-editorial { background: #0F2D2A !important; color: #FBF6EC; }
+.w .col-editorial svg { color: #E2C48A; }
+.w .col-editorial .eyebrow { color: #E2C48A; opacity: 1; }
+.w .col-editorial b { color: #FBF6EC; }
+.w .col-editorial .link-arrow { background: #E2C48A; color: #10302C; border: 0; opacity: 1; }
+.w .col-editorial .link-arrow svg { color: #10302C; }
+.w .col-editorial:hover .link-arrow { background: #F0D7A4; }
+
+/* Phones: portrait banners (1599 x 2000) */
+@media (max-width: 700px) {
+  .bh-view { aspect-ratio: 1599 / 2000; max-height: none; }
+  .bh-slide img { object-position: center top; }
+  .bh-dots { bottom: 12px; }
+}

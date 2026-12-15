@@ -7,7 +7,7 @@ import { CountUp } from "@/components/motion/Motion";
 import { DEITIES, PRODUCTS, bySlug, type Product } from "@/lib/catalog";
 import { REVIEWS } from "@/lib/community";
 import { festivalInfo, fmtDate, upcoming } from "@/lib/festivals";
-import { Hero, type Slide } from "./_components/Hero";
+import { BannerHero, type Banner } from "./_components/BannerHero";
 import { OptIn } from "./_components/OptIn";
 import { HomeEdit, PoshakEdit, ShringarExplorer, WinterBand } from "./_components/Live";
 import { RecentlyViewed } from "./_components/Shop";
@@ -17,36 +17,22 @@ export const revalidate = 3600;
 export default function Home() {
   const now = new Date();
   const fests = upcoming(now).slice(0, 7).map((f) => ({ f, i: festivalInfo(f, now) }));
-  const basant = fests.find((x) => x.f.slug === "basant-panchami");
   const next = fests.find((x) => x.i.indiaOpen) ?? fests[0];
 
-  const slides: Slide[] = [
-    {
-      eyebrow: "Winter · The woollen and velvet wardrobe", title: "Dressed for the first frost",
-      body: "Hand-knitted wool, emerald velvet and razai sets for the cold months, with a mulmul layer so velvet never touches the murti. Sized by inches, 2″ to 12″.",
-      cta: { label: "Shop the winter wardrobe", href: "/collections/winter" }, alt: { label: "Razai sets", href: "/products/shishir-razai-set" },
-      imgs: ["/img/p/kambal-oon-poshak.jpg", "/img/p/makhmal-moti-poshak.jpg"], pos: "50% 40%", tone: "kumkum", note: "In stock pieces leave our Vrindavan studio within 48 hours", caption: "Kambal Oon Poshak, size 4, Haldi",
-    },
-    {
-      eyebrow: "Radha Rani and Shyam Sundar", title: "Two outfits, cut from one bolt",
-      body: "So the pair truly matches. Velvet, tissue, wool and summer cotton for standing pairs from 6″ to 24″, and mandir matching sets for every Thakurji at home.",
-      cta: { label: "Shop Radha Krishna", href: "/collections/radha-krishna" }, alt: { label: "Mandir matching sets", href: "/collections/matching" },
-      imgs: ["/img/p/yugal-rajsi-tissue-set.jpg", "/img/p/mandir-ek-rang-set.jpg"], pos: "50% 30%", tone: "indigo", note: "Made-to-order sets: size check on WhatsApp before we cut", caption: "Yugal Rajsi Tissue Set, 12″ pair",
-    },
-    {
-      eyebrow: "Basant Panchami · The festival edit", title: "Marigold, cut into flowers",
-      body: "Gota-patti flowers cut and stitched by hand in Jaipur, on marigold silk with a pink border.",
-      cta: { label: "Shop the Basant edit", href: "/collections/basant" }, alt: { label: "Festival calendar", href: "/festivals" },
-      imgs: ["/img/p/gota-phool-poshak.jpg", "/img/p/pagdi-kalangi-set.jpg"], pos: "50% 35%", tone: "haldi",
-      note: basant ? `Basant Panchami ${fmtDate(basant.i.date)}. Order by ${fmtDate(basant.i.orderIndia)} in India, ${fmtDate(basant.i.orderAbroad)} abroad` : "Festival edits are live", caption: "Gota Phool Poshak, size 4",
-    },
+  const banners: Banner[] = [
+    { src: "/img/banners/laddu-gopal-divine-poshak.webp", mobileSrc: "/img/banners/laddu-gopal-divine-poshak-m.webp", href: "/collections/laddu-gopal", label: "Divine Poshak for Laddu Gopal",
+      alt: "Handcrafted for Laddu Gopal: Divine Poshak in festive gota-patti and soft mulmul. Shop the collection." },
+    { src: "/img/banners/mata-rani-royal-poshak.webp", mobileSrc: "/img/banners/mata-rani-royal-poshak-m.webp", href: "/collections/devi", label: "Royal Poshak for Mata Rani",
+      alt: "Handcrafted for Mata Rani: Royal Poshak in royal makhmal and warm woollen. Shop the collection." },
+    { src: "/img/banners/laddu-gopal-divine-seva.webp", mobileSrc: "/img/banners/laddu-gopal-divine-seva-m.webp", href: "/collections/seva", label: "Divine Seva for Laddu Gopal",
+      alt: "Handcrafted for Laddu Gopal: Divine Seva with a sheesham jhula and a velvet razai set. Shop the collection." },
   ];
 
 
 
   return (
     <>
-      <Hero slides={slides} />
+      <BannerHero banners={banners} />
 
       <section className="bi" id="intro" data-reveal>
         <h2>Poshak for your Thakurji</h2>

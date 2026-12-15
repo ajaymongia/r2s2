@@ -55,6 +55,12 @@ interface Ctx extends State {
 const StoreCtx = createContext<Ctx | null>(null);
 const KEY = "r2s2.store.v1";
 
+/** Saved bags and wishlists can hold pieces that have since left the range: drop them on load. */
+function clean(saved: Partial<State>): State {
+  const st: State = { ...DEFAULT, ...saved };
+  return { ...st, cart: (st.cart ?? []).filter((c) => !!bySlug(c.slug)), wishlist: (st.wishlist ?? []).filter((w) => !!bySlug(w)) };
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [s, setS] = useState<State>(DEFAULT);
   const [ready, setReady] = useState(false);
@@ -66,11 +72,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from storage once on mount
-      if (raw) setS({ ...DEFAULT, ...JSON.parse(raw) });
+      if (raw) setS(clean(JSON.parse(raw)));
     } catch {}
     setReady(true);
     const onStorage = (e: StorageEvent) => {
-      if (e.key === KEY && e.newValue) setS({ ...DEFAULT, ...JSON.parse(e.newValue) });
+      if (e.key === KEY && e.newValue) setS(clean(JSON.parse(e.newValue)));
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);

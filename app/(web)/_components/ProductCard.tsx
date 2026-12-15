@@ -71,7 +71,7 @@ export function ProductCard({ p, priority }: { p: Product; priority?: boolean })
           <span className="pc-rate" aria-label={`Rated ${p.rating} from ${p.reviews} reviews`}><Icon name="star" size={12} fill="currentColor" />{p.rating}</span>
         </div>
         <p className="pc-hindi deva">{p.hindi}</p>
-        <p className="pc-price">{money(p.price, currency)}{currency === "INR" && p.price >= 1000 && <span className="pc-emi">or {money(Math.ceil(p.price / 3), "INR")}/mo <em>0% EMI</em></span>}</p>
+        <p className="pc-price">{money(p.price, currency)}</p>
         {p.fit !== "free" ? (
           <div className="pc-chips" aria-label="Sizes, tap to add">
             {shown.map((s) => (
@@ -81,12 +81,6 @@ export function ProductCard({ p, priority }: { p: Product; priority?: boolean })
           </div>
         ) : (
           <p className="pc-meta">{fitRange(p)}</p>
-        )}
-        {fits && <p className="pc-meta"><span className="pc-fit"><Icon name="check" size={14} stroke={2} /> Size {sizeLabel(p.fit, fits)} fits {active?.name}</span></p>}
-        {p.colors && p.colors.length > 1 && (
-          <div className="pc-colors" aria-label={`${p.colors.length} colours`}>
-            {p.colors.map((c) => <i key={c.name} title={c.name} style={{ background: c.hex }} />)}
-          </div>
         )}
       </div>
       {qv && <QuickView slug={p.slug} onClose={() => setQv(false)} />}

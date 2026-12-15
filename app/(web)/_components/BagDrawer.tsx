@@ -86,7 +86,7 @@ export function BagDrawer() {
         {cart.length > 0 && (
           <div className="w-bag-foot">
             <div className="w-bag-row total"><span>Subtotal</span><b>{money(subtotal, currency)}</b></div>
-            <p className="w-bag-note">{currency === "INR" ? "Inclusive of GST. UPI, cards and EMI at checkout." : `Final price in ${currency}: duties and taxes are included, nothing to pay at the door.`}</p>
+            <p className="w-bag-note">{currency === "INR" ? "Inclusive of GST. UPI, cards and net banking at checkout." : `Final price in ${currency}: duties and taxes are included, nothing to pay at the door.`}</p>
             <Link href="/checkout" className="btn btn-kumkum btn-block" onClick={() => setBagOpen(false)}>Checkout <Icon name="lock" size={16} /></Link>
             <p className="w-bag-promise"><Icon name="refresh" size={16} /> Fit Promise: free exchange on any unused piece.</p>
           </div>
