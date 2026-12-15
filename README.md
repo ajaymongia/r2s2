@@ -27,4 +27,6 @@ npm run dev        # http://localhost:3020
 - Orders are validated by the server. A copy is kept in the shopper's browser, so the order
   confirmation and tracking pages work on Vercel's serverless functions.
 - Bag, wishlist, saved Thakurji sizes and currency are stored in the browser (localStorage).
-- Product photos in `public/img` are from Pexels, for review only.
+- Product images in `public/img/p` are AI-generated studio renders made for this prototype (45 R2S2 pieces).
+  Other photos in `public/img` are from Pexels, for review only.
+- Login is simulated: no SMS is sent, and any 4-digit code signs you in.
