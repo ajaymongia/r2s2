@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
-import { SIZE_TABLES, bySlug, sizeLabel } from "@/lib/catalog";
+import { PRODUCTS, SIZE_TABLES, bySlug, sizeLabel } from "@/lib/catalog";
 import { FESTIVALS } from "@/lib/festivals";
 import { REVIEWS } from "@/lib/community";
 import { money } from "@/lib/money";
@@ -41,12 +41,13 @@ export function PView({ slug }: { slug: string }) {
       sizeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       setShake(true);
       setTimeout(() => setShake(false), 500);
-      return;
+      return false;
     }
     s.add(p.slug, size ?? undefined, color, 1);
     burstFrom(e?.currentTarget, { host: device(), count: 28, power: 10 });
     setAdded(true);
     setTimeout(() => setAdded(false), 3200);
+    return true;
   };
   const share = async () => {
     const url = location.origin + `/products/${p.slug}`;
@@ -62,144 +63,167 @@ export function PView({ slug }: { slug: string }) {
   const intime = FESTIVALS.find((f) => new Date(f.date + "T00:00:00") >= eta);
   const table = p.fit === "free" ? null : SIZE_TABLES[p.fit];
   const reviews = REVIEWS.filter((r) => p.deities.includes(r.deity)).slice(0, 2);
+  const similar = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category && !(p.pairsWith ?? []).includes(x.slug)).slice(0, 8);
   const pairs = (p.pairsWith ?? []).map((x) => bySlug(x)).filter((x): x is NonNullable<typeof x> => !!x);
 
   return (
-    <div className="m-pdp">
-      <div className="m-pdp-hero">
-        <div className="m-pdp-track" ref={track} onScroll={onScroll}>
+    <div className="m-pdp pd">
+      {/* ---------- solid app bar ---------- */}
+      <header className="pd-bar">
+        <button className="pd-ico" onClick={() => (history.length > 1 ? router.back() : router.push("/app/shop"))} aria-label="Back"><Icon name="arrowLeft" size={22} /></button>
+        <span className="pd-bar-t">{p.name}</span>
+        <Link href="/app/shop?focus=1" className="pd-ico" aria-label="Search"><Icon name="search" size={21} /></Link>
+        <button className="pd-ico" onClick={share} aria-label="Share"><Icon name="share" size={20} /></button>
+        <Link href="/app/bag" className="pd-ico" aria-label={`Bag, ${s.count} items`} data-bag-target=""><Icon name="bag" size={21} />{s.count > 0 && <i className="pd-n">{s.count}</i>}</Link>
+      </header>
+
+      {/* ---------- gallery ---------- */}
+      <section className="pd-gal">
+        <div className="m-pdp-track pd-track" ref={track} onScroll={onScroll}>
           {p.images.map((src, k) => (
-            <div key={src} className="m-pdp-slide"><div className="m-pdp-par" data-parallax="0.16"><Image src={src} alt={k === 0 ? p.name : ""} fill sizes="(max-width: 600px) 100vw, 430px" priority={k === 0} /></div></div>
+            <div key={src} className="m-pdp-slide pd-slide"><Image src={src} alt={k === 0 ? p.name : ""} fill sizes="(max-width: 600px) 100vw, 430px" priority={k === 0} /></div>
           ))}
         </div>
-        <div className="m-pdp-bar">
-          <button className="m-glass" onClick={() => (history.length > 1 ? router.back() : router.push("/app/shop"))} aria-label="Back"><Icon name="arrowLeft" size={20} /></button>
-          <span />
-          <button className="m-glass" onClick={share} aria-label="Share"><Icon name="share" size={19} /></button>
-          <button className={"m-glass" + (wished ? " on" : "")} onClick={(e) => { if (!wished) burstFrom(e.currentTarget, { host: device(), count: 12, power: 5, spread: 1.5, kinds: ["heart", "heart", "rose"] }); s.toggleWish(p.slug); }} aria-label={wished ? "Remove from saved" : "Save"}><Icon name="heart" size={19} fill={wished ? "currentColor" : "none"} /></button>
-        </div>
-        <div className="m-pdp-dots">{p.images.map((x, k) => <i key={x} className={k === img ? "on" : ""} />)}</div>
-        <span className="m-pdp-ref"><Icon name="eye" size={14} /> {p.refIdol}</span>
-      </div>
+        <button className={"pd-wish" + (wished ? " on" : "")} onClick={(e) => { if (!wished) burstFrom(e.currentTarget, { host: device(), count: 12, power: 5, spread: 1.5, kinds: ["heart", "heart", "rose"] }); s.toggleWish(p.slug); }} aria-label={wished ? "Remove from saved" : "Save"}><Icon name="heart" size={20} fill={wished ? "currentColor" : "none"} /></button>
+        {p.badge && <span className="pd-badge">{p.badge}</span>}
+        <span className="pd-ref"><Icon name="eye" size={13} /> {p.refIdol}</span>
+        {p.images.length > 1 && <div className="pd-dots">{p.images.map((x, k) => <i key={x} className={k === img ? "on" : ""} />)}</div>}
+      </section>
 
-      <div className="m-pdp-body">
-        <div className="m-pdp-meta">
-          {p.badge && <span className="m-pill">{p.badge}</span>}
-          <span className="m-pdp-rate"><Icon name="star" size={14} fill="currentColor" /> {p.rating} <em>· {p.reviews} {t("reviews", "समीक्षाएँ")}</em></span>
-        </div>
-        <h1>{p.name}</h1>
-        <p className="m-pdp-hi deva">{p.hindi}</p>
-        <div className="m-pdp-price"><b>{money(p.price, s.currency)}</b><span>{india ? t("Inclusive of GST", "GST सहित") : t("Duties and shipping included", "शुल्क सहित")}</span></div>
-        <p className="m-pdp-tag">{p.tagline}</p>
+      {/* ---------- title, rating, price ---------- */}
+      <section className="pd-sec pd-head">
+        <h1>{p.name} <span className="deva">{p.hindi}</span></h1>
+        <p className="pd-tag">{p.tagline}</p>
+        <a href="#pd-reviews" className="pd-rating"><span className="m-card-rate">{p.rating.toFixed(1)}<Icon name="star" size={10} fill="currentColor" stroke={0} /></span><span>{p.reviews} {t("ratings", "रेटिंग")}</span></a>
+        <div className="pd-price"><b>{money(p.price, s.currency)}</b><span>{india ? t("Inclusive of GST", "GST सहित") : t("Duties and shipping included", "शुल्क सहित")}</span></div>
+      </section>
 
-        {p.fit !== "free" && (
-          s.active ? (
-            <div className={"m-fitbox" + (fit ? " ok" : "")}>
-              <Icon name={fit ? "check" : "ruler"} size={18} stroke={fit ? 2.2 : 1.6} />
-              <span>{fit ? <><b>{t(`Size ${sizeLabel(p.fit, fit)} fits ${s.active.name}`, `${sizeLabel(p.fit, fit)} ${s.active.name} के नाप का`)}</b>{t(`Based on ${s.active.heightIn}″. We picked it for you.`, `${s.active.heightIn}″ के आधार पर`)}</> : <><b>{t(`Not made for ${s.active.name}`, `${s.active.name} के लिए नहीं`)}</b>{t(`This is for ${p.refIdol.toLowerCase()}. Ask us to make one to measure.`, "नाप के अनुसार बनवाएँ")}</>}</span>
-            </div>
-          ) : (
-            <button className="m-fitbox ask" onClick={() => setAddT(true)}>
-              <Icon name="ruler" size={18} />
-              <span><b>{t("Which size fits?", "कौन सा नाप?")}</b>{t("Add your Thakurji’s height once. We’ll pick the size everywhere.", "एक बार ऊँचाई जोड़ें।")}</span>
-              <Icon name="chevronRight" size={18} />
-            </button>
-          )
-        )}
-
-        {p.colors && p.colors.length > 0 && (
-          <div className="m-opt">
-            <div className="m-opt-h"><span>{t("Colour", "रंग")}</span><b>{color}</b></div>
-            <div className="m-colors">
-              {p.colors.map((c) => (
-                <button key={c.name} className={color === c.name ? "on" : ""} onClick={() => setColor(c.name)}><i style={{ background: c.hex }} />{c.name}</button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {p.fit !== "free" && (
-          <div className={"m-opt" + (shake ? " shake" : "")} ref={sizeRef}>
-            <div className="m-opt-h"><span>{p.fit === "mukut" ? t("Mukut size", "मुकुट नाप") : t("Idol height", "मूर्ति की ऊँचाई")}</span><button onClick={() => setGuide(true)}><Icon name="ruler" size={14} /> {t("Size guide", "नाप गाइड")}</button></div>
-            <div className="m-sizes">
-              {p.sizes.map((x) => (
-                <button key={x} className={(size === x ? "on" : "") + (fit === x ? " fits" : "")} onClick={() => setSize(x)} aria-pressed={size === x}>{sizeLabel(p.fit, x)}</button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {p.madeToOrder && <p className="m-note"><Icon name="scissors" size={16} /> {t("Made to order. We send a photo of the cut panels on WhatsApp before stitching.", "ऑर्डर पर बनाया जाता है।")}</p>}
-
-        <div className="m-deliver">
-          <Icon name="truck" size={20} />
-          <span><b>{t("Arrives by", "पहुँचेगा")} {eta.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</b>{intime ? t(`In time for ${intime.name}`, `${intime.hindi} से पहले`) : ""}</span>
-        </div>
-        <div className="m-promise-row">
-          <span><Icon name="refresh" size={16} />{t("Fit Promise", "फ़िट वादा")}</span>
-          <span><Icon name="video" size={16} />{t("Dispatch video", "डिस्पैच वीडियो")}</span>
-          <span><Icon name="hand" size={16} />{t("Handmade", "हस्तनिर्मित")}</span>
-        </div>
-
-        <div className="m-seg tabs" role="tablist">
-          {(["details", "karigar", "care"] as const).map((k) => (
-            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{{ details: t("Details", "विवरण"), karigar: t("Karigar", "कारीगर"), care: t("Care", "देखभाल") }[k]}</button>
-          ))}
-        </div>
-        <div className="m-tabbody">
-          {tab === "details" && (
-            <>
-              <p>{p.story}</p>
-              <dl className="m-dl">
-                <div><dt>{t("Fabric", "कपड़ा")}</dt><dd>{p.fabric}</dd></div>
-                <div><dt>{t("Work", "काम")}</dt><dd>{p.work}</dd></div>
-                <div><dt>{t("In the box", "बॉक्स में")}</dt><dd>{p.contents.join(", ")}</dd></div>
-              </dl>
-            </>
+      {/* ---------- size ---------- */}
+      {(p.fit !== "free" || (p.colors && p.colors.length > 0)) && (
+        <section className="pd-sec">
+          {p.fit !== "free" && (
+            s.active ? (
+              <div className={"pd-fit" + (fit ? " ok" : "")}>
+                <span className="pd-fit-ico"><Icon name={fit ? "check" : "ruler"} size={18} stroke={fit ? 2.4 : 1.6} /></span>
+                <span>{fit ? <><b>{t(`Size ${sizeLabel(p.fit, fit)} fits ${s.active.name}`, `${sizeLabel(p.fit, fit)} ${s.active.name} के नाप का`)}</b>{t(`Picked from ${s.active.heightIn}″, base to head`, `${s.active.heightIn}″ के आधार पर`)}</> : <><b>{t(`Not made for ${s.active.name}`, `${s.active.name} के लिए नहीं`)}</b>{t(`Made for ${p.refIdol.toLowerCase()}. Ask us to make one to measure.`, "नाप के अनुसार बनवाएँ")}</>}</span>
+              </div>
+            ) : (
+              <button className="pd-fit ask" onClick={() => setAddT(true)}>
+                <span className="pd-fit-ico"><Icon name="ruler" size={18} /></span>
+                <span><b>{t("Which size fits?", "कौन सा नाप?")}</b>{t("Add your Thakurji’s height once", "एक बार ऊँचाई जोड़ें")}</span>
+                <Icon name="chevronRight" size={18} />
+              </button>
+            )
           )}
-          {tab === "karigar" && (
-            <div className="m-karigar">
-              <span className="m-karigar-img"><Image src="/img/cr-hands.jpg" alt="" fill sizes="120px" /></span>
-              <div>
-                <b>{p.karigar.workshop}</b>
-                <span>{p.karigar.lead} · {p.karigar.place}</span>
-                <p>{p.karigar.craft}. {t(`About ${p.karigar.days} days of handwork.`, `लगभग ${p.karigar.days} दिन का हाथ का काम।`)}</p>
+
+          {p.colors && p.colors.length > 0 && (
+            <div className="pd-opt">
+              <div className="pd-opt-h"><span>{t("Colour", "रंग")}: <b>{color}</b></span></div>
+              <div className="pd-colors">
+                {p.colors.map((c) => (
+                  <button key={c.name} className={color === c.name ? "on" : ""} onClick={() => setColor(c.name)}><i style={{ background: c.hex }} />{c.name}</button>
+                ))}
               </div>
             </div>
           )}
-          {tab === "care" && <p>{p.care}</p>}
-        </div>
 
-        {reviews.length > 0 && (
-          <section className="m-sec flush">
-            <div className="m-sec-h"><h2>{t("From other homes", "अन्य घरों से")}</h2><span className="m-sec-note">★ {p.rating}</span></div>
-            <div className="m-reviews">
-              {reviews.map((r) => (
-                <figure key={r.name} className="m-review">
-                  <div><b>{r.title}</b><span>{"★".repeat(r.rating)}</span></div>
-                  <blockquote>{r.body}</blockquote>
-                  <figcaption>{r.name}, {r.place} · {r.size}{r.verified ? " · verified" : ""}</figcaption>
-                </figure>
-              ))}
+          {p.fit !== "free" && (
+            <div className={"pd-opt" + (shake ? " shake" : "")} ref={sizeRef}>
+              <div className="pd-opt-h"><span>{p.fit === "mukut" ? t("Mukut size", "मुकुट नाप") : t("Idol height", "मूर्ति की ऊँचाई")}{size ? <>: <b>{sizeLabel(p.fit, size)}</b></> : null}</span><button onClick={() => setGuide(true)}>{t("Size chart", "नाप चार्ट")}</button></div>
+              <div className="pd-sizes">
+                {p.sizes.map((x) => (
+                  <button key={x} className={(size === x ? "on" : "") + (fit === x ? " fits" : "")} onClick={() => setSize(x)} aria-pressed={size === x}>{sizeLabel(p.fit, x)}{fit === x && <em>{t("Fits", "सही")}</em>}</button>
+                ))}
+              </div>
             </div>
-          </section>
-        )}
+          )}
+        </section>
+      )}
 
-        {pairs.length > 0 && (
-          <section className="m-sec flush">
-            <div className="m-sec-h"><h2>{t("Complete the shringar", "श्रृंगार पूरा करें")}</h2></div>
-            <div className="m-rail">{pairs.map((x) => <MCard key={x.slug} p={x} w={146} />)}</div>
-          </section>
-        )}
-      </div>
+      {/* ---------- delivery and promises ---------- */}
+      <section className="pd-sec">
+        <div className="pd-del">
+          <span className="pd-del-ico"><Icon name="truck" size={20} /></span>
+          <span><b>{t("Delivery by", "डिलीवरी")} {eta.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</b>{intime ? <em>{t(`In time for ${intime.name}`, `${intime.hindi} से पहले`)}</em> : null}<small>{india ? t(`Free shipping above ${money(999, s.currency)}`, `${money(999, s.currency)} से ऊपर मुफ़्त`) : t("Ships worldwide, duties included", "दुनिया भर में")}</small></span>
+        </div>
+        {p.madeToOrder && <p className="pd-mto"><Icon name="scissors" size={16} /> {t("Made to order. We send a photo of the cut panels on WhatsApp before stitching.", "ऑर्डर पर बनाया जाता है।")}</p>}
+        <ul className="pd-promise">
+          <li><span><Icon name="refresh" size={20} /></span>{t("Fit Promise", "फ़िट वादा")}</li>
+          <li><span><Icon name="video" size={20} /></span>{t("Dispatch video", "डिस्पैच वीडियो")}</li>
+          <li><span><Icon name="hand" size={20} /></span>{t("Handmade", "हस्तनिर्मित")}</li>
+          <li><span><Icon name="shield" size={20} /></span>{t("Secure UPI", "सुरक्षित UPI")}</li>
+        </ul>
+      </section>
 
-      <div className="m-buybar">
-        <div className="m-buybar-price"><b>{money(p.price, s.currency)}</b><span>{size ? sizeLabel(p.fit, size) : p.fit === "free" ? t("Free size", "फ़्री साइज़") : t("Pick a size", "नाप चुनें")}{color ? ` · ${color}` : ""}</span></div>
+      {/* ---------- details ---------- */}
+      <section className="pd-sec">
+        <h2 className="pd-h">{t("Product details", "उत्पाद विवरण")}</h2>
+        <dl className="pd-dl">
+          <div><dt>{t("Fabric", "कपड़ा")}</dt><dd>{p.fabric}</dd></div>
+          <div><dt>{t("Work", "काम")}</dt><dd>{p.work}</dd></div>
+          <div><dt>{t("In the box", "बॉक्स में")}</dt><dd>{p.contents.join(", ")}</dd></div>
+          <div><dt>{t("Made for", "किनके लिए")}</dt><dd>{p.refIdol}</dd></div>
+        </dl>
+        <p className="pd-story">{p.story}</p>
+      </section>
+
+      <section className="pd-sec">
+        <h2 className="pd-h">{t("Made by", "कारीगर")}</h2>
+        <div className="pd-kar">
+          <span className="pd-kar-img"><Image src="/img/cr-hands.jpg" alt="" fill sizes="128px" /></span>
+          <div>
+            <b>{p.karigar.workshop}</b>
+            <span>{p.karigar.lead} · {p.karigar.place}</span>
+            <p>{p.karigar.craft}. {t(`About ${p.karigar.days} days of handwork.`, `लगभग ${p.karigar.days} दिन का हाथ का काम।`)}</p>
+          </div>
+        </div>
+        <details className="pd-care">
+          <summary>{t("Care instructions", "देखभाल")}<Icon name="chevronDown" size={18} /></summary>
+          <p>{p.care}</p>
+        </details>
+      </section>
+
+      {/* ---------- ratings ---------- */}
+      <section className="pd-sec" id="pd-reviews">
+        <h2 className="pd-h">{t("Ratings and reviews", "रेटिंग और समीक्षाएँ")}</h2>
+        <div className="pd-score">
+          <b>{p.rating.toFixed(1)}<Icon name="star" size={18} fill="currentColor" stroke={0} /></b>
+          <span>{p.reviews} {t("ratings from homes that bought it", "रेटिंग")}</span>
+        </div>
+        {reviews.length > 0 && (
+          <div className="pd-reviews">
+            {reviews.map((r) => (
+              <figure key={r.name} className="pd-review">
+                <div><span className="m-card-rate">{r.rating}<Icon name="star" size={10} fill="currentColor" stroke={0} /></span><b>{r.title}</b></div>
+                <blockquote>{r.body}</blockquote>
+                <figcaption>{r.name}, {r.place} · {r.size}{r.verified ? <em><Icon name="check" size={12} stroke={2.4} /> {t("Verified buyer", "सत्यापित")}</em> : null}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {pairs.length > 0 && (
+        <section className="pd-sec">
+          <h2 className="pd-h">{t("Complete the shringar", "श्रृंगार पूरा करें")}</h2>
+          <div className="m-rail pd-rail">{pairs.map((x) => <MCard key={x.slug} p={x} w={150} />)}</div>
+        </section>
+      )}
+      {similar.length > 0 && (
+        <section className="pd-sec">
+          <h2 className="pd-h">{t("More like this", "ऐसे और")}</h2>
+          <div className="m-rail pd-rail">{similar.map((x) => <MCard key={x.slug} p={x} w={150} />)}</div>
+        </section>
+      )}
+
+      {/* ---------- buy bar ---------- */}
+      <div className="m-buybar pd-buy">
         {added ? (
-          <Link href="/app/bag" className="m-btn dark grow added"><Icon name="check" size={18} stroke={2.4} /> {t(`In bag (${s.count}) · View`, `बैग में (${s.count})`)}</Link>
+          <Link href="/app/bag" className="pd-btn line"><Icon name="check" size={18} stroke={2.4} /> {t(`Go to bag (${s.count})`, `बैग (${s.count})`)}</Link>
         ) : (
-          <button className="m-btn primary grow" onClick={add}><Icon name="bag" size={18} /> {t("Add to bag", "बैग में डालें")}</button>
+          <button className="pd-btn line" onClick={add}><Icon name="bag" size={18} /> {t("Add to bag", "बैग में डालें")}</button>
         )}
+        <button className="pd-btn solid" onClick={(e) => { if (add(e)) router.push("/app/bag"); }}>{t("Buy now", "अभी खरीदें")}</button>
       </div>
 
       <Sheet open={guide} onClose={() => setGuide(false)} title={table?.title ?? ""}>

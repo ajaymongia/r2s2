@@ -264,3 +264,11 @@
   .bh-slide img { object-position: center top; }
   .bh-dots { bottom: 12px; }
 }
+
+/* Checkout: flat bordered cards, no drop shadows */
+.w :is(.co-pay-opt, .co-upi-app, .co-gift-box, .co-sum, .co-modal-in, .co-sec, .co-card, .co-box) { box-shadow: none; }
+.w .co-pay-opt { border: 1px solid #E5E7EA; }
+.w .co-pay-opt:has(input:checked), .w .co-pay-opt.on { border-color: var(--kumkum); box-shadow: inset 0 0 0 1px var(--kumkum); background: #F4FAF9; }
+.w .co-sum { border: 1px solid #E5E7EA; }
+.w .fld :is(input, select, textarea) { box-shadow: none; }
+.w .fld :is(input, select, textarea):focus { box-shadow: none; outline: 1px solid var(--kumkum); outline-offset: 0; border-color: var(--kumkum); }

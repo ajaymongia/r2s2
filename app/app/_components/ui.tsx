@@ -75,6 +75,7 @@ export function MCard({ p, w }: { p: Product; w?: number }) {
       </button>
       <Link href={`/app/p/${p.slug}`} className="m-card-body">
         <b>{p.name}</b>
+        <span className="m-card-meta"><span className="m-card-rate">{p.rating.toFixed(1)}<Icon name="star" size={10} fill="currentColor" stroke={0} /></span><span className="m-card-rev">({p.reviews})</span></span>
         <span className="m-card-price">{money(p.price, s.currency)}</span>
         {s.active && fit && <span className="m-fit"><Icon name="check" size={12} stroke={2.4} />{t(`Fits ${s.active.name}`, `${s.active.name} के नाप का`)}</span>}
       </Link>

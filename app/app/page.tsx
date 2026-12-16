@@ -1,26 +1,27 @@
 "use client";
 import { burstFrom } from "@/components/motion/petals";
 import { Countdown } from "@/components/motion/Motion";
-import { Mandala } from "@/components/Ornament";
+import { Mark } from "@/components/Logo";
+import { money } from "@/lib/money";
+import { AppBanners } from "./_components/AppBanners";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
-import { DEITIES, PRODUCTS, bySlug, type Product } from "@/lib/catalog";
+import { CATEGORIES, DEITIES, PRODUCTS, bySlug, collectionBySlug, type Product } from "@/lib/catalog";
 import { FESTIVALS, festivalInfo, fmtDate } from "@/lib/festivals";
-import { POSTS } from "@/lib/community";
 import { Avatar, MCard, Sheet, ThakurjiForm, fitsThakurji, useT, device } from "./_components/ui";
 
 /* Weekday colours as many homes follow them. Sampradayas differ, so this is a suggestion. */
 const WEEK = [
-  { en: "Sun", hi: "रवि", colour: "Gulabi", hex: "#D45C86", seated: "gota-phool-poshak", standing: "kishori-lehenga", devi: "devi-chanderi-lehenga" },
-  { en: "Mon", hi: "सोम", colour: "Shwet", hex: "#EFE8D8", seated: "rajkumar-zardozi-poshak", standing: "yugal-rajsi-tissue-set", devi: "devi-chanderi-lehenga" },
-  { en: "Tue", hi: "मंगल", colour: "Laal", hex: "#B0192B", seated: "gota-phool-poshak", standing: "yugal-makhmal-set", devi: "devi-banarasi-tissue-lehenga" },
-  { en: "Wed", hi: "बुध", colour: "Hara", hex: "#3E7D3A", seated: "makhmal-moti-poshak", standing: "yugal-shishir-oon-set", devi: "gota-lehenga-patka" },
-  { en: "Thu", hi: "गुरु", colour: "Peela", hex: "#E2B33B", seated: "kambal-oon-poshak", standing: "shyam-dhoti-patka", devi: "devi-banarasi-tissue-lehenga" },
-  { en: "Fri", hi: "शुक्र", colour: "Aasmani", hex: "#7FA7D3", seated: "grishma-mulmul-jhabla", standing: "yugal-grishma-cotton-set", devi: "devi-makhmal-poshak" },
-  { en: "Sat", hi: "शनि", colour: "Neela", hex: "#1D2C5E", seated: "grishma-mulmul-jhabla", standing: "yugal-grishma-cotton-set", devi: "devi-makhmal-poshak" },
+  { en: "Sun", hi: "रवि", colour: "Gulabi", hiColour: "गुलाबी", hex: "#D45C86", seated: "gota-phool-poshak", standing: "kishori-lehenga", devi: "devi-chanderi-lehenga" },
+  { en: "Mon", hi: "सोम", colour: "Shwet", hiColour: "श्वेत", hex: "#EFE8D8", seated: "rajkumar-zardozi-poshak", standing: "yugal-rajsi-tissue-set", devi: "devi-chanderi-lehenga" },
+  { en: "Tue", hi: "मंगल", colour: "Laal", hiColour: "लाल", hex: "#B0192B", seated: "gota-phool-poshak", standing: "yugal-makhmal-set", devi: "devi-banarasi-tissue-lehenga" },
+  { en: "Wed", hi: "बुध", colour: "Hara", hiColour: "हरा", hex: "#3E7D3A", seated: "makhmal-moti-poshak", standing: "yugal-shishir-oon-set", devi: "gota-lehenga-patka" },
+  { en: "Thu", hi: "गुरु", colour: "Peela", hiColour: "पीला", hex: "#E2B33B", seated: "kambal-oon-poshak", standing: "shyam-dhoti-patka", devi: "devi-banarasi-tissue-lehenga" },
+  { en: "Fri", hi: "शुक्र", colour: "Aasmani", hiColour: "आसमानी", hex: "#7FA7D3", seated: "grishma-mulmul-jhabla", standing: "yugal-grishma-cotton-set", devi: "devi-makhmal-poshak" },
+  { en: "Sat", hi: "शनि", colour: "Neela", hiColour: "नीला", hex: "#1D2C5E", seated: "grishma-mulmul-jhabla", standing: "yugal-grishma-cotton-set", devi: "devi-makhmal-poshak" },
 ] as const;
 
 const STORIES = [
@@ -30,6 +31,11 @@ const STORIES = [
   { id: "karigar", label: "Karigar", img: "/img/cr-karigar.jpg", title: "Meet Rafiq bhai", text: "Third-generation zardozi in Bareilly. Every Utsav poshak passes through his frame.", href: "/app/darshan", cta: "Watch him work" },
   { id: "consult", label: "Live", img: "/img/p/yugal-shishir-oon-set.jpg", title: "Ask a sevak", text: "Unsure of a size or a festival look? A 15-minute video call with our Vrindavan team, free.", href: "/app?consult=1", cta: "Book a call" },
 ];
+
+/** True for pale swatches that need a dark tick. */
+const light = (hex: string) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 170; };
+
+const CAT_SHORT: Record<string, string> = { matching: "Matching sets", seva: "Shayan, seva", puja: "Puja, decor", potli: "Potli, shagun" };
 
 const NOTES = [
   { icon: "calendar", t: "Gita Jayanti order-by is tomorrow", d: "Order by 15 Dec for delivery in India.", when: "now" },
@@ -52,8 +58,6 @@ export default function Aaj() {
   useEffect(() => { if (new URLSearchParams(location.search).get("consult")) setConsult(true); }, []);
 
   const now = new Date();
-  const hour = now.getHours();
-  const hello = hour < 12 ? t("Suprabhat", "सुप्रभात") : hour < 17 ? t("Radhe Radhe", "राधे राधे") : t("Shubh sandhya", "शुभ संध्या");
   const a = s.active;
   const next = FESTIVALS.map((f) => ({ f, i: festivalInfo(f) })).find((x) => x.i.daysLeft >= 0)!;
   const india = s.currency === "INR";
@@ -61,107 +65,165 @@ export default function Aaj() {
   const open = india ? next.i.indiaOpen : next.i.abroadOpen;
   const daysToOrder = Math.round((orderBy.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 86_400_000);
 
-  const fits = useMemo(() => (a ? PRODUCTS.filter((p) => fitsThakurji(p, a)) : PRODUCTS.filter((p) => p.badge === "Bestseller" || p.badge === "New")).slice(0, 8), [a]);
+  const fits = useMemo(() => (a ? PRODUCTS.filter((p) => fitsThakurji(p, a)) : PRODUCTS.filter((p) => p.badge === "New")).slice(0, 8), [a]);
+  const best = useMemo(() => PRODUCTS.filter((p) => p.badge === "Bestseller").slice(0, 4), []);
+  const winter = useMemo(() => { const c = collectionBySlug("winter"); return c ? PRODUCTS.filter(c.match).slice(0, 8) : []; }, []);
   const w = WEEK[day];
   const pick: Product | undefined = bySlug(a ? w[a.fit] : w.seated);
   const owned = new Set(s.orders.flatMap((o) => o.slugs));
 
   return (
-    <div className="m-page m-aaj">
-      <header className="m-top">
-        <button className="m-switch" onClick={() => setSwitcher(true)}>
-          {a ? <Avatar deity={a.deity} size={34} ring /> : <span className="m-switch-add"><Icon name="plus" size={16} /></span>}
-          <span><b>{a ? a.name : t("Add your Thakurji", "ठाकुर जी जोड़ें")}</b><em>{a ? `${a.heightIn}″ · ${DEITIES.find((d) => d.id === a.deity)?.name}` : t("for sizes that fit", "सही नाप के लिए")}</em></span>
-          <Icon name="chevronDown" size={16} />
-        </button>
-        <div className="m-top-r">
-          <Link href="/app/shop?focus=1" className="m-icon-btn" aria-label="Search"><Icon name="search" size={21} /></Link>
-          <button className="m-icon-btn" aria-label="Notifications" onClick={() => setBell(true)}><Icon name="bell" size={21} /><i className="m-dot" /></button>
+    <div className="m-page m-aaj hm">
+      {/* ---------- teal header: who you shop for, then search that stays ---------- */}
+      <header className="hm-head">
+        <div className="hm-row">
+          <span className="hm-logo"><Mark size={42} /></span>
+          <button className="hm-for" onClick={() => setSwitcher(true)}>
+            <em>{t("Shopping for", "किनके लिए")}</em>
+            <b>{a ? `${a.name} · ${a.heightIn}″` : t("Add your Thakurji", "ठाकुर जी जोड़ें")}<Icon name="chevronDown" size={14} stroke={2.2} /></b>
+          </button>
+          <button className="hm-ico" aria-label="Notifications" onClick={() => setBell(true)}><Icon name="bell" size={22} /><i className="hm-dot" /></button>
+          <Link href="/app/thakurji" className="hm-ico" aria-label="Saved"><Icon name="heart" size={22} />{s.wishlist.length > 0 && <i className="hm-n">{s.wishlist.length}</i>}</Link>
         </div>
       </header>
-
-      <section className="m-hello">
-        <Mandala className="m-aaj-mandala" />
-        <p>{now.toLocaleDateString(s.lang === "hi" ? "hi-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" })}</p>
-        <h1>{hello}{a ? `. ${t(`${a.name}’s wardrobe is ready for winter.`, `${a.name} की सर्दियों की पोशाक तैयार है।`)}` : `. ${t("Let’s dress Thakurji.", "आइए ठाकुर जी को सजाएँ।")}`}</h1>
-      </section>
-
-      <div className="m-stories" role="list">
-        {STORIES.map((st, k) => (
-          <button key={st.id} role="listitem" className={"m-story" + (seen.includes(st.id) ? " seen" : "")} onClick={() => setStory(k)}>
-            <span className="m-story-ring"><span className="m-story-img"><Image src={st.img} alt="" fill sizes="120px" /></span>{st.id === "consult" && <em>LIVE</em>}</span>
-            <span>{st.label}</span>
-          </button>
-        ))}
+      <div className="hm-search-wrap">
+        <Link href="/app/shop?focus=1" className="hm-search">
+          <Icon name="search" size={19} />
+          <span>{t("Search poshak, mukut, shringar", "पोशाक, मुकुट, श्रृंगार खोजें")}</span>
+          <span className="hm-search-cam" aria-hidden><Icon name="camera" size={19} /></span>
+        </Link>
       </div>
 
-      <Link href={`/app/shop?c=${next.f.collection}`} className="m-fest" style={{ ["--fc" as string]: next.f.colour }}>
-        <Image src={next.f.img} alt="" fill sizes="400px" className="m-fest-bg" />
-        <div className="m-fest-in">
-          <span className="m-fest-k">{t("Next festival", "अगला उत्सव")}</span>
-          <div className="m-fest-row">
-            <div><b className="m-fest-name">{next.f.name}</b><span className="deva">{next.f.hindi}</span></div>
-            <div className="m-fest-count"><b>{next.i.daysLeft}</b><span>{t(next.i.daysLeft === 1 ? "day" : "days", "दिन")}</span></div>
-          </div>
-          <div className="m-fest-by">
-            {open ? (
-              <><Icon name="truck" size={16} /><span>{daysToOrder <= 1 ? <b>{daysToOrder === 0 ? t("Order today", "आज ऑर्डर करें") : t("Order by tomorrow", "कल तक ऑर्डर करें")}</b> : <b>{t(`Order in ${daysToOrder} days`, `${daysToOrder} दिन में ऑर्डर करें`)}</b>}{` · ${fmtDate(orderBy)} ${india ? "in India" : "abroad"}`}</span></>
-            ) : (
-              <><Icon name="calendar" size={16} /><span>{t("Too late to ship abroad. Book a made-to-order piece for the next one.", "विदेश के लिए देर हो गई।")}</span></>
-            )}
-          </div>
-          {open && daysToOrder <= 3 && <div className="m-fest-clock"><span>{t("Order window closes in", "ऑर्डर का समय")}</span><Countdown to={new Date(orderBy.getTime() + 86_400_000 - 1000).toISOString()} compact /></div>}
-          <div className="m-fest-bar"><i style={{ width: `${Math.max(6, 100 - (daysToOrder / 14) * 100)}%` }} /></div>
-          <span className="m-fest-cta">{t("Shop the edit", "उत्सव संग्रह देखें")} <Icon name="arrowRight" size={16} /></span>
-        </div>
-      </Link>
+      {/* ---------- categories ---------- */}
+      <nav className="hm-cats" aria-label={t("Categories", "श्रेणियाँ")}>
+        {CATEGORIES.map((c) => (
+          <Link key={c.id} href={`/app/shop?c=${c.id}`} className="hm-cat">
+            <span className="hm-cat-img"><Image src={c.img} alt="" fill sizes="128px" /></span>
+            <span>{s.lang === "hi" ? c.hindi : CAT_SHORT[c.id] ?? c.name}</span>
+          </Link>
+        ))}
+      </nav>
 
-      <section className="m-sec" data-reveal>
-        <div className="m-sec-h"><h2>{t("Saptahik shringar", "साप्ताहिक श्रृंगार")}</h2><span className="m-sec-note">{t("A colour for each day", "हर दिन का रंग")}</span></div>
-        <div className="m-week" role="tablist">
-          {WEEK.map((d, k) => (
-            <button key={d.en} role="tab" aria-selected={k === day} className={(k === day ? "on" : "") + (k === new Date().getDay() ? " today" : "")} onClick={() => setDay(k)}>
-              <span>{s.lang === "hi" ? d.hi : d.en}</span>
-              <i style={{ background: d.hex }} />
+      {/* ---------- banners ---------- */}
+      <AppBanners />
+
+      {/* ---------- promises ---------- */}
+      <ul className="hm-trust">
+        <li><span className="hm-trust-ico"><Icon name="ruler" size={20} /></span><b>{t("Fit Promise", "सही नाप")}</b><em>{t("Sized in inches, free exchange", "इंच में नाप, मुफ़्त बदलाव")}</em></li>
+        <li><span className="hm-trust-ico"><Icon name="hand" size={20} /></span><b>{t("Handmade", "हस्तनिर्मित")}</b><em>{t("By karigars in Vrindavan", "वृंदावन के कारीगर")}</em></li>
+        <li><span className="hm-trust-ico"><Icon name="truck" size={20} /></span><b>{t("Free delivery", "मुफ़्त डिलीवरी")}</b><em>{t(`On orders above ${money(999, s.currency)}`, `${money(999, s.currency)} से ऊपर`)}</em></li>
+      </ul>
+
+      {/* ---------- stories ---------- */}
+      <section className="hm-sec">
+        <div className="m-stories" role="list">
+          {STORIES.map((st, k) => (
+            <button key={st.id} role="listitem" className={"m-story" + (seen.includes(st.id) ? " seen" : "")} onClick={() => setStory(k)}>
+              <span className="m-story-ring"><span className="m-story-img"><Image src={st.img} alt="" fill sizes="120px" /></span>{st.id === "consult" && <em>LIVE</em>}</span>
+              <span>{st.label}</span>
             </button>
           ))}
         </div>
-        {pick && (
-          <Link href={`/app/p/${pick.slug}`} className="m-week-card">
-            <span className="m-week-img"><Image src={pick.images[0]} alt="" fill sizes="96px" /></span>
-            <span className="m-week-copy">
-              <em style={{ ["--c" as string]: w.hex }}>{w.colour}</em>
-              <b>{pick.name}</b>
-              <span>{owned.has(pick.slug) ? t("Already in the wardrobe", "पहले से अलमारी में") : t("Not in the wardrobe yet", "अभी अलमारी में नहीं")}</span>
+      </section>
+
+      {/* ---------- next festival ---------- */}
+      <section className="hm-sec">
+        <Link href={`/app/shop?c=${next.f.collection}`} className="hm-fest" style={{ ["--fc" as string]: next.f.colour }}>
+          <span className="hm-fest-img"><Image src={next.f.img} alt="" fill sizes="120px" /></span>
+          <span className="hm-fest-copy">
+            <em>{t("Next festival", "अगला उत्सव")}</em>
+            <b>{next.f.name} <span className="deva">{next.f.hindi}</span></b>
+            <span className="hm-fest-by">
+              {open ? <>{daysToOrder <= 1 ? (daysToOrder === 0 ? t("Order today", "आज ऑर्डर करें") : t("Order by tomorrow", "कल तक ऑर्डर करें")) : t(`Order within ${daysToOrder} days`, `${daysToOrder} दिन में ऑर्डर करें`)}<small>{` · ${fmtDate(orderBy)} ${india ? "in India" : "abroad"}`}</small></> : t("Too late to ship abroad", "विदेश के लिए देर हो गई")}
             </span>
-            <Icon name="chevronRight" size={18} />
-          </Link>
-        )}
-        <p className="m-fine">{t("Weekday colours vary between sampradayas. Follow your own.", "रंग परंपरा के अनुसार बदलते हैं।")}</p>
+          </span>
+          <span className="hm-fest-days"><b>{next.i.daysLeft}</b><span>{t(next.i.daysLeft === 1 ? "day" : "days", "दिन")}</span></span>
+        </Link>
+        {open && daysToOrder <= 3 && <div className="hm-fest-clock"><span>{t("Order window closes in", "ऑर्डर का समय")}</span><Countdown to={new Date(orderBy.getTime() + 86_400_000 - 1000).toISOString()} compact /></div>}
       </section>
 
-      <section className="m-sec" data-reveal>
-        <div className="m-sec-h"><h2>{a ? t(`Fits ${a.name}`, `${a.name} के नाप का`) : t("Loved this week", "इस हफ़्ते पसंदीदा")}</h2><Link href="/app/shop" className="m-sec-link">{t("See all", "सभी")}</Link></div>
-        <div className="m-rail">{fits.map((p) => <MCard key={p.slug} p={p} w={156} />)}</div>
-      </section>
-
-      <button className="m-consult" onClick={() => setConsult(true)}>
-        <span className="m-consult-img"><Image src="/img/p/yugal-shishir-oon-set.jpg" alt="" fill sizes="80px" /></span>
-        <span className="m-consult-copy"><b>{t("Ask a sevak", "सेवक से पूछें")}</b><span>{t("Free 15-minute video call for sizing and festival looks.", "नाप और उत्सव के लिए मुफ़्त वीडियो कॉल।")}</span></span>
-        <span className="m-consult-go"><Icon name="video" size={20} /></span>
-      </button>
-
-      <section className="m-sec" data-reveal>
-        <div className="m-sec-h"><h2>{t("Darshan from homes like yours", "आप जैसे घरों से दर्शन")}</h2><Link href="/app/darshan" className="m-sec-link">{t("Open", "खोलें")}</Link></div>
-        <div className="m-masonry">
-          {POSTS.slice(0, 4).map((p, k) => (
-            <Link key={p.id} href={`/app/darshan#${p.id}`} className={"m-mas" + (k === 0 || k === 3 ? " tall" : "")}>
-              <Image src={p.img} alt={p.caption} fill sizes="200px" />
-              <span><b>{p.by}</b> · {p.place}</span>
+      {/* ---------- bestsellers grid ---------- */}
+      <section className="hm-sec hm-best">
+        <div className="hm-h"><div><h2>{t("Bestsellers", "सबसे ज़्यादा पसंद")}</h2><p>{t("Ordered again and again", "बार-बार मँगाए गए")}</p></div><Link href="/app/shop?c=bestsellers" className="hm-go" aria-label={t("See all bestsellers", "सभी देखें")}><Icon name="arrowRight" size={18} /></Link></div>
+        <div className="hm-grid">
+          {best.map((p) => (
+            <Link key={p.slug} href={`/app/p/${p.slug}`} className="hm-tile">
+              <span className="hm-tile-img"><Image src={p.images[0]} alt="" fill sizes="180px" /></span>
+              <b>{p.name}</b>
+              <span className="hm-tile-row"><span className="hm-price">{money(p.price, s.currency)}</span><span className="hm-rate">{p.rating.toFixed(1)}<Icon name="star" size={10} fill="currentColor" stroke={0} /></span></span>
             </Link>
           ))}
         </div>
       </section>
+
+      {/* ---------- fits / loved ---------- */}
+      <section className="hm-sec">
+        <div className="hm-h"><div><h2>{a ? t(`Fits ${a.name}`, `${a.name} के नाप का`) : t("New this season", "इस मौसम में नया")}</h2><p>{a ? t(`Sized for ${a.heightIn}″, base to head`, `${a.heightIn}″ के लिए`) : t("Just arrived from the karigars", "कारीगरों से अभी आए")}</p></div><Link href="/app/shop" className="hm-link">{t("View all", "सभी")}</Link></div>
+        <div className="m-rail">{fits.map((p) => <MCard key={p.slug} p={p} w={150} />)}</div>
+      </section>
+
+      {/* ---------- shop by Thakurji ---------- */}
+      <section className="hm-sec">
+        <div className="hm-h"><div><h2>{t("Shop by Thakurji", "ठाकुर जी के अनुसार")}</h2><p>{t("Every size, from 1″ to 26″", "हर नाप में")}</p></div></div>
+        <div className="hm-deities">
+          {DEITIES.filter((d) => d.fit !== "free").slice(0, 6).map((d) => (
+            <Link key={d.id} href={`/app/shop?c=${d.id}`} className="hm-deity">
+              <span className="hm-deity-img"><Image src={d.img} alt="" fill sizes="140px" /></span>
+              <b>{s.lang === "hi" ? d.hindi : d.name}</b>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- weekly colours ---------- */}
+      <section className="hm-sec wk">
+        <div className="hm-h"><div><h2>{t("Saptahik shringar", "साप्ताहिक श्रृंगार")}</h2><p>{t("A colour for each day of the week", "सप्ताह के हर दिन का रंग")}</p></div></div>
+        <div className="wk-days" role="tablist" aria-label={t("Day of the week", "दिन")}>
+          {WEEK.map((d, k) => {
+            const isToday = k === new Date().getDay();
+            return (
+              <button key={d.en} role="tab" aria-selected={k === day} aria-label={`${d.en}, ${d.colour}`} className={"wk-day" + (k === day ? " on" : "")} onClick={() => setDay(k)} style={{ ["--c" as string]: d.hex }}>
+                <span className="wk-name">{isToday ? t("Today", "आज") : s.lang === "hi" ? d.hi : d.en}</span>
+                <span className={"wk-sw" + (light(d.hex) ? " lt" : "")}>{k === day && <Icon name="check" size={14} stroke={2.6} />}</span>
+              </button>
+            );
+          })}
+        </div>
+        {pick && (
+          <div className="wk-card" style={{ ["--c" as string]: w.hex }}>
+            <Link href={`/app/p/${pick.slug}`} className="wk-img"><Image src={pick.images[0]} alt={pick.name} fill sizes="140px" /></Link>
+            <div className="wk-copy">
+              <span className="wk-tag"><i />{w.colour} <span className="deva">{w.hiColour}</span></span>
+              <b>{pick.name}</b>
+              <span className="wk-price">{money(pick.price, s.currency)}</span>
+              <span className="wk-own">{owned.has(pick.slug) ? <><Icon name="check" size={12} stroke={2.6} />{t("In your wardrobe", "आपकी अलमारी में")}</> : t(`Suggested for ${s.lang === "hi" ? w.hi : w.en}`, "सुझाव")}</span>
+              <Link href={`/app/p/${pick.slug}`} className="wk-go">{owned.has(pick.slug) ? t("View", "देखें") : t("Shop the look", "देखें")}<Icon name="arrowRight" size={14} /></Link>
+            </div>
+          </div>
+        )}
+        <p className="wk-fine">{t("Weekday colours differ between sampradayas. Follow your own.", "रंग परंपरा के अनुसार बदलते हैं।")}</p>
+      </section>
+
+      {/* ---------- winter band ---------- */}
+      <section className="hm-sec hm-dark">
+        <div className="hm-h"><div><h2>{t("Winter wardrobe", "सर्दियों की पोशाक")}</h2><p>{t("Wool, velvet and razai sets", "ऊन, मखमल और रज़ाई")}</p></div><Link href="/app/shop?c=winter" className="hm-link">{t("View all", "सभी")}</Link></div>
+        <div className="m-rail">{winter.map((p) => <MCard key={p.slug} p={p} w={150} />)}</div>
+      </section>
+
+      {/* ---------- consult ---------- */}
+      <section className="hm-sec">
+        <button className="hm-consult" onClick={() => setConsult(true)}>
+          <span className="hm-consult-ico"><Icon name="video" size={22} /></span>
+          <span className="hm-consult-copy"><b>{t("Ask a sevak", "सेवक से पूछें")}</b><span>{t("Free 15-minute video call for sizing and festival looks", "नाप और उत्सव के लिए मुफ़्त वीडियो कॉल")}</span></span>
+          <span className="hm-consult-cta">{t("Book", "बुक")}</span>
+        </button>
+      </section>
+
+      <footer className="hm-foot">
+        <Mark size={56} />
+        <p className="deva">राधा राधा श्याम श्याम</p>
+        <span>{t("Poshak, shringar and seva, made by hand", "हाथ से बनी पोशाक, श्रृंगार और सेवा")}</span>
+      </footer>
 
       <Sheet open={switcher} onClose={() => { setSwitcher(false); setAdding(false); }} title={adding ? t("Add a Thakurji", "ठाकुर जी जोड़ें") : t("Shopping for", "किनके लिए")} tall={adding}>
         {adding ? (
