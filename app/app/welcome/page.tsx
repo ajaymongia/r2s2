@@ -27,7 +27,7 @@ export default function Welcome() {
         <div className="m-welcome-in">
           <Mark size={120} plate />
           <h1>{t("Dress your Thakurji the way you would dress family.", "अपने ठाकुर जी को परिवार की तरह सजाएँ।")}</h1>
-          <p>{t("Poshak, mukut and shringar made by hand in Vrindavan, Jaipur and Bareilly. Sized in inches, so it fits the first time.", "वृंदावन, जयपुर और बरेली में हाथ से बनी पोशाक, मुकुट और श्रृंगार।")}</p>
+          <p>{t("Poshak made by hand in Vrindavan and Jaipur, and temple ittar from Kannauj. Sized in inches, so it fits the first time.", "वृंदावन और जयपुर में हाथ से बनी पोशाक, और कन्नौज का इत्र।")}</p>
           <div className="m-welcome-lang">
             <button className={s.lang === "en" ? "on" : ""} onClick={() => s.setLang("en")}>English</button>
             <button className={"deva" + (s.lang === "hi" ? " on" : "")} onClick={() => s.setLang("hi")}>हिन्दी</button>

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Mark } from "@/components/Logo";
+import { haptic, useDragSheet } from "../_components/motion";
 
 /* A payment-gateway style sheet for the prototype: method list, UPI, card, netbanking,
    then a processing screen and a success tick. No real payment is taken and nothing typed here leaves the page.
@@ -52,12 +53,16 @@ export function PayGateway({ amount, phone, india, onClose, onPaid }: {
 
   useEffect(() => {
     if (screen !== "success") return;
+    haptic(14);
     const id = setTimeout(() => { if (!fired.current) { fired.current = true; paid.current(method); } }, 1700);
     return () => clearTimeout(id);
   }, [screen, method]);
 
   const pay = (m: GatewayMethod) => { setMethod(m); setSecs(300); setScreen("processing"); };
-  const close = () => { if (screen === "processing" || screen === "success") return; setOpen(false); setTimeout(onClose, 280); };
+  const panel = useRef<HTMLDivElement>(null);
+  const scrim = useRef<HTMLButtonElement>(null);
+  const { dismiss, handlers } = useDragSheet({ panel, scrim, onDismiss: onClose, enabled: screen !== "processing" && screen !== "success" });
+  const close = () => { if (screen === "processing" || screen === "success") return; dismiss(); };
   const back = () => setScreen("home");
 
   const cardDigits = card.num.replace(/\D/g, "");
@@ -67,10 +72,11 @@ export function PayGateway({ amount, phone, india, onClose, onPaid }: {
 
   return (
     <div className={"pg" + (open ? " open" : "")} role="dialog" aria-modal="true" aria-label="Payment">
-      <button className="pg-scrim" aria-label="Close payment" onClick={close} />
-      <div className="pg-sheet">
-        {/* merchant header */}
-        <header className="pg-head">
+      <button ref={scrim} className="pg-scrim" aria-label="Close payment" onClick={close} />
+      <div ref={panel} className="pg-sheet">
+        {/* merchant header: drag it down to close */}
+        <header className="pg-head" {...handlers}>
+          {!busy && <span className="pg-grab" aria-hidden />}
           <div className="pg-head-row">
             {screen !== "home" && !busy
               ? <button className="pg-x" onClick={back} aria-label="Back"><Icon name="arrowLeft" size={20} /></button>

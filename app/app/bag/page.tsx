@@ -5,7 +5,7 @@ import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
 import { PRODUCTS, bySlug, sizeLabel } from "@/lib/catalog";
 import { CURRENCIES, convert, money } from "@/lib/money";
-import { MCard, Qty, fitsThakurji, useT } from "../_components/ui";
+import { MCard, Qty, fitsThakurji, useT, NavBar } from "../_components/ui";
 
 export default function Bag() {
   const s = useStore();
@@ -19,6 +19,7 @@ export default function Bag() {
     const picks = (s.active ? PRODUCTS.filter((p) => fitsThakurji(p, s.active)) : PRODUCTS).slice(0, 4);
     return (
       <div className="m-page">
+      <NavBar title={t("Bag", "बैग")} />
         <header className="m-plain-head"><h1>{t("Bag", "बैग")}</h1></header>
         <div className="m-bag-empty">
           <span className="m-bag-empty-ico"><Icon name="bag" size={30} /></span>
@@ -32,6 +33,7 @@ export default function Bag() {
 
   return (
     <div className="m-page has-bar">
+      <NavBar title={t("Bag", "बैग")} />
       <header className="m-plain-head"><h1>{t("Bag", "बैग")}</h1><span className="m-head-note">{s.count} {t(s.count === 1 ? "piece" : "pieces", "चीज़ें")}</span></header>
 
       <div className={"m-ship" + (short === 0 ? " done" : "")}>

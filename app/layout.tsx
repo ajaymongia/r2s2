@@ -15,10 +15,10 @@ const tiro = Tiro_Devanagari_Hindi({ subsets: ["devanagari", "latin"], weight: "
 
 export const metadata: Metadata = {
   title: { default: "R2S2 · Clothing for your Thakurji", template: "%s · R2S2" },
-  description: "Poshak, mukut and shringar for Laddu Gopal, Radha Krishna, Mata Rani and more. Sized by idol height, made by hand in Vrindavan, Jaipur and Varanasi.",
+  description: "Poshak and temple ittar for Laddu Gopal, Radha Krishna, Mata Rani and more. Poshak sized by idol height and made by hand in Vrindavan, Jaipur and Varanasi; ittar distilled in Kannauj.",
 };
 
-export const viewport: Viewport = { themeColor: "#F7F2EA", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#F5F6F7", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

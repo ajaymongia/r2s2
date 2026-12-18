@@ -2,15 +2,15 @@
 :root {
   /* ---- R2S2 design system · oxblood #1C7C73 on ivory ---- */
   /* neutrals: warm off-white canvas, white surfaces, ink text */
-  --ivory: #F6F1E9;            /* canvas */
-  --paper: #FCFAF6;            /* raised canvas */
+  --ivory: #F5F6F7;            /* canvas */
+  --paper: #FAFAFB;            /* raised canvas */
   --white: #FFFFFF;            /* surface */
-  --sunk: #F1EBE2;             /* sunken surface, inputs at rest */
-  --ink: #17130F;
-  --ink-2: #463D35;
-  --muted: #7A6F64;
-  --line: rgba(40, 28, 18, .10);
-  --line-2: rgba(40, 28, 18, .18);
+  --sunk: #EEF0F2;             /* sunken surface, inputs at rest */
+  --ink: #16181B;
+  --ink-2: #464B51;
+  --muted: #6E737A;
+  --line: rgba(20, 24, 28, .10);
+  --line-2: rgba(20, 24, 28, .18);
   /* brand */
   --kumkum: #1C7C73;           /* signature: actions, selection */
   --kumkum-2: #135F58;

@@ -22,11 +22,8 @@ export function Footer() {
           <Link href="/collections/laddu-gopal">Laddu Gopal</Link>
           <Link href="/collections/radha-krishna">Radha Krishna</Link>
           <Link href="/collections/devi">Mata Rani</Link>
-          <Link href="/collections/matching">Mandir matching sets</Link>
-          <Link href="/collections/jewellery">Jewellery</Link>
-          <Link href="/collections/mukut">Mukut and bansuri</Link>
-          <Link href="/collections/seva">Shayan and seva</Link>
-          <Link href="/collections/puja">Puja and decor</Link>
+          <Link href="/collections/poshak">All poshak</Link>
+          <Link href="/collections/ittar">Ittar</Link>
           <Link href="/collections/gifting">Gifting</Link>
         </div>
         <div className="w-foot-col">

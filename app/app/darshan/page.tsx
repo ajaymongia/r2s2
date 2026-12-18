@@ -71,7 +71,7 @@ export default function Darshan() {
         })}
         <div className="m-dz-end">
           <Icon name="camera" size={28} />
-          <b>{t("Share your Thakurji’s shringar", "अपने ठाकुर जी का श्रृंगार साझा करें")}</b>
+          <b>{t("Share your Thakurji’s poshak", "अपने ठाकुर जी की पोशाक साझा करें")}</b>
           <p>{t("Tag the pieces you used. Featured homes get a karigar-made gift each month.", "हर महीने चुने गए घरों को उपहार।")}</p>
           <button className="m-btn light" onClick={() => s.notify(t("Uploads open with the launch", "लॉन्च पर शुरू होगा"))}><Icon name="plus" size={16} /> {t("Post a darshan", "दर्शन पोस्ट करें")}</button>
         </div>

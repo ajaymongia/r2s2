@@ -8,7 +8,7 @@ import "./web-header.css";
 import { Header, type FestivalTeaser } from "./_components/Header";
 import { Footer } from "./_components/Footer";
 import { BagDrawer, Toast } from "./_components/BagDrawer";
-import { Concierge, SevaPopup } from "./_components/Extras";
+import { SevaPopup } from "./_components/Extras";
 import { upcoming, festivalInfo, fmtDate } from "@/lib/festivals";
 
 export const revalidate = 3600;
@@ -26,7 +26,6 @@ export default function WebLayout({ children }: { children: React.ReactNode }) {
       <Footer />
       <BagDrawer />
       <Toast />
-      <Concierge />
       <SevaPopup />
     </div>
   );

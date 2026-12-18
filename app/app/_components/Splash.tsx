@@ -46,7 +46,7 @@ export function Splash({ onDone }: { onDone?: () => void }) {
       </div>
       <div className="sp-foot">
         <span className="sp-bar"><i /></span>
-        <span>Made by hand in Vrindavan, Jaipur and Bareilly</span>
+        <span>Poshak from Vrindavan and Jaipur, ittar from Kannauj</span>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
 import { CATEGORIES, COLLECTIONS, DEITIES, PRODUCTS, collectionBySlug, type CategoryId, type DeityId } from "@/lib/catalog";
-import { Avatar, MCard, Sheet, fitsThakurji, useT } from "../_components/ui";
+import { Avatar, MCard, Sheet, fitsThakurji, useT, NavBar } from "../_components/ui";
 
 const EDITS = ["winter", "festive", "nitya", "janmashtami", "navratri", "gifting", "made-to-order"];
 type Sort = "featured" | "new" | "price-asc" | "price-desc" | "rating";
@@ -59,11 +59,12 @@ export default function Shop() {
 
   return (
     <div className="m-page">
+      <NavBar title={t("Shop", "दुकान")} />
       <header className="m-shop-head">
         <div className="m-shop-title"><h1>{t("Shop", "दुकान")}</h1><span>{t(`${PRODUCTS.length} pieces, all sized by inches`, `${PRODUCTS.length} पोशाकें, इंच के नाप में`)}</span></div>
         <div className={"m-search" + (focus ? " focus" : "")}>
           <Icon name="search" size={18} />
-          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} placeholder={t("Poshak, mukut, pitambar, 4 inch…", "पोशाक, मुकुट, पीताम्बर…")} type="search" enterKeyHint="search" />
+          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} placeholder={t("Poshak, ittar, pitambar, 4 inch…", "पोशाक, इत्र, पीताम्बर…")} type="search" enterKeyHint="search" />
           {q && <button onClick={() => setQ("")} aria-label="Clear"><Icon name="close" size={16} /></button>}
         </div>
       </header>

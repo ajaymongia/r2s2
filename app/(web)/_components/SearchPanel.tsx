@@ -7,7 +7,7 @@ import { useStore } from "@/components/Store";
 import { money } from "@/lib/money";
 import type { Product } from "@/lib/catalog";
 
-const POPULAR = ["Woollen", "Velvet", "Mor mukut", "Kangan", "Radha Krishna", "Navratri", "Razai"];
+const POPULAR = ["Woollen", "Velvet", "Gulab ittar", "Chandan", "Radha Krishna", "Navratri", "Gift set"];
 
 export function SearchPanel({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
@@ -37,7 +37,7 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
       <div className="w-search-in">
         <div className="w-search-field">
           <Icon name="search" />
-          <input ref={inp} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search poshak, mukut, a festival, a fabric…" aria-label="Search" />
+          <input ref={inp} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search poshak, ittar, a festival, a fabric…" aria-label="Search" />
           <button onClick={onClose} className="w-search-x">Close</button>
         </div>
         {!showing && (

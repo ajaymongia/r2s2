@@ -14,13 +14,13 @@ export interface Post {
 }
 
 export const POSTS: Post[] = [
-  { id: "p1", img: "/img/p/yugal-rajsi-tissue-set.jpg", by: "Meera", place: "Jaipur", deity: "radha-krishna", caption: "Champagne tissue for Ekadashi. It catches the morning light.", products: ["yugal-rajsi-tissue-set", "devi-temple-mukut"], likes: 1284, when: "2h" },
-  { id: "p2", img: "/img/p/kambal-oon-poshak.jpg", by: "Kavya", place: "New Jersey", deity: "laddu-gopal", caption: "First winter for our Kanha in hand-knitted wool. Size 4 was perfect.", products: ["kambal-oon-poshak", "mor-pankh-kundan-mukut"], likes: 932, when: "4h" },
+  { id: "p1", img: "/img/p/yugal-rajsi-tissue-set.jpg", by: "Meera", place: "Jaipur", deity: "radha-krishna", caption: "Champagne tissue for Ekadashi. It catches the morning light.", products: ["yugal-rajsi-tissue-set", "gulab-ittar"], likes: 1284, when: "2h" },
+  { id: "p2", img: "/img/p/kambal-oon-poshak.jpg", by: "Kavya", place: "New Jersey", deity: "laddu-gopal", caption: "First winter for our Kanha in hand-knitted wool. Size 4 was perfect.", products: ["kambal-oon-poshak", "chandan-ittar"], likes: 932, when: "4h" },
   { id: "p3", img: "/img/p/yugal-shishir-oon-set.jpg", by: "Radhika", place: "Vrindavan", deity: "radha-krishna", caption: "Green wool for the pair, the first cold morning in Vrindavan.", products: ["yugal-shishir-oon-set"], likes: 2210, when: "5h" },
-  { id: "p4", img: "/img/p/rajkumar-zardozi-poshak.jpg", by: "Sunita", place: "Indore", deity: "laddu-gopal", caption: "Zardozi and pearls for his birthday.", products: ["rajkumar-zardozi-poshak", "rani-polki-haar"], likes: 845, when: "6h" },
-  { id: "p5", img: "/img/tm-om.jpg", by: "Ankit", place: "Pune", deity: "ganesh", caption: "Our home mandir after the Sankashti puja.", products: ["makhmal-aasan", "lakshmi-ganesh-jodi"], likes: 611, when: "8h" },
-  { id: "p6", img: "/img/p/makhmal-moti-poshak.jpg", by: "Gopika", place: "London", deity: "laddu-gopal", caption: "Emerald velvet and a pearl kanthi for Sunday darshan.", products: ["makhmal-moti-poshak", "nitya-moti-kanthi"], likes: 1520, when: "9h" },
-  { id: "p7", img: "/img/p/devi-banarasi-tissue-lehenga.jpg", by: "Pooja", place: "Kolkata", deity: "devi", caption: "Maa in Banarasi red tissue for Navratri.", products: ["devi-banarasi-tissue-lehenga", "solah-shringar-peti"], likes: 1740, when: "1d" },
+  { id: "p4", img: "/img/p/rajkumar-zardozi-poshak.jpg", by: "Sunita", place: "Indore", deity: "laddu-gopal", caption: "Zardozi and pearls for his birthday.", products: ["rajkumar-zardozi-poshak", "kewda-ittar"], likes: 845, when: "6h" },
+  { id: "p5", img: "/img/tm-om.jpg", by: "Ankit", place: "Pune", deity: "ganesh", caption: "Our home mandir after the Sankashti puja.", products: ["lakshmi-ganesh-jodi", "chandan-ittar"], likes: 611, when: "8h" },
+  { id: "p6", img: "/img/p/makhmal-moti-poshak.jpg", by: "Gopika", place: "London", deity: "laddu-gopal", caption: "Emerald velvet and a drop of gulab ittar for Sunday darshan.", products: ["makhmal-moti-poshak", "gulab-ittar"], likes: 1520, when: "9h" },
+  { id: "p7", img: "/img/p/devi-banarasi-tissue-lehenga.jpg", by: "Pooja", place: "Kolkata", deity: "devi", caption: "Maa in Banarasi red tissue for Navratri.", products: ["devi-banarasi-tissue-lehenga", "ittar-chaukdi-gift-set"], likes: 1740, when: "1d" },
   { id: "p8", img: "/img/p/shyam-dhoti-patka.jpg", by: "Harsh", place: "Dubai", deity: "krishna", caption: "Saffron dhoti for morning aarti.", products: ["shyam-dhoti-patka"], likes: 1033, when: "1d" },
   { id: "p9", img: "/img/p/yugal-makhmal-set.jpg", by: "Lalita", place: "Ahmedabad", deity: "radha-krishna", caption: "Wine velvet for my parents' anniversary.", products: ["yugal-makhmal-set"], likes: 778, when: "2d" },
 ];

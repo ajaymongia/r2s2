@@ -38,7 +38,7 @@ export function DeityPanels() {
 export function PoshakEdit() {
   const [line, setLine] = useState<LineId | "all">("all");
   const pool = useMemo(() => {
-    const all = PRODUCTS.filter((p) => p.category === "poshak" || p.category === "matching");
+    const all = PRODUCTS.filter((p) => p.category === "poshak");
     const by = DEITIES.map((d) => all.filter((p) => p.deities[0] === d.id));
     const out: Product[] = [];
     for (let i = 0; out.length < all.length && i < all.length; i++) by.forEach((g) => g[i] && !out.includes(g[i]) && out.push(g[i]));
@@ -63,10 +63,10 @@ export function PoshakEdit() {
   );
 }
 
-/* ---------- Shringar explorer: names on the left, the piece itself on the right ---------- */
+/* ---------- Ittar explorer: names on the left, the bottle itself on the right ---------- */
 export function ShringarExplorer() {
   const { currency } = useStore();
-  const items = useMemo(() => PRODUCTS.filter((p) => (p.category === "jewellery" || p.category === "mukut" || p.category === "bansuri") && p.occasions.some((o) => o !== "daily")), []);
+  const items = useMemo(() => PRODUCTS.filter((p) => p.category === "ittar"), []);
   const [on, setOn] = useState(0);
   const p: Product = items[on];
   return (
@@ -89,7 +89,7 @@ export function ShringarExplorer() {
           </div>
         ))}
         <div className="sx-card" key={p.slug}>
-          <span className="sx-kind">{p.category === "mukut" ? "Mukut" : p.category === "bansuri" ? "Bansuri" : "Jewellery"} · {p.work}</span>
+          <span className="sx-kind">Ittar · {p.contents[0]}</span>
           <b>{p.name}</b>
           <p>{p.tagline}</p>
           <Link href={`/products/${p.slug}`} className="btn btn-kumkum" data-magnetic>View the piece <Icon name="arrowRight" size={18} /></Link>
@@ -166,17 +166,15 @@ export function WordLines({ text, em = [] }: { text: string; em?: string[] }) {
 }
 
 /* ---------- Tabbed product grid for the home edits (New in and bestsellers, Laddu Gopal ji) ---------- */
-type EditKey = "all" | "new" | "best" | LineId | "shringar" | "seva";
+type EditKey = "all" | "new" | "best" | LineId;
 const EDIT_TEST: Record<EditKey, (p: Product) => boolean> = {
   all: () => true,
   new: (p) => p.badge === "New",
   best: (p) => p.badge === "Bestseller",
-  shringar: (p) => p.category === "jewellery" || p.category === "mukut" || p.category === "bansuri",
-  seva: (p) => p.category === "seva",
   designer: (p) => p.line === "designer", luxe: (p) => p.line === "luxe", woollen: (p) => p.line === "woollen", velvet: (p) => p.line === "velvet", summer: (p) => p.line === "summer",
-  puja: (p) => p.line === "puja", gifting: (p) => p.line === "gifting",
+  ittar: (p) => p.category === "ittar",
 };
-const EDIT_LABEL: Partial<Record<EditKey, string>> = { all: "All", new: "New in", best: "Bestsellers", shringar: "Shringar", seva: "Shayan and seva" };
+const EDIT_LABEL: Partial<Record<EditKey, string>> = { all: "All", new: "New in", best: "Bestsellers", ittar: "Ittar" };
 export function HomeEdit({ edit, tabs, limit = 8 }: { edit: "new-in" | "laddu-gopal"; tabs: EditKey[]; limit?: number }) {
   const [tab, setTab] = useState<EditKey>(tabs[0]);
   const pool = useMemo(() => PRODUCTS.filter((p) => (edit === "new-in" ? p.badge === "New" || p.badge === "Bestseller" : p.deities.includes("laddu-gopal"))), [edit]);
@@ -216,7 +214,7 @@ export function WinterBand() {
             <h2 id="wb-h">Warm for the cold months</h2>
           </div>
           <div className="wb-side">
-            <p>Hand-knitted wool, emerald velvet and razai sets for the cold months, with a mulmul layer so velvet never touches the murti.</p>
+            <p>Hand-knitted wool and emerald velvet for the cold months, with a mulmul layer so velvet never touches the murti.</p>
             <Link href="/collections/winter" className="wb-cta">Shop the winter wardrobe <span>{items.total}</span> <Icon name="arrowRight" size={18} /></Link>
           </div>
         </header>

@@ -24,8 +24,6 @@ export default function Home() {
       alt: "Handcrafted for Laddu Gopal: Divine Poshak in festive gota-patti and soft mulmul. Shop the collection." },
     { src: "/img/banners/mata-rani-royal-poshak.webp", mobileSrc: "/img/banners/mata-rani-royal-poshak-m.webp", href: "/collections/devi", label: "Royal Poshak for Mata Rani",
       alt: "Handcrafted for Mata Rani: Royal Poshak in royal makhmal and warm woollen. Shop the collection." },
-    { src: "/img/banners/laddu-gopal-divine-seva.webp", mobileSrc: "/img/banners/laddu-gopal-divine-seva-m.webp", href: "/collections/seva", label: "Divine Seva for Laddu Gopal",
-      alt: "Handcrafted for Laddu Gopal: Divine Seva with a sheesham jhula and a velvet razai set. Shop the collection." },
   ];
 
 
@@ -38,7 +36,7 @@ export default function Home() {
         <h2>Poshak for your Thakurji</h2>
         <p className="bi-sub">Made to measure · <span className="deva">राधा राधा श्याम श्याम</span></p>
         <div className="bi-body">
-          <p>R2S2 dresses the Thakurji in your home: poshak, mukut and shringar for Laddu Gopal, Radha Krishna, Mata Rani and every murti you serve.</p>
+          <p>R2S2 dresses the Thakurji in your home: poshak and temple ittar for Laddu Gopal, Radha Krishna, Mata Rani and every murti you serve.</p>
           <p>Every piece is measured in inches, from 2″ to 24″, and cut from Banarasi silk, velvet, wool and zari.</p>
           <p>Each one is finished by hand in Vrindavan, Jaipur, Varanasi or Lucknow, and travels with a card naming the karigar who made it.</p>
         </div>
@@ -81,7 +79,7 @@ export default function Home() {
           <div><p className="eyebrow">लड्डू गोपाल जी</p><h2>Laddu Gopal ji collection</h2></div>
           <Link href="/collections/laddu-gopal" className="link-arrow">All {PRODUCTS.filter((p) => p.deities.includes("laddu-gopal")).length} pieces <Icon name="arrowRight" size={18} /></Link>
         </header>
-        <HomeEdit edit="laddu-gopal" tabs={["all", "designer", "luxe", "woollen", "velvet", "summer", "shringar", "seva"]} />
+        <HomeEdit edit="laddu-gopal" tabs={["all", "designer", "luxe", "woollen", "velvet", "summer", "ittar"]} />
       </section>
 
       <WinterBand />
@@ -97,8 +95,8 @@ export default function Home() {
 
       <section className="sec sx-sec">
         <header className="sec-head split" data-reveal>
-          <div><p className="eyebrow">Jewellery, mukut and bansuri</p><h2>Festive special shringar</h2></div>
-          <Link href="/collections/festive-shringar" className="link-arrow">All festive shringar <Icon name="arrowRight" size={18} /></Link>
+          <div><p className="eyebrow">Temple ittar from Kannauj</p><h2>Ittar for every seva</h2></div>
+          <Link href="/collections/ittar" className="link-arrow">All ittar <Icon name="arrowRight" size={18} /></Link>
         </header>
         <div data-reveal><ShringarExplorer /></div>
       </section>

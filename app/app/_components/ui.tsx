@@ -1,5 +1,6 @@
 "use client";
 import { burstFrom } from "@/components/motion/petals";
+import { useDragSheet } from "./motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -26,32 +27,34 @@ export const formOf = (d: DeityId): Thakurji["fit"] => {
   return f === "standing" || f === "devi" ? f : "seated";
 };
 
+/* ---------- compact nav bar: glass that fades in as the large title scrolls under it ---------- */
+export function NavBar({ title }: { title: string }) {
+  return <div className="m-navbar" aria-hidden><span className="m-navbar-t">{title}</span></div>;
+}
+
 /* ---------- bottom sheet ---------- */
 export function Sheet({ open, onClose, title, children, tall, dark }: {
   open: boolean; onClose: () => void; title?: string; children: React.ReactNode; tall?: boolean; dark?: boolean;
 }) {
   const panel = useRef<HTMLDivElement>(null);
-  const start = useRef<number | null>(null);
-  const [dy, setDy] = useState(0);
+  const scrim = useRef<HTMLButtonElement>(null);
+  const { dismiss, handlers } = useDragSheet({ panel, scrim, onDismiss: onClose, enabled: open });
 
   useEffect(() => {
     if (!open) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const k = (e: KeyboardEvent) => e.key === "Escape" && dismiss();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [open, onClose]);
-
-  const down = (e: React.PointerEvent) => { start.current = e.clientY; (e.target as HTMLElement).setPointerCapture(e.pointerId); };
-  const move = (e: React.PointerEvent) => { if (start.current !== null) setDy(Math.max(0, e.clientY - start.current)); };
-  const up = () => { if (dy > 90) onClose(); start.current = null; setDy(0); };
+  }, [open, dismiss]);
 
   return (
     <div className={"m-sheet" + (open ? " open" : "") + (dark ? " dark" : "")} inert={!open}>
-      <button className="m-sheet-scrim" aria-label="Close" onClick={onClose} />
-      <div ref={panel} className={"m-sheet-panel" + (tall ? " tall" : "")} role="dialog" aria-modal="true" aria-label={title}
-        style={dy ? { transform: `translateY(${dy}px)`, transition: "none" } : undefined}>
-        <div className="m-grab" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}><span /></div>
-        {title && <div className="m-sheet-head"><b>{title}</b><button onClick={onClose} aria-label="Close" className="m-icon-btn sm"><Icon name="close" size={18} /></button></div>}
+      <button ref={scrim} className="m-sheet-scrim" aria-label="Close" onClick={() => dismiss()} />
+      <div ref={panel} className={"m-sheet-panel" + (tall ? " tall" : "")} role="dialog" aria-modal="true" aria-label={title}>
+        <div className="m-sheet-drag" {...handlers}>
+          <div className="m-grab"><span /></div>
+          {title && <div className="m-sheet-head"><b>{title}</b><button onClick={() => dismiss()} aria-label="Close" className="m-icon-btn sm"><Icon name="close" size={18} /></button></div>}
+        </div>
         <div className="m-sheet-body">{children}</div>
       </div>
     </div>

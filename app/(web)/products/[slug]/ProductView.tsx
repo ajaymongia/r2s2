@@ -168,11 +168,13 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
             {!p.madeToOrder && <button className="btn btn-line pdp-buy" onClick={buyNow}>Buy now</button>}
           </div>
 
-          <a href="#" className="pdp-wa" onClick={(e) => e.preventDefault()}>
-            <span className="pdp-wa-ico"><Icon name="camera" /></span>
-            <span><b>Photo check on WhatsApp</b>Send a photo of your Thakurji beside a ruler. We confirm the size in about 15 minutes, 8 am to 9 pm.</span>
-            <Icon name="chevronRight" size={18} />
-          </a>
+          {p.fit !== "free" && (
+            <a href="#" className="pdp-wa" onClick={(e) => e.preventDefault()}>
+              <span className="pdp-wa-ico"><Icon name="camera" /></span>
+              <span><b>Photo check on WhatsApp</b>Send a photo of your Thakurji beside a ruler. We confirm the size in about 15 minutes, 8 am to 9 pm.</span>
+              <Icon name="chevronRight" size={18} />
+            </a>
+          )}
 
           <div className="pdp-deliver">
             <div className="pdp-deliver-row">

@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
-import { CATEGORIES, DEITIES, PRODUCTS, bySlug, collectionBySlug, type Product } from "@/lib/catalog";
+import { DEITIES, LINES, LINE_IMG, POSHAK_LINES, PRODUCTS, bySlug, collectionBySlug, type Product } from "@/lib/catalog";
 import { FESTIVALS, festivalInfo, fmtDate } from "@/lib/festivals";
 import { Avatar, MCard, Sheet, ThakurjiForm, fitsThakurji, useT, device } from "./_components/ui";
 
@@ -25,17 +25,22 @@ const WEEK = [
 ] as const;
 
 const STORIES = [
-  { id: "aaj", label: "Aaj", img: "/img/p/kambal-oon-poshak.jpg", title: "Today’s shringar", text: "Hand-knitted wool and a kundan mor mukut for a cold morning in Vrindavan.", href: "/app/p/kambal-oon-poshak", cta: "Shop this look" },
-  { id: "gita", label: "Gita Jayanti", img: "/img/p/mor-pankh-kundan-mukut.jpg", title: "Gita Jayanti, 20 Dec", text: "Pitambar and a fresh mor mukut. Order by 15 December for delivery in India.", href: "/app/shop?c=festive", cta: "See the edit" },
-  { id: "new", label: "New", img: "/img/p/makhmal-moti-poshak.jpg", title: "Winter is here", text: "Wool, velvet and razai sets, sized in inches for every Thakurji.", href: "/app/shop?c=winter", cta: "Shop winter" },
-  { id: "karigar", label: "Karigar", img: "/img/cr-karigar.jpg", title: "Meet Rafiq bhai", text: "Third-generation zardozi in Bareilly. Every Utsav poshak passes through his frame.", href: "/app/darshan", cta: "Watch him work" },
+  { id: "aaj", label: "Aaj", img: "/img/p/kambal-oon-poshak.jpg", title: "Today’s shringar", text: "Hand-knitted wool and a drop of chandan ittar for a cold morning in Vrindavan.", href: "/app/p/kambal-oon-poshak", cta: "Shop this look" },
+  { id: "gita", label: "Gita Jayanti", img: "/img/p/shyam-dhoti-patka.jpg", title: "Gita Jayanti, 20 Dec", text: "Pitambar poshak and gulab ittar. Order by 15 December for delivery in India.", href: "/app/shop?c=festive", cta: "See the edit" },
+  { id: "new", label: "New", img: "/img/p/makhmal-moti-poshak.jpg", title: "Winter is here", text: "Wool and velvet poshak, sized in inches for every Thakurji.", href: "/app/shop?c=winter", cta: "Shop winter" },
+  { id: "karigar", label: "Karigar", img: "/img/cr-karigar-hindu.jpg", title: "Meet Govind ji", text: "Third-generation zardozi in Vrindavan. Every Utsav poshak passes through his frame.", href: "/app/darshan", cta: "Watch him work" },
   { id: "consult", label: "Live", img: "/img/p/yugal-shishir-oon-set.jpg", title: "Ask a sevak", text: "Unsure of a size or a festival look? A 15-minute video call with our Vrindavan team, free.", href: "/app?consult=1", cta: "Book a call" },
 ];
 
 /** True for pale swatches that need a dark tick. */
 const light = (hex: string) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 170; };
 
-const CAT_SHORT: Record<string, string> = { matching: "Matching sets", seva: "Shayan, seva", puja: "Puja, decor", potli: "Potli, shagun" };
+/* The round shortcuts under the header: every poshak line, then ittar */
+const HOME_CATS = [
+  { id: "poshak", name: "All poshak", hindi: "सब पोशाक", img: "/img/p/gota-phool-poshak.jpg" },
+  ...POSHAK_LINES.map((l) => ({ id: l, name: LINES[l].name, hindi: LINES[l].hindi, img: `/img/p/${LINE_IMG[l]}.jpg` })),
+  { id: "ittar", name: "Ittar", hindi: "इत्र", img: "/img/p/gulab-ittar.jpg" },
+];
 
 const NOTES = [
   { icon: "calendar", t: "Gita Jayanti order-by is tomorrow", d: "Order by 15 Dec for delivery in India.", when: "now" },
@@ -89,17 +94,17 @@ export default function Aaj() {
       <div className="hm-search-wrap">
         <Link href="/app/shop?focus=1" className="hm-search">
           <Icon name="search" size={19} />
-          <span>{t("Search poshak, mukut, shringar", "पोशाक, मुकुट, श्रृंगार खोजें")}</span>
+          <span>{t("Search poshak and ittar", "पोशाक और इत्र खोजें")}</span>
           <span className="hm-search-cam" aria-hidden><Icon name="camera" size={19} /></span>
         </Link>
       </div>
 
       {/* ---------- categories ---------- */}
       <nav className="hm-cats" aria-label={t("Categories", "श्रेणियाँ")}>
-        {CATEGORIES.map((c) => (
+        {HOME_CATS.map((c) => (
           <Link key={c.id} href={`/app/shop?c=${c.id}`} className="hm-cat">
             <span className="hm-cat-img"><Image src={c.img} alt="" fill sizes="128px" /></span>
-            <span>{s.lang === "hi" ? c.hindi : CAT_SHORT[c.id] ?? c.name}</span>
+            <span>{s.lang === "hi" ? c.hindi : c.name}</span>
           </Link>
         ))}
       </nav>
@@ -177,7 +182,7 @@ export default function Aaj() {
 
       {/* ---------- weekly colours ---------- */}
       <section className="hm-sec wk">
-        <div className="hm-h"><div><h2>{t("Saptahik shringar", "साप्ताहिक श्रृंगार")}</h2><p>{t("A colour for each day of the week", "सप्ताह के हर दिन का रंग")}</p></div></div>
+        <div className="hm-h"><div><h2>{t("Saptahik poshak", "साप्ताहिक पोशाक")}</h2><p>{t("A colour for each day of the week", "सप्ताह के हर दिन का रंग")}</p></div></div>
         <div className="wk-days" role="tablist" aria-label={t("Day of the week", "दिन")}>
           {WEEK.map((d, k) => {
             const isToday = k === new Date().getDay();
@@ -206,7 +211,7 @@ export default function Aaj() {
 
       {/* ---------- winter band ---------- */}
       <section className="hm-sec hm-dark">
-        <div className="hm-h"><div><h2>{t("Winter wardrobe", "सर्दियों की पोशाक")}</h2><p>{t("Wool, velvet and razai sets", "ऊन, मखमल और रज़ाई")}</p></div><Link href="/app/shop?c=winter" className="hm-link">{t("View all", "सभी")}</Link></div>
+        <div className="hm-h"><div><h2>{t("Winter wardrobe", "सर्दियों की पोशाक")}</h2><p>{t("Wool and velvet poshak", "ऊन और मखमल की पोशाक")}</p></div><Link href="/app/shop?c=winter" className="hm-link">{t("View all", "सभी")}</Link></div>
         <div className="m-rail">{winter.map((p) => <MCard key={p.slug} p={p} w={150} />)}</div>
       </section>
 
@@ -222,7 +227,7 @@ export default function Aaj() {
       <footer className="hm-foot">
         <Mark size={56} />
         <p className="deva">राधा राधा श्याम श्याम</p>
-        <span>{t("Poshak, shringar and seva, made by hand", "हाथ से बनी पोशाक, श्रृंगार और सेवा")}</span>
+        <span>{t("Poshak and ittar, made by hand", "हाथ से बनी पोशाक और इत्र")}</span>
       </footer>
 
       <Sheet open={switcher} onClose={() => { setSwitcher(false); setAdding(false); }} title={adding ? t("Add a Thakurji", "ठाकुर जी जोड़ें") : t("Shopping for", "किनके लिए")} tall={adding}>

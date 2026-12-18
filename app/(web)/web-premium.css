@@ -5,26 +5,26 @@
    ===================================================================== */
 
 /* ---------- Hero: atelier split ---------- */
-.ha { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); height: clamp(600px, calc(100svh - 166px), 820px); background: var(--kumkum); color: #F6EFE4; }
+.ha { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); height: clamp(600px, calc(100svh - 166px), 820px); background: var(--kumkum); color: #F5F6F7; }
 .ha-panel { position: relative; display: flex; flex-direction: column; padding: clamp(40px, 5vw, 80px) clamp(28px, 4.5vw, 72px) 32px; min-width: 0; }
 .ha-copy { position: relative; flex: 1; display: grid; align-items: center; }
 .ha-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .6s var(--ease), transform .8s var(--ease), visibility 0s .6s; }
 .ha-slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .7s .15s var(--ease), transform .9s .15s var(--ease), visibility 0s; }
 .w .ha-label { margin: 0 0 20px; font-size: 13px; letter-spacing: .02em; color: #D9B97A; }
-.w .ha h1 { margin: 0; max-width: 11ch; font-size: clamp(44px, 4.8vw, 76px); line-height: 1.02; letter-spacing: -.035em; color: #FBF5EA; }
+.w .ha h1 { margin: 0; max-width: 11ch; font-size: clamp(44px, 4.8vw, 76px); line-height: 1.02; letter-spacing: -.035em; color: #F5F6F7; }
 .w .ha-body { margin: 22px 0 0; max-width: 32rem; font-size: 16px; line-height: 1.65; color: rgba(246, 239, 228, .78); }
 .ha-cta { display: flex; align-items: center; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
-.ha-btn { display: inline-flex; align-items: center; height: 52px; padding: 0 30px; border-radius: 999px; background: #F6EFE4; color: var(--kumkum); font-size: 14.5px; font-weight: 600; transition: background-color .25s; }
+.ha-btn { display: inline-flex; align-items: center; height: 52px; padding: 0 30px; border-radius: 999px; background: #F5F6F7; color: var(--kumkum); font-size: 14.5px; font-weight: 600; transition: background-color .25s; }
 .ha-btn:hover { background: #fff; }
-.ha-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 3px; border-bottom: 1px solid rgba(246, 239, 228, .4); color: #F6EFE4; font-size: 14.5px; font-weight: 500; transition: border-color .25s; }
-.ha-link:hover { border-color: #F6EFE4; }
+.ha-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 3px; border-bottom: 1px solid rgba(246, 239, 228, .4); color: #F5F6F7; font-size: 14.5px; font-weight: 500; transition: border-color .25s; }
+.ha-link:hover { border-color: #F5F6F7; }
 .ha-foot { display: flex; align-items: center; gap: 20px; padding-top: 22px; border-top: 1px solid rgba(246, 239, 228, .18); }
 .ha-count { font-size: 13px; color: rgba(246, 239, 228, .6); font-variant-numeric: tabular-nums; }
-.ha-count b { color: #F6EFE4; font-weight: 600; }
+.ha-count b { color: #F5F6F7; font-weight: 600; }
 .ha-dots { display: flex; gap: 8px; }
 .ha-dots button { width: 44px; height: 24px; padding: 0; display: grid; align-items: center; background: none; border: 0; cursor: pointer; }
 .ha-dots i { position: relative; display: block; height: 2px; overflow: hidden; background: rgba(246, 239, 228, .25); }
-.ha-dots button.on i::after { content: ""; position: absolute; inset: 0; background: #F6EFE4; transform-origin: left; animation: haProg 8s linear both; }
+.ha-dots button.on i::after { content: ""; position: absolute; inset: 0; background: #F5F6F7; transform-origin: left; animation: haProg 8s linear both; }
 .ha-dots button.on.paused i::after, .ha:not(.ready) .ha-dots i::after { animation-play-state: paused; }
 @keyframes haProg { from { transform: scaleX(0); } }
 .ha-media { position: relative; overflow: hidden; background: #0F3B37; }
@@ -49,19 +49,19 @@
 /* ---------- Shape and chrome: near-square, solid, quiet ---------- */
 .w { --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px; --r-img: 22px; }
 .w .btn { height: 50px; padding: 0 28px; border-radius: 999px; font-size: 14.5px; font-weight: 600; letter-spacing: .01em; box-shadow: none; }
-.w .btn-kumkum { background: var(--kumkum); color: #FBF5EA; box-shadow: none; }
+.w .btn-kumkum { background: var(--kumkum); color: #F5F6F7; box-shadow: none; }
 .w .btn-kumkum:hover { background: var(--kumkum); }
 .w .btn-line { background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none; }
 .w .btn-line:hover { background: transparent; color: #fff; border-color: var(--kumkum); }
-.w .btn-light { background: #F6EFE4; color: var(--kumkum); box-shadow: none; }
+.w .btn-light { background: #F5F6F7; color: var(--kumkum); box-shadow: none; }
 .btn-shine::after { display: none !important; }
 .link-u { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 3px; border-bottom: 1px solid currentColor; font-size: 14.5px; font-weight: 600; color: var(--kumkum); transition: gap .25s var(--ease); }
 .link-u:hover { gap: 12px; }
 .w .link-arrow { color: var(--kumkum); }
 .w .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--gold-ink); }
 .w .sec-head h2, .w .pi h2, .w .uc h2, .w .yugal-copy h2, .w .karigar-copy h2, .w .remind h2 { font-size: clamp(32px, 3.3vw, 50px); line-height: 1.06; }
-.w-note { background: var(--kumkum) !important; color: #F3E7DA; }
-.w-note a { color: #F3E7DA; }
+.w-note { background: var(--kumkum) !important; color: #E9EBEE; }
+.w-note a { color: #E9EBEE; }
 html[data-hdr="b"] .w-nav-one .w-nav-a::after { background: var(--kumkum); height: 1px; }
 .w-head .w-badge, .w .w-badge { background: var(--kumkum); }
 /* No glow, no halos, no ornament repeats */
@@ -103,7 +103,7 @@ html[data-hdr="b"] .w-nav-one .w-nav-a::after { background: var(--kumkum); heigh
 
 /* ---------- Poshak line filters: capsules ---------- */
 .w .pe-filters button { border-radius: 999px; }
-.w .pe-filters button[aria-selected="true"], .w .pe-filters button.on { background: var(--kumkum); border-color: var(--kumkum); color: #FBF5EA; }
+.w .pe-filters button[aria-selected="true"], .w .pe-filters button.on { background: var(--kumkum); border-color: var(--kumkum); color: #F5F6F7; }
 
 /* ---------- Festival calendar ---------- */
 .uc { max-width: var(--max); margin: clamp(72px, 9vw, 136px) auto 0; padding: clamp(40px, 5vw, 72px) var(--pad); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
@@ -170,7 +170,7 @@ html[data-hdr="b"] .w-nav-one .w-nav-a::after { background: var(--kumkum); heigh
 
 /* ---------- Footer: full-bleed oxblood-black ---------- */
 .w .w-foot { margin: clamp(72px, 9vw, 136px) 0 0; border-radius: 0; background: #0A2523; }
-.w .w-foot-promise { background: none; border-bottom: 1px solid rgba(243, 231, 218, .12); }
+.w .w-foot-promise { background: none; border-bottom: 1px solid rgba(233, 235, 238, .12); }
 .w .w-foot-promise svg { color: #D9B97A; }
 
 /* ---------- Round 2 tidy ---------- */
@@ -258,7 +258,7 @@ html[data-hdr="b"] .w-nav-one .w-nav-a::after { background: var(--kumkum); heigh
 
 /* ---------- Teal brand: hero panel label and plates ---------- */
 .w .ha-label, .w .remind .eyebrow { color: #F4E4BE; }
-.logo-plate { display: inline-grid; place-items: center; padding: 10px; border-radius: 50%; background: #FBF7EE; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .5); }
+.logo-plate { display: inline-grid; place-items: center; padding: 10px; border-radius: 50%; background: #F5F6F7; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .5); }
 .logo-plate img { display: block; }
 .w-logo img { display: block; transition: transform .4s var(--ease); }
 html[data-hdr="b"] .w-head.scrolled .w-logo { transform: scale(.8); }
@@ -279,7 +279,7 @@ html[data-hdr="b"] .w-head.scrolled .w-logo { transform: scale(.8); }
 .w .btn-light { --btn-fill: #FFFFFF; }
 .w .btn-light:hover { color: var(--kumkum); }
 .w .ha-btn { --btn-fill: #0F3B37; }
-.w .ha-btn:hover { color: #FBF5EA; }
+.w .ha-btn:hover { color: #F5F6F7; }
 .w .btn-dark { --btn-fill: #0F3B37; }
 .w .link-arrow { --btn-fill: var(--kumkum); }
 .w .link-arrow:hover { color: #fff; background: transparent; border-color: var(--kumkum); }

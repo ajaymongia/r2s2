@@ -1,6 +1,6 @@
 /* ============ R2S2 app v2 · flat colours, shopping-app structure ============
    Teal #1C7C73 for the header and actions, deep teal #0F2D2A for dark bands,
-   ivory #FBF6EC for the emblem disc, gold #E2C48A only on dark surfaces.
+   ivory #F3F4F6 for the emblem disc, gold #E2C48A only on dark surfaces.
    No gradients anywhere: depth comes from white sections on a warm grey page. */
 
 .m-stage {
@@ -117,7 +117,7 @@
 .hm-fest-days { flex: none; width: 58px; height: 58px; border-radius: 12px; background: var(--hm-deep); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
 .hm-fest-days b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hm-fest-days span { font-size: 10.5px; margin-top: 3px; color: var(--hm-gold); }
-.hm-fest-clock { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; background: #FBEFE6; color: #8A3A1C; font-size: 12.5px; font-weight: 500; }
+.hm-fest-clock { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; background: #F3F4F6; color: #8A3A1C; font-size: 12.5px; font-weight: 500; }
 
 /* bestsellers: tinted panel of white tiles */
 .hm-best { background: var(--hm-tint); }
@@ -270,7 +270,7 @@
 .pd-del b { font-size: 14.5px; font-weight: 600; }
 .pd-del em { font-style: normal; font-weight: 600; color: var(--hm-teal); }
 .pd-del small { font-size: 12.5px; color: var(--hm-mute); }
-.pd-mto { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: #FBEFE6; color: #8A3A1C; font-size: 12.5px; line-height: 1.45; }
+.pd-mto { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: #F3F4F6; color: #8A3A1C; font-size: 12.5px; line-height: 1.45; }
 .pd-mto svg { flex: none; margin-top: 1px; }
 .pd-promise { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--hm-line); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .pd-promise li { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 11px; line-height: 1.3; color: var(--hm-ink2); font-weight: 500; }
@@ -683,3 +683,135 @@
 .hm-trust b { font-size: 12.5px; font-weight: 600; color: var(--hm-ink); white-space: nowrap; }
 .hm-trust em { font-style: normal; font-size: 11px; line-height: 1.35; color: var(--hm-mute); max-width: 100px; }
 .hm-trust .hm-trust-ico { display: grid; place-items: center; flex-direction: row; color: var(--hm-teal); min-width: 40px; }
+
+/* ============ fluid interaction (Apple "Designing Fluid Interfaces") ============ */
+/* No 300ms tap delay and no grey flash; feedback starts on press, not on release */
+.m-device :is(a, button, [role="button"], label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.m-device :is(.m-btn, .pd-btn, .pg-pay, .ck-change, .ck-kind button, .ck-mode, .pg-list button, .pg-apps button, .pg-banks button,
+  .hm-cat, .wk-days button, .m-icon-btn, .pd-sizes button, .m-chip, .hm-trust li, .m-card-wish, .pg-x) {
+  transition-property: transform, background-color, border-color, color, opacity;
+  transition-duration: .32s; transition-timing-function: cubic-bezier(.2, .9, .25, 1);
+}
+.m-device :is(.m-btn, .pd-btn, .pg-pay, .ck-change, .ck-kind button, .m-icon-btn, .pd-sizes button, .m-chip, .m-card-wish, .pg-x):not(:disabled):active { transform: scale(.96); transition-duration: .08s; }
+.m-device :is(.ck-mode, .pg-list button, .pg-banks button, .hm-trust li):not(:disabled):active { transform: scale(.985); transition-duration: .08s; }
+.m-device :is(.hm-cat, .pg-apps button, .wk-days button):active { transform: scale(.92); transition-duration: .08s; }
+.m-device :is(.m-card-img, .hm-best a, .hm-deities a) { transition: transform .32s cubic-bezier(.2, .9, .25, 1); }
+.m-device :is(.m-card-img, .hm-best a, .hm-deities a):active { transform: scale(.98); transition-duration: .08s; }
+
+/* Tab lens: moves on transform (not left), follows the finger while scrubbing, grows a little like a lifted drop of glass */
+.m-tabs .m-tabs-ind, .m-tabs.dark .m-tabs-ind {
+  left: 6px; transform: translateX(calc(var(--ti, 0) * 100%));
+  transition: transform .5s cubic-bezier(.3, 1.25, .5, 1), opacity .25s, scale .25s cubic-bezier(.2, .9, .25, 1);
+}
+.m-tabs .m-tabs-ind.scrub { transition: opacity .25s, scale .25s cubic-bezier(.2, .9, .25, 1); scale: 1.12 1.1; background: rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(28, 124, 115, .18), 0 6px 18px -6px rgba(20, 24, 28, .25); }
+.m-tabs.dark .m-tabs-ind.scrub { background: rgba(255, 255, 255, .24); }
+.m-tabs { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.m-tabs a { -webkit-touch-callout: none; }
+.m-tabs a:active .tab-ico { transform: scale(.88); transition-duration: .08s; }
+
+/* Sheets: the whole top (grab bar and title) is a drag handle */
+.m-sheet-drag { flex: none; touch-action: none; cursor: grab; }
+.m-sheet-drag:active { cursor: grabbing; }
+.m-sheet-panel { transition: transform .42s cubic-bezier(.2, .9, .25, 1); will-change: transform; }
+.pg-head { touch-action: none; position: relative; padding-top: 18px; }
+.pg-grab { position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(255, 255, 255, .45); }
+.pg-sheet { transition: transform .42s cubic-bezier(.2, .9, .25, 1); }
+/* Materialize, don't just fade: the scrim dims and the screen behind recedes a touch */
+.pg-scrim, .m-sheet-scrim { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); transition: opacity .3s, backdrop-filter .3s; }
+.pg.open .pg-scrim, .m-sheet.open .m-sheet-scrim { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+
+/* Large type tightens, small type stays open */
+.m-device :is(.hm-sec h2, .pd-head h1, .ck-row.tot b, .pg-amt b, .m-buybar-price b) { letter-spacing: -.015em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-device :is(.m-btn, .pd-btn, .pg-pay, .ck-mode, .hm-cat, .m-card-img):active { transform: none; }
+  .m-tabs .m-tabs-ind { transition: opacity .2s; }
+  .m-sheet-panel, .pg-sheet { transition: opacity .2s; }
+}
+@media (prefers-reduced-transparency: reduce) { .pg-scrim, .m-sheet-scrim, .pg.open .pg-scrim, .m-sheet.open .m-sheet-scrim { backdrop-filter: none; } }
+.m-tabs a, .m-tabs img, .m-tabs svg { -webkit-user-drag: none; }
+.m-tabs .m-tabs-ind.scrub { background: rgba(28, 124, 115, .16); }
+
+/* ================= Apple design language pass ================= */
+/* Type: tracking tightens as size grows, leading tightens with it; body stays at 0 */
+.m-shop-title h1, .m-plain-head h1 { font-size: 32px; font-weight: 600; line-height: 1.1; letter-spacing: -.024em; }
+.hm-h h2, .ck-h, .m-sheet-head b { letter-spacing: -.012em; }
+.m-device :is(small, .m-fine, .pg-secure, .hm-trust em) { letter-spacing: .005em; }
+
+/* Compact nav bar: zero height in the flow, glass and a hairline appear only once content is under it */
+.m-navbar { position: sticky; top: 0; z-index: 35; height: calc(var(--sat) + 44px); margin-bottom: calc(-1 * (var(--sat) + 44px));
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; pointer-events: none; }
+.m-navbar::before { content: ""; position: absolute; inset: 0; opacity: var(--sy, 0);
+  background: rgba(245, 246, 247, .78); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 -1px 0 rgba(20, 24, 28, .08); }
+.m-navbar-t { position: relative; font-size: 16px; font-weight: 600; letter-spacing: -.012em; color: var(--hm-ink);
+  opacity: clamp(0, calc(var(--sy, 0) * 3 - 2), 1); transform: translateY(calc((1 - var(--sy, 0)) * 6px)); }
+/* the large title gives way as it slides under the bar */
+.m-shop-title h1, .m-plain-head h1 { opacity: calc(1 - var(--sy, 0) * .85); transform-origin: left center; }
+
+/* Product and checkout bars become material: content scrolls under them; the divider is a scroll edge, not a fixed line */
+.pd-bar, .ck-bar { background: rgba(255, 255, 255, .76); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 0; box-shadow: inset 0 -1px 0 rgba(20, 24, 28, calc(var(--sy, 0) * .09)); }
+.ck-bar + .ck-steps { border-top: 0; }
+.m-buybar { background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+
+/* Toast: a dark glass capsule that materializes (blur + scale), and leaves the way it came */
+.m-toast { border-radius: 22px; background: rgba(22, 24, 27, .82); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); transform: translateY(14px) scale(.92); filter: blur(6px); opacity: 0;
+  transition: transform .5s cubic-bezier(.3, 1.25, .5, 1), opacity .22s, filter .3s; }
+.m-toast.on { transform: none; filter: none; opacity: 1; }
+
+/* Page moves: no hairline jumps while a transition or swipe runs */
+.m-screen { will-change: auto; }
+.m-screen.swiping { box-shadow: -1px 0 0 rgba(20, 24, 28, .1); overflow: hidden; }
+.m-screen.swiping :is(.m-buybar, .ck-buy) { transform: translateY(var(--st, 0)); }
+.m-edge { position: absolute; left: 0; top: calc(var(--sat) + 56px); bottom: 90px; width: 18px; z-index: 60; touch-action: none; }
+.m-back-hint { position: absolute; left: 10px; top: 50%; z-index: 59; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+  background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--hm-ink2);
+  box-shadow: inset 0 0 0 1px rgba(20, 24, 28, .08); opacity: 0; transform: translate3d(0, -50%, 0) scale(.8); transition: background-color .2s, color .2s; }
+.m-back-hint.go { background: var(--hm-teal); color: #fff; box-shadow: none; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .m-navbar::before, .pd-bar, .ck-bar, .m-buybar { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .m-toast { background: #16181B; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .m-navbar::before, .pd-bar, .ck-bar { background: #fff; box-shadow: inset 0 -1px 0 rgba(20, 24, 28, .4); }
+}
+@media (prefers-reduced-motion: reduce) { .m-toast { transform: none; filter: none; transition: opacity .2s; } }
+.m-screen.swiping :is(.m-sheet, .pg) { transform: translateY(var(--st, 0)); }
+.m-screen.swiping .m-sheet:not(.open) { visibility: hidden; }
+
+
+/* ===== App banner reveal (same motion as the website hero) ===== */
+.hm-bn { --drag: 0px; position: relative; margin: 0 12px; aspect-ratio: 1599 / 2000; border-radius: 18px; overflow: hidden; isolation: isolate; background: var(--hm-ivory); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hm-bn-slide { position: absolute; inset: 0; z-index: 0; visibility: hidden; -webkit-user-drag: none; }
+.hm-bn-slide.on { z-index: 2; visibility: visible; }
+.hm-bn-slide.leaving { z-index: 1; visibility: visible; }
+.hm-bn-pic { position: absolute; inset: 0; display: block; }
+.hm-bn-pic img { object-fit: cover; -webkit-user-drag: none; }
+.hm-bn-slide.on .hm-bn-pic { transform: translate3d(calc(var(--drag) * .4), 0, 0); transition: transform .5s cubic-bezier(.2, .9, .25, 1); }
+.hm-bn.dragging .hm-bn-slide.on .hm-bn-pic { transition: none; }
+.hm-bn-slide.on .hm-bn-pic img { animation: hmBnSettle 7s cubic-bezier(.2, .6, .3, 1) both; }
+@keyframes hmBnSettle { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hm-bn-slide.entering { animation: hmBnWipe 1.1s cubic-bezier(.77, 0, .18, 1) both; }
+.hm-bn-slide.entering .hm-bn-pic img { animation: hmBnArrive 1.5s cubic-bezier(.2, .8, .2, 1) both, hmBnSettle 7s 1.1s cubic-bezier(.2, .6, .3, 1) both; }
+@keyframes hmBnWipe { from { clip-path: inset(0 0 0 100% round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+@keyframes hmBnArrive { from { transform: translate3d(14%, 0, 0) scale(1.14); } to { transform: scale(1.06); } }
+.hm-bn.back .hm-bn-slide.entering { animation-name: hmBnWipeBack; }
+.hm-bn.back .hm-bn-slide.entering .hm-bn-pic img { animation-name: hmBnArriveBack, hmBnSettle; }
+@keyframes hmBnWipeBack { from { clip-path: inset(0 100% 0 0 round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+@keyframes hmBnArriveBack { from { transform: translate3d(-14%, 0, 0) scale(1.14); } to { transform: scale(1.06); } }
+.hm-bn-slide.leaving .hm-bn-pic { animation: hmBnLeave 1.1s cubic-bezier(.77, 0, .18, 1) both; }
+.hm-bn.back .hm-bn-slide.leaving .hm-bn-pic { animation-name: hmBnLeaveBack; }
+.hm-bn-slide.leaving::after { content: ""; position: absolute; inset: 0; background: #0A2523; animation: hmBnDim 1.1s cubic-bezier(.77, 0, .18, 1) both; }
+@keyframes hmBnLeave { to { transform: translate3d(-20%, 0, 0) scale(.97); } }
+@keyframes hmBnLeaveBack { to { transform: translate3d(20%, 0, 0) scale(.97); } }
+@keyframes hmBnDim { from { opacity: 0; } to { opacity: .45; } }
+.hm-ban-dots button.on i.run { animation: hmBnFill linear both; transform: scaleX(0); }
+@keyframes hmBnFill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .hm-bn-slide.entering, .hm-bn-slide.leaving .hm-bn-pic, .hm-bn-slide.leaving::after, .hm-bn-slide.on .hm-bn-pic img, .hm-bn-slide.entering .hm-bn-pic img { animation: none; }
+  .hm-bn-slide.entering { animation: hmBnFade .35s ease both; }
+}
+@keyframes hmBnFade { from { opacity: 0; } }

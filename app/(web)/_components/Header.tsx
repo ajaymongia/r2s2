@@ -6,19 +6,18 @@ import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
 import { Mark } from "@/components/Logo";
-import { DEITIES, KINDS, LINES, POSHAK_LINES, deityName, type KindId } from "@/lib/catalog";
+import { DEITIES, LINES, POSHAK_LINES, deityName } from "@/lib/catalog";
 import { CURRENCIES, type Currency } from "@/lib/money";
 import { SearchPanel } from "./SearchPanel";
 
 export interface FestivalTeaser { slug: string; name: string; dateLabel: string; daysLeft: number; orderBy: string; open: boolean; img: string; collection: string }
 
-const NAV: { label: string; href: string; mega?: "deity" | "poshak" | "shringar" | "seva" | "festivals" }[] = [
+const NAV: { label: string; href: string; mega?: "deity" | "poshak" | "ittar" | "festivals" }[] = [
   { label: "New in", href: "/collections/new-in" },
   { label: "Bestsellers", href: "/collections/bestsellers" },
   { label: "Thakurji", href: "/collections/all", mega: "deity" },
   { label: "Poshak", href: "/collections/poshak", mega: "poshak" },
-  { label: "Shringar", href: "/collections/festive-shringar", mega: "shringar" },
-  { label: "Seva and puja", href: "/collections/seva", mega: "seva" },
+  { label: "Ittar", href: "/collections/ittar", mega: "ittar" },
   { label: "Festivals", href: "/festivals", mega: "festivals" },
   { label: "Gifting", href: "/collections/gifting" },
 ];
@@ -138,26 +137,18 @@ export function Header({ festivals }: { festivals: FestivalTeaser[] }) {
             )}
             {mega === "poshak" && (
               <div className="w-mega-in mega-cols">
-                <div><h4>By line</h4>{POSHAK_LINES.map((l) => <Link key={l} href={`/collections/${l}`}>{LINES[l].name} · {LINES[l].en.toLowerCase()}</Link>)}<Link href="/collections/matching">Mandir matching sets</Link></div>
+                <div><h4>By line</h4>{POSHAK_LINES.map((l) => <Link key={l} href={`/collections/${l}`}>{LINES[l].name} · {LINES[l].en.toLowerCase()}</Link>)}</div>
                 <div><h4>By Thakurji</h4>{DEITIES.map((d) => <Link key={d.id} href={`/collections/${d.id}`}>{d.name}</Link>)}</div>
                 <div><h4>By occasion</h4><Link href="/collections/winter">Winter wardrobe</Link><Link href="/collections/basant">Basant Panchami</Link><Link href="/collections/janmashtami">Janmashtami</Link><Link href="/collections/navratri">Navratri</Link><Link href="/collections/diwali">Diwali</Link></div>
-                <Link href="/collections/winter" className="mega-feature"><Image src="/img/p/kambal-oon-poshak.jpg" alt="" fill sizes="320px" /><span><em>Winter</em>Wool, velvet and razai <Icon name="arrowRight" size={16} /></span></Link>
+                <Link href="/collections/winter" className="mega-feature"><Image src="/img/p/kambal-oon-poshak.jpg" alt="" fill sizes="320px" /><span><em>Winter</em>Wool and velvet poshak <Icon name="arrowRight" size={16} /></span></Link>
               </div>
             )}
-            {mega === "shringar" && (
+            {mega === "ittar" && (
               <div className="w-mega-in mega-cols">
-                <div><h4>Jewellery</h4>{(Object.keys(KINDS) as KindId[]).map((k) => <Link key={k} href={`/collections/${k}`}>{KINDS[k]}</Link>)}</div>
-                <div><h4>Mukut and bansuri</h4><Link href="/products/mor-pankh-kundan-mukut">Mor mukut</Link><Link href="/products/devi-temple-mukut">Temple mukut</Link><Link href="/products/pagdi-kalangi-set">Pagdi and kalangi</Link><Link href="/products/mor-chandrika">Mor chandrika</Link><Link href="/collections/bansuri">Bansuri</Link></div>
-                <div><h4>Our material rules</h4><p className="mega-p">Plating, stones and metal are listed piece by piece. Peacock feathers are naturally shed, never plucked. Nothing is leather.</p></div>
-                <Link href="/collections/festive-shringar" className="mega-feature"><Image src="/img/p/solah-shringar-peti.jpg" alt="" fill sizes="320px" /><span><em>Shringar</em>Festive special shringar <Icon name="arrowRight" size={16} /></span></Link>
-              </div>
-            )}
-            {mega === "seva" && (
-              <div className="w-mega-in mega-cols">
-                <div><h4>Shayan and seva</h4><Link href="/products/shishir-razai-set">Winter razai set</Link><Link href="/products/grishma-shayan-set">Summer bed set</Link><Link href="/products/makhmal-aasan">Aasan</Link><Link href="/products/zari-chhatra">Chhatra</Link></div>
-                <div><h4>Puja and decor</h4><Link href="/products/gota-toran">Toran</Link><Link href="/products/brass-deepak-jodi">Deepak</Link><Link href="/products/kundan-latkan-jodi">Latkan</Link><Link href="/products/gulab-attar">Attar</Link></div>
-                <div><h4>Potli and shagun</h4><Link href="/products/zari-potli-set">Brocade potli</Link><Link href="/products/shagun-lifafa-set">Shagun lifafa</Link><Link href="/collections/gifting">All gifting</Link></div>
-                <Link href="/collections/seva" className="mega-feature"><Image src="/img/p/shishir-razai-set.jpg" alt="" fill sizes="320px" /><span><em>Seva</em>Shayan for the cold nights <Icon name="arrowRight" size={16} /></span></Link>
+                <div><h4>Single ittar</h4><Link href="/products/gulab-ittar">Gulab · rose</Link><Link href="/products/chandan-ittar">Chandan · sandalwood</Link><Link href="/products/mogra-ittar">Mogra · jasmine</Link><Link href="/products/kewda-ittar">Kewda</Link><Link href="/products/khus-ittar">Khus · vetiver</Link></div>
+                <div><h4>To gift</h4><Link href="/products/ittar-chaukdi-gift-set">Ittar chaukdi gift set</Link><Link href="/collections/gifting">All gifting</Link></div>
+                <div><h4>How we make it</h4><p className="mega-p">Distilled the slow deg-bhapka way in Kannauj, into a sandalwood base. No alcohol, so it is fit to offer. A drop on the poshak, never on the murti.</p></div>
+                <Link href="/collections/ittar" className="mega-feature"><Image src="/img/p/ittar-chaukdi-gift-set.jpg" alt="" fill sizes="320px" /><span><em>Ittar</em>Temple ittar from Kannauj <Icon name="arrowRight" size={16} /></span></Link>
               </div>
             )}
             {mega === "festivals" && (
@@ -204,7 +195,7 @@ export function Header({ festivals }: { festivals: FestivalTeaser[] }) {
           </div>
           <div className="fm-side">
             <p className="fm-h">Browse</p>
-            {[...NAV.filter((n) => n.label !== "Thakurji"), { label: "Mandir matching sets", href: "/collections/matching" }, { label: "Jewellery", href: "/collections/jewellery" }].map((n, k) => <Link key={n.label} href={n.href} className="fm-s" style={{ ["--k" as string]: k + 3 }} tabIndex={drawer ? 0 : -1}>{n.label}</Link>)}
+            {[...NAV.filter((n) => n.label !== "Thakurji"), { label: "Winter wardrobe", href: "/collections/winter" }].map((n, k) => <Link key={n.label} href={n.href} className="fm-s" style={{ ["--k" as string]: k + 3 }} tabIndex={drawer ? 0 : -1}>{n.label}</Link>)}
             <p className="fm-h">Yours</p>
             {ready && user
               ? <button type="button" className="fm-s" onClick={signOut} tabIndex={drawer ? 0 : -1}>Signed in as {user.name} · Sign out</button>

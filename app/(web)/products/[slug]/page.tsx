@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <ProductView p={p} festivals={fest} />
 
       <section className="making">
-        <div className="making-img"><Image src={p.karigar.craft.includes("zari") ? "/img/cr-yellow.jpg" : p.category !== "poshak" && p.category !== "matching" ? "/img/cr-hands.jpg" : "/img/cr-hands.jpg"} alt="" fill sizes="(max-width: 900px) 100vw, 40vw" /></div>
+        <div className="making-img"><Image src={p.karigar.craft.includes("zari") ? "/img/cr-yellow.jpg" : "/img/cr-hands.jpg"} alt="" fill sizes="(max-width: 900px) 100vw, 40vw" /></div>
         <div className="making-copy">
           <p className="eyebrow">The karigar card</p>
           <h2>{p.karigar.workshop}, {p.karigar.place.split(",")[0]}</h2>

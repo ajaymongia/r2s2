@@ -7,7 +7,7 @@ import { Icon } from "@/components/Icon";
 import { DEITIES, PRODUCTS, bySlug } from "@/lib/catalog";
 import { findSize } from "@/lib/sizing";
 import { CURRENCIES, money, type Currency } from "@/lib/money";
-import { MCard, Sheet, ThakurjiForm, fitsThakurji, useT } from "../_components/ui";
+import { MCard, Sheet, ThakurjiForm, fitsThakurji, useT, NavBar } from "../_components/ui";
 
 export default function ThakurjiTab() {
   const s = useStore();
@@ -19,6 +19,7 @@ export default function ThakurjiTab() {
 
   return (
     <div className="m-page">
+      <NavBar title={t("My Thakurji", "मेरे ठाकुर जी")} />
       <header className="m-plain-head">
         <h1>{t("My Thakurji", "मेरे ठाकुर जी")}</h1>
         <button className="m-icon-btn" onClick={() => setForm("new")} aria-label="Add a Thakurji"><Icon name="plus" size={22} /></button>
@@ -92,7 +93,7 @@ export default function ThakurjiTab() {
       <section className="m-sec" id="reminders">
         <div className="m-sec-h"><h2>{t("Reminders on WhatsApp", "व्हाट्सएप पर याद")}</h2></div>
         <div className="m-group">
-          {([["festivals", t("Festival order-by dates", "उत्सव की अंतिम तिथि"), t("A week before each one", "हर उत्सव से एक हफ़्ता पहले")], ["season", t("Seasonal wardrobe", "मौसम की पोशाक"), t("When it is time for velvet, or mulmul", "मखमल या मलमल का समय")], ["weekly", t("Saptahik shringar", "साप्ताहिक श्रृंगार"), t("Sunday evening, for the week ahead", "हर रविवार शाम")]] as const).map(([k, a, b]) => (
+          {([["festivals", t("Festival order-by dates", "उत्सव की अंतिम तिथि"), t("A week before each one", "हर उत्सव से एक हफ़्ता पहले")], ["season", t("Seasonal wardrobe", "मौसम की पोशाक"), t("When it is time for velvet, or mulmul", "मखमल या मलमल का समय")], ["weekly", t("Saptahik poshak", "साप्ताहिक पोशाक"), t("Sunday evening, for the week ahead", "हर रविवार शाम")]] as const).map(([k, a, b]) => (
             <label key={k} className="m-row">
               <span><b>{a}</b><em>{b}</em></span>
               <input type="checkbox" className="m-toggle" checked={s.reminders[k]} onChange={(e) => s.setReminder(k, e.target.checked)} />

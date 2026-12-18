@@ -205,7 +205,7 @@ export function PView({ slug }: { slug: string }) {
 
       {pairs.length > 0 && (
         <section className="pd-sec">
-          <h2 className="pd-h">{t("Complete the shringar", "श्रृंगार पूरा करें")}</h2>
+          <h2 className="pd-h">{t("Complete the look", "साथ में पहनाएँ")}</h2>
           <div className="m-rail pd-rail">{pairs.map((x) => <MCard key={x.slug} p={x} w={150} />)}</div>
         </section>
       )}
