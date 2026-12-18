@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useStore, type Thakurji } from "@/components/Store";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { DEITIES, type DeityId, type Product } from "@/lib/catalog";
 import { findSize, sizeFor } from "@/lib/sizing";
 import { money } from "@/lib/money";

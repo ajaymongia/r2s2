@@ -2,11 +2,15 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
-import { Icon } from "@/components/Icon";
-import { CATEGORIES, COLLECTIONS, DEITIES, PRODUCTS, collectionBySlug, type CategoryId, type DeityId } from "@/lib/catalog";
+import { Icon } from "@/components/DuoIcon";
+import { CATEGORIES, COLLECTIONS, DEITIES, LINES, LINE_IMG, POSHAK_LINES, PRODUCTS, collectionBySlug, type CategoryId, type DeityId, type LineId } from "@/lib/catalog";
 import { Avatar, MCard, Sheet, fitsThakurji, useT, NavBar } from "../_components/ui";
 
 const EDITS = ["winter", "festive", "nitya", "janmashtami", "navratri", "gifting", "made-to-order"];
+/* One soft tint per line, so the browse grid reads at a glance. */
+const TINT: Record<LineId, string> = { designer: "#FBEBD7", luxe: "#EEE8F6", woollen: "#E2EBF6", velvet: "#F6E1E5", summer: "#E0F1EA", ittar: "#FAE5EA" };
+const LINE_TILES: { id: LineId; img: string }[] = [...POSHAK_LINES.map((l) => ({ id: l, img: `/img/p/${LINE_IMG[l]}.jpg` })), { id: "ittar" as LineId, img: "/img/p/gulab-ittar.jpg" }];
+const count = (f: (p: (typeof PRODUCTS)[number]) => boolean) => PRODUCTS.filter(f).length;
 type Sort = "featured" | "new" | "price-asc" | "price-desc" | "rating";
 
 export default function Shop() {
@@ -59,9 +63,9 @@ export default function Shop() {
 
   return (
     <div className="m-page">
-      <NavBar title={t("Shop", "दुकान")} />
+      <NavBar title={t("Categories", "श्रेणियाँ")} />
       <header className="m-shop-head">
-        <div className="m-shop-title"><h1>{t("Shop", "दुकान")}</h1><span>{t(`${PRODUCTS.length} pieces, all sized by inches`, `${PRODUCTS.length} पोशाकें, इंच के नाप में`)}</span></div>
+        <div className="m-shop-title"><h1>{t("Categories", "श्रेणियाँ")}</h1><span>{t(`${PRODUCTS.length} pieces, all sized by inches`, `${PRODUCTS.length} पोशाकें, इंच के नाप में`)}</span></div>
         <div className={"m-search" + (focus ? " focus" : "")}>
           <Icon name="search" size={18} />
           <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} placeholder={t("Poshak, ittar, pitambar, 4 inch…", "पोशाक, इत्र, पीताम्बर…")} type="search" enterKeyHint="search" />
@@ -69,38 +73,77 @@ export default function Shop() {
         </div>
       </header>
 
-      <div className="m-deities" role="list">
-        <button role="listitem" className={!deity ? "on" : ""} onClick={() => setDeity(null)}><span className="m-deity-all"><Icon name="grid" size={22} /></span><span>{t("All", "सभी")}</span></button>
-        {DEITIES.map((d) => (
-          <button role="listitem" key={d.id} className={deity === d.id ? "on" : ""} onClick={() => setDeity(deity === d.id ? null : d.id)}>
-            <Avatar deity={d.id} size={58} />
-            <span>{s.lang === "hi" ? d.hindi : d.name.replace(" ji", "")}</span>
-          </button>
-        ))}
-      </div>
+      {browsing ? (
+        <>
+          <section className="sp-sec">
+            <div className="sp-h"><h2>{t("Shop by line", "लाइन से चुनें")}</h2></div>
+            <div className="sp-lines">
+              {LINE_TILES.map((l, k) => (
+                <button key={l.id} className={"sp-line" + (k === 0 ? " wide" : "")} style={{ ["--tint" as string]: TINT[l.id] }}
+                  onClick={() => (l.id === "ittar" ? setCats(["ittar" as CategoryId]) : setEdit(l.id))}>
+                  <span className="sp-line-txt"><b>{l.id === "ittar" ? t("Ittar", "इत्र") : s.lang === "hi" ? LINES[l.id].hindi : LINES[l.id].name}</b>
+                    <em>{l.id === "ittar" ? t("Temple ittar", "मंदिर का इत्र") : t("Poshak", "पोशाक")} · {count((p) => p.line === l.id)}</em></span>
+                  <span className="sp-line-img"><Image src={l.img} alt="" fill sizes="200px" /></span>
+                </button>
+              ))}
+            </div>
+          </section>
 
-      <div className="m-chips">
-        {s.active && (
-          <button className={"m-chip fit" + (mine ? " on" : "")} onClick={() => setMine(!mine)} aria-pressed={mine}>
-            <Icon name={mine ? "check" : "ruler"} size={14} stroke={mine ? 2.4 : 1.6} />{t(`Fits ${s.active.name}`, `${s.active.name} के नाप का`)}
-          </button>
-        )}
-        <button className={"m-chip" + (nFilters ? " on" : "")} onClick={() => setSheet(true)}><Icon name="filter" size={14} />{t("Filter", "फ़िल्टर")}{nFilters ? ` · ${nFilters}` : ""}</button>
-        {EDITS.map((e) => {
-          const c = COLLECTIONS.find((x) => x.slug === e)!;
-          return <button key={e} className={"m-chip" + (edit === e ? " on" : "")} onClick={() => setEdit(edit === e ? null : e)}>{c.title.split(":")[0]}</button>;
-        })}
-      </div>
+          <section className="sp-sec">
+            <div className="sp-h"><h2>{t("Shop by Thakurji", "ठाकुर जी से चुनें")}</h2><span>{t("Every size, from 1″ to 26″", "हर नाप, 1″ से 26″")}</span></div>
+            <div className="sp-gods">
+              {DEITIES.map((d) => (
+                <button key={d.id} onClick={() => setDeity(d.id)}>
+                  <Avatar deity={d.id} size={68} />
+                  <b>{s.lang === "hi" ? d.hindi : d.name.replace(" ji", "")}</b>
+                </button>
+              ))}
+            </div>
+          </section>
 
-      {browsing && (
-        <div className="m-cats">
-          {CATEGORIES.map((c, k) => (
-            <button key={c.id} className={"m-cat" + (k === 0 ? " big" : "")} onClick={() => setCats([c.id])}>
-              <Image src={c.img} alt="" fill sizes="(max-width: 600px) 50vw, 200px" />
-              <span><b>{s.lang === "hi" ? c.hindi : c.name}</b>{k === 0 && <em>{c.blurb}</em>}</span>
-            </button>
-          ))}
-        </div>
+          <section className="sp-sec">
+            <div className="sp-h"><h2>{t("Edits and seasons", "खास संग्रह")}</h2></div>
+            <div className="sp-edits">
+              {EDITS.map((e) => {
+                const c = COLLECTIONS.find((x) => x.slug === e)!;
+                return (
+                  <button key={e} className="sp-edit" onClick={() => setEdit(e)}>
+                    <span className="sp-edit-img"><Image src={c.img} alt="" fill sizes="160px" /></span>
+                    <b>{c.title.split(":")[0]}</b><em>{count(c.match)} {t("pieces", "पीस")}</em>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <div className="sp-all">
+            <h2>{t("All pieces", "सभी")}</h2>
+            {s.active && (
+              <button className={"m-chip fit" + (mine ? " on" : "")} onClick={() => setMine(!mine)} aria-pressed={mine}>
+                <Icon name={mine ? "check" : "ruler"} size={14} stroke={mine ? 2.4 : 1.6} />{t(`Fits ${s.active.name}`, `${s.active.name} के नाप का`)}
+              </button>
+            )}
+            <button className={"m-chip" + (nFilters ? " on" : "")} onClick={() => setSheet(true)}><Icon name="filter" size={14} />{t("Filter", "फ़िल्टर")}{nFilters ? ` · ${nFilters}` : ""}</button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="sp-crumb">
+            <button className="sp-crumb-back" onClick={() => { setQ(""); setDeity(null); setEdit(null); setCats([]); setMax(null); }} aria-label={t("All categories", "सभी श्रेणियाँ")}><Icon name="chevronLeft" size={18} /></button>
+            <b>{edit ? collectionBySlug(edit)?.title : deity ? DEITIES.find((d) => d.id === deity)?.name : cats.length ? CATEGORIES.find((c) => c.id === cats[0])?.name : q ? `“${q}”` : t("Filtered", "फ़िल्टर")}</b>
+          </div>
+          <div className="m-chips">
+            {s.active && (
+              <button className={"m-chip fit" + (mine ? " on" : "")} onClick={() => setMine(!mine)} aria-pressed={mine}>
+                <Icon name={mine ? "check" : "ruler"} size={14} stroke={mine ? 2.4 : 1.6} />{t(`Fits ${s.active.name}`, `${s.active.name} के नाप का`)}
+              </button>
+            )}
+            <button className={"m-chip" + (nFilters ? " on" : "")} onClick={() => setSheet(true)}><Icon name="filter" size={14} />{t("Filter", "फ़िल्टर")}{nFilters ? ` · ${nFilters}` : ""}</button>
+            {DEITIES.map((d) => (
+              <button key={d.id} className={"m-chip" + (deity === d.id ? " on" : "")} onClick={() => setDeity(deity === d.id ? null : d.id)}>{s.lang === "hi" ? d.hindi : d.name.replace(" ji", "")}</button>
+            ))}
+          </div>
+        </>
       )}
 
       <div className="m-count">

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { Mark } from "@/components/Logo";
 import { haptic, useDragSheet } from "../_components/motion";
 

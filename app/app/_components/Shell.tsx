@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { haptic, project, reducedMotion, rubberband, spring } from "./motion";
 import { useStore } from "@/components/Store";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { Mark } from "@/components/Logo";
 import { Splash } from "./Splash";
 import { TabIcon, type TabIconName } from "./TabIcon";
@@ -12,9 +12,9 @@ import { TabIcon, type TabIconName } from "./TabIcon";
 const TABS: { href: string; icon: TabIconName; en: string; hi: string }[] = [
   { href: "/app", icon: "home", en: "Home", hi: "होम" },
   { href: "/app/shop", icon: "categories", en: "Categories", hi: "श्रेणियाँ" },
-  { href: "/app/darshan", icon: "darshan", en: "Darshan", hi: "दर्शन" },
-  { href: "/app/thakurji", icon: "thakurji", en: "Thakurji", hi: "ठाकुर जी" },
+  { href: "/app/orders", icon: "orders", en: "My Orders", hi: "ऑर्डर" },
   { href: "/app/bag", icon: "bag", en: "Bag", hi: "बैग" },
+  { href: "/app/account", icon: "account", en: "Account", hi: "खाता" },
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -67,7 +67,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    if (ready && !onboarded && path !== "/app/welcome") router.replace("/app/welcome");
+    if (ready && !onboarded && path !== "/app/welcome" && path !== "/app/login") router.replace("/app/welcome");
   }, [ready, onboarded, path, router]);
 
   /* ---- page transitions: push slides in from the right, back slides in from the left, tabs cross-fade ---- */
@@ -115,7 +115,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }, [ready]);
 
   /* ---- edge swipe back, like iOS: pull the page right from the left edge ---- */
-  const canBack = path.startsWith("/app/p/") || path.startsWith("/app/checkout");
+  const canBack = path.startsWith("/app/p/") || path.startsWith("/app/checkout") || path === "/app/thakurji";
   const [edge, setEdge] = useState(false);
   useEffect(() => {
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
@@ -167,7 +167,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       haptic(6);
       t.stop = spring(t.dx, w, paintSwipe, { damping: 1, response: 0.28, velocity: Math.max(v, 0) }, () => {
         navDir.current = "none";
-        if (depth.current > 0) router.back(); else router.push(path.startsWith("/app/checkout") ? "/app/bag" : "/app/shop");
+        if (depth.current > 0) router.back(); else router.push(path.startsWith("/app/checkout") ? "/app/bag" : path === "/app/thakurji" ? "/app/account" : "/app/shop");
       });
     } else {
       t.stop = spring(t.dx, 0, paintSwipe, { damping: Math.abs(v) > 300 ? 0.8 : 1, response: 0.3, velocity: v }, endSwipe);
@@ -181,9 +181,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => clearInterval(id);
   }, []);
 
-  const dark = path.startsWith("/app/darshan") || path === "/app/welcome";
+  const dark = path.startsWith("/app/darshan");
   const teal = path === "/app";
-  const hideTabs = path.startsWith("/app/p/") || path === "/app/welcome" || path.startsWith("/app/order") || path.startsWith("/app/checkout");
+  const hideTabs = path.startsWith("/app/p/") || path === "/app/welcome" || path === "/app/login" || path.startsWith("/app/order/") || path.startsWith("/app/checkout");
   const active = (href: string) => (href === "/app" ? path === "/app" : path.startsWith(href));
 
   return (
@@ -204,7 +204,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="m-device">
         <div className="m-notch" aria-hidden />
-        <div className={"m-status" + (splash || dark || teal || path.startsWith("/app/order") ? " light" : "")} aria-hidden>
+        <div className={"m-status" + (splash || dark || teal || path.startsWith("/app/order/") ? " light" : "")} aria-hidden>
           <span>{time}</span>
           <span className="m-status-r">
             <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor" /><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor" /><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor" /><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor" /></svg>

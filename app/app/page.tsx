@@ -1,15 +1,18 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { burstFrom } from "@/components/motion/petals";
 import { Countdown } from "@/components/motion/Motion";
 import { Mark } from "@/components/Logo";
 import { money } from "@/lib/money";
 import { AppBanners } from "./_components/AppBanners";
+import { AddressPicker, addrShort } from "./_components/Address";
+import { PromoRail, type Promo } from "./_components/PromoRail";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/components/Store";
-import { Icon } from "@/components/Icon";
-import { DEITIES, LINES, LINE_IMG, POSHAK_LINES, PRODUCTS, bySlug, collectionBySlug, type Product } from "@/lib/catalog";
+import { Icon } from "@/components/DuoIcon";
+import { DEITIES, LINES, LINE_IMG, POSHAK_LINES, PRODUCTS, bySlug, type LineId, type Product } from "@/lib/catalog";
 import { FESTIVALS, festivalInfo, fmtDate } from "@/lib/festivals";
 import { Avatar, MCard, Sheet, ThakurjiForm, fitsThakurji, useT, device } from "./_components/ui";
 
@@ -35,11 +38,25 @@ const STORIES = [
 /** True for pale swatches that need a dark tick. */
 const light = (hex: string) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 170; };
 
-/* The round shortcuts under the header: every poshak line, then ittar */
+/* "What's on your mind?": every line and every Thakurji, two rows that scroll sideways */
 const HOME_CATS = [
   { id: "poshak", name: "All poshak", hindi: "सब पोशाक", img: "/img/p/gota-phool-poshak.jpg" },
   ...POSHAK_LINES.map((l) => ({ id: l, name: LINES[l].name, hindi: LINES[l].hindi, img: `/img/p/${LINE_IMG[l]}.jpg` })),
   { id: "ittar", name: "Ittar", hindi: "इत्र", img: "/img/p/gulab-ittar.jpg" },
+  ...DEITIES.map((d) => ({ id: d.id, name: d.name, hindi: d.hindi, img: d.img })),
+];
+
+/* Offer banners: only what the store really promises, no invented discounts */
+const PROMOS_A: Promo[] = [
+  { id: "ship", eyebrow: "Across India", title: "Free delivery above ₹999", text: "In-stock pieces arrive in 2–4 days", cta: "Shop now", href: "/app/shop?c=bestsellers", img: "/img/p/gota-phool-poshak.jpg", bg: "#1C7C73" },
+  { id: "gift", eyebrow: "Festival edit", title: "Ittar Chaukdi gift set", text: "Four Kannauj ittars in one box, ₹1,150", cta: "Gift it", href: "/app/p/ittar-chaukdi-gift-set", img: "/img/p/ittar-chaukdi-gift-set.jpg", bg: "#8C2F4B" },
+  { id: "winter", eyebrow: "Winter wardrobe", title: "Wool and velvet poshak", text: "With a mulmul layer so velvet never touches the murti", cta: "Shop winter", href: "/app/shop?c=winter", img: "/img/p/kambal-oon-poshak.jpg", bg: "#22365C" },
+  { id: "fit", eyebrow: "The Fit Promise", title: "Free exchange in 10 days", text: "Sized in inches; wrong size, we send the new one first", cta: "Find a size", href: "/app/thakurji", img: "/img/p/makhmal-moti-poshak.jpg", bg: "#B4591A" },
+];
+const PROMOS_B: Promo[] = [
+  { id: "devi", eyebrow: "For Mata Rani", title: "Lehenga, choli and chunari", text: "Banarasi tissue, makhmal and chanderi", cta: "Shop Devi poshak", href: "/app/shop?c=devi", img: "/img/p/devi-banarasi-tissue-lehenga.jpg", bg: "#9E1B2A" },
+  { id: "yugal", eyebrow: "For Radha Krishna", title: "Matching yugal sets", text: "One cloth, two sizes, made as a pair", cta: "Shop yugal sets", href: "/app/shop?c=radha-krishna", img: "/img/p/yugal-rajsi-tissue-set.jpg", bg: "#5B3A87" },
+  { id: "ittar", eyebrow: "Temple ittar", title: "Gulab, chandan, mogra", text: "Alcohol-free, distilled in Kannauj", cta: "Shop ittar", href: "/app/shop?c=ittar", img: "/img/p/gulab-ittar.jpg", bg: "#2F5D3A" },
 ];
 
 const NOTES = [
@@ -50,8 +67,10 @@ const NOTES = [
 
 export default function Aaj() {
   const s = useStore();
+  const router = useRouter();
   const t = useT();
   const [switcher, setSwitcher] = useState(false);
+  const [addrOpen, setAddrOpen] = useState(false);
   const [adding, setAdding] = useState(false);
   const [story, setStory] = useState<number | null>(null);
   const [seen, setSeen] = useState<string[]>([]);
@@ -72,7 +91,6 @@ export default function Aaj() {
 
   const fits = useMemo(() => (a ? PRODUCTS.filter((p) => fitsThakurji(p, a)) : PRODUCTS.filter((p) => p.badge === "New")).slice(0, 8), [a]);
   const best = useMemo(() => PRODUCTS.filter((p) => p.badge === "Bestseller").slice(0, 4), []);
-  const winter = useMemo(() => { const c = collectionBySlug("winter"); return c ? PRODUCTS.filter(c.match).slice(0, 8) : []; }, []);
   const w = WEEK[day];
   const pick: Product | undefined = bySlug(a ? w[a.fit] : w.seated);
   const owned = new Set(s.orders.flatMap((o) => o.slugs));
@@ -82,13 +100,15 @@ export default function Aaj() {
       {/* ---------- teal header: who you shop for, then search that stays ---------- */}
       <header className="hm-head">
         <div className="hm-row">
-          <span className="hm-logo"><Mark size={42} /></span>
-          <button className="hm-for" onClick={() => setSwitcher(true)}>
-            <em>{t("Shopping for", "किनके लिए")}</em>
-            <b>{a ? `${a.name} · ${a.heightIn}″` : t("Add your Thakurji", "ठाकुर जी जोड़ें")}<Icon name="chevronDown" size={14} stroke={2.2} /></b>
+          <button className="hm-addr" onClick={() => (s.user ? setAddrOpen(true) : router.push("/app/login?next=/app"))} aria-label={t("Change delivery address", "डिलीवरी का पता बदलें")}>
+            <span className="hm-addr-pin"><Icon name="pin" size={20} stroke={2} /></span>
+            <span className="hm-addr-txt">
+              <b>{s.address ? s.address.kind : t("Add delivery address", "डिलीवरी का पता जोड़ें")}<Icon name="chevronDown" size={15} stroke={2.4} /></b>
+              <em>{s.address ? addrShort(s.address) : s.user ? t("So we can show delivery dates", "ताकि डिलीवरी की तारीख दिखे") : t("Sign in to save where we deliver", "पता सहेजने के लिए साइन इन करें")}</em>
+            </span>
           </button>
           <button className="hm-ico" aria-label="Notifications" onClick={() => setBell(true)}><Icon name="bell" size={22} /><i className="hm-dot" /></button>
-          <Link href="/app/thakurji" className="hm-ico" aria-label="Saved"><Icon name="heart" size={22} />{s.wishlist.length > 0 && <i className="hm-n">{s.wishlist.length}</i>}</Link>
+          <Link href="/app/account" className="hm-me" aria-label={t("Account", "खाता")}>{s.user ? s.user.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() : <Icon name="user" size={20} />}</Link>
         </div>
       </header>
       <div className="hm-search-wrap">
@@ -100,7 +120,8 @@ export default function Aaj() {
       </div>
 
       {/* ---------- categories ---------- */}
-      <nav className="hm-cats" aria-label={t("Categories", "श्रेणियाँ")}>
+      <h2 className="hm-mind">{s.user ? t(`${s.user.name.split(" ")[0]}, what are you looking for?`, `${s.user.name.split(" ")[0]}, आज क्या देखें?`) : t("What are you looking for?", "आज क्या देखें?")}</h2>
+      <nav className="hm-cats two" aria-label={t("Categories", "श्रेणियाँ")}>
         {HOME_CATS.map((c) => (
           <Link key={c.id} href={`/app/shop?c=${c.id}`} className="hm-cat">
             <span className="hm-cat-img"><Image src={c.img} alt="" fill sizes="128px" /></span>
@@ -147,6 +168,10 @@ export default function Aaj() {
         {open && daysToOrder <= 3 && <div className="hm-fest-clock"><span>{t("Order window closes in", "ऑर्डर का समय")}</span><Countdown to={new Date(orderBy.getTime() + 86_400_000 - 1000).toISOString()} compact /></div>}
       </section>
 
+      {/* ---------- offers ---------- */}
+      <section className="hm-sec hm-promo"><div className="hm-h"><div><h2>{t("Offers and edits", "ऑफ़र और खास")}</h2></div></div>
+        <PromoRail items={PROMOS_A} label={t("Offers", "ऑफ़र")} /></section>
+
       {/* ---------- bestsellers grid ---------- */}
       <section className="hm-sec hm-best">
         <div className="hm-h"><div><h2>{t("Bestsellers", "सबसे ज़्यादा पसंद")}</h2><p>{t("Ordered again and again", "बार-बार मँगाए गए")}</p></div><Link href="/app/shop?c=bestsellers" className="hm-go" aria-label={t("See all bestsellers", "सभी देखें")}><Icon name="arrowRight" size={18} /></Link></div>
@@ -164,8 +189,19 @@ export default function Aaj() {
       {/* ---------- fits / loved ---------- */}
       <section className="hm-sec">
         <div className="hm-h"><div><h2>{a ? t(`Fits ${a.name}`, `${a.name} के नाप का`) : t("New this season", "इस मौसम में नया")}</h2><p>{a ? t(`Sized for ${a.heightIn}″, base to head`, `${a.heightIn}″ के लिए`) : t("Just arrived from the karigars", "कारीगरों से अभी आए")}</p></div><Link href="/app/shop" className="hm-link">{t("View all", "सभी")}</Link></div>
+        <button className="hm-for-pill" onClick={() => setSwitcher(true)}>
+          <Icon name="ruler" size={15} />
+          <span>{a ? <>{t("Sizing for", "नाप")} <b>{a.name} · {a.heightIn}″</b></> : <b>{t("Add your Thakurji’s height to see what fits", "ठाकुर जी की ऊँचाई जोड़ें")}</b>}</span>
+          <Icon name="chevronDown" size={14} stroke={2.2} />
+        </button>
         <div className="m-rail">{fits.map((p) => <MCard key={p.slug} p={p} w={150} />)}</div>
       </section>
+
+      {/* ---------- a rail for every line ---------- */}
+      {LINE_RAILS.slice(0, 2).map((r) => <LineRail key={r.line} {...r} />)}
+      <section className="hm-sec hm-promo"><div className="hm-h"><div><h2>{t("For every Thakurji", "हर ठाकुर जी के लिए")}</h2></div></div>
+        <PromoRail items={PROMOS_B} label={t("Collections", "संग्रह")} hold={4600} /></section>
+      {LINE_RAILS.slice(2).map((r) => <LineRail key={r.line} {...r} />)}
 
       {/* ---------- shop by Thakurji ---------- */}
       <section className="hm-sec">
@@ -209,12 +245,6 @@ export default function Aaj() {
         <p className="wk-fine">{t("Weekday colours differ between sampradayas. Follow your own.", "रंग परंपरा के अनुसार बदलते हैं।")}</p>
       </section>
 
-      {/* ---------- winter band ---------- */}
-      <section className="hm-sec hm-dark">
-        <div className="hm-h"><div><h2>{t("Winter wardrobe", "सर्दियों की पोशाक")}</h2><p>{t("Wool and velvet poshak", "ऊन और मखमल की पोशाक")}</p></div><Link href="/app/shop?c=winter" className="hm-link">{t("View all", "सभी")}</Link></div>
-        <div className="m-rail">{winter.map((p) => <MCard key={p.slug} p={p} w={150} />)}</div>
-      </section>
-
       {/* ---------- consult ---------- */}
       <section className="hm-sec">
         <button className="hm-consult" onClick={() => setConsult(true)}>
@@ -248,6 +278,10 @@ export default function Aaj() {
             </button>
           </div>
         )}
+      </Sheet>
+
+      <Sheet open={addrOpen} onClose={() => setAddrOpen(false)} title={t("Deliver to", "कहाँ डिलीवर करें")} tall>
+        {addrOpen && <AddressPicker onPicked={() => setAddrOpen(false)} />}
       </Sheet>
 
       <Sheet open={bell} onClose={() => setBell(false)} title={t("Updates", "सूचनाएँ")}>
@@ -308,5 +342,30 @@ function Stories({ start, onClose, onSeen, onConsult }: { start: number; onClose
         {st.id === "consult" ? <button className="m-btn light" onClick={onConsult}>{st.cta}</button> : <Link href={st.href} className="m-btn light">{st.cta} <Icon name="arrowRight" size={16} /></Link>}
       </div>
     </div>
+  );
+}
+
+const LINE_RAILS: { line: LineId; sub: [string, string] }[] = [
+  { line: "designer", sub: ["Gota-patti and zardozi for every day", "रोज़ के लिए गोटा-पत्ती"] },
+  { line: "luxe", sub: ["Banarasi tissue and pearl work for festivals", "उत्सव के लिए बनारसी"] },
+  { line: "woollen", sub: ["Hand-knitted for cold mornings", "ठंडी सुबह के लिए ऊनी"] },
+  { line: "velvet", sub: ["Makhmal with a mulmul lining", "मलमल अस्तर के साथ मखमल"] },
+  { line: "summer", sub: ["Cotton and mulmul for the heat", "गर्मी के लिए सूती और मलमल"] },
+  { line: "ittar", sub: ["Alcohol-free temple ittar from Kannauj", "कन्नौज का इत्र"] },
+];
+
+function LineRail({ line, sub }: { line: LineId; sub: [string, string] }) {
+  const s = useStore();
+  const t = useT();
+  const items = PRODUCTS.filter((p) => p.line === line);
+  if (!items.length) return null;
+  return (
+    <section className="hm-sec">
+      <div className="hm-h">
+        <div><h2>{s.lang === "hi" ? LINES[line].hindi : line === "ittar" ? "Ittar" : `${LINES[line].name} poshak`}</h2><p>{t(sub[0], sub[1])}</p></div>
+        <Link href={`/app/shop?c=${line}`} className="hm-go" aria-label={t(`See all ${LINES[line].name}`, "सभी देखें")}><Icon name="arrowRight" size={18} /></Link>
+      </div>
+      <div className="m-rail">{items.map((p) => <MCard key={p.slug} p={p} w={150} />)}</div>
+    </section>
   );
 }

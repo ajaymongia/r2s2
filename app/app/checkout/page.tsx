@@ -3,11 +3,12 @@ import { saveOrder } from "@/lib/orderCache";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { bySlug, sizeLabel } from "@/lib/catalog";
 import { CURRENCIES, money, shipping } from "@/lib/money";
+import { usePin } from "../_components/usePin";
 import { useT } from "../_components/ui";
 import { PayGateway, type GatewayMethod } from "./PayGateway";
 
@@ -32,12 +33,16 @@ export default function Checkout() {
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as Addr | null;
+      const book = s.address; // the address picked on Home or in Account comes first
+      const saved = book ? ({ ...book } as Addr) : (JSON.parse(localStorage.getItem(KEY) ?? "null") as Addr | null);
       if (saved) { setA({ ...EMPTY, ...saved }); setStep("summary"); }
       else if (s.user) setA((x) => ({ ...x, name: s.user!.name, phone: s.user!.phone }));
     } catch { /* ignore */ }
-  }, [s.user]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- fill once the store is ready
+  }, [s.ready]);
 
+  /* Guests sign in first; the login screen then asks for an address if none is saved. */
+  useEffect(() => { if (s.ready && !s.user && !placing) router.replace("/app/login?next=/app/checkout"); }, [s.ready, s.user, placing, router]);
   useEffect(() => { if (s.ready && !s.cart.length && !placing) router.replace("/app/bag"); }, [s.ready, s.cart.length, placing, router]);
 
   const lines = s.cart.map((c) => ({ c, p: bySlug(c.slug) })).filter((x): x is { c: typeof x.c; p: NonNullable<typeof x.p> } => !!x.p);
@@ -49,6 +54,11 @@ export default function Checkout() {
   const days = Math.max(...lines.map((x) => (india ? (x.p.madeToOrder ? 14 : 4) : x.p.madeToOrder ? 18 : 8)), 4);
   const eta = new Date(Date.now() + days * 86_400_000).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
 
+  const pinq = usePin(a.pin, india);
+  const auto = useRef<{ city: string; state: string }>({ city: "", state: "" });
+  useEffect(() => {
+    if (pinq.status === "found" && pinq.info) setA((x) => ({ ...x, city: !x.city || x.city === auto.current.city ? pinq.info!.city : x.city, state: !x.state || x.state === auto.current.state ? pinq.info!.state : x.state })); auto.current = pinq.info!;
+  }, [pinq.status, pinq.info]);
   const pinOk = india ? /^\d{6}$/.test(a.pin) : a.pin.trim().length >= 3;
   const phoneOk = /^\d{10}$/.test(a.phone.replace(/\D/g, "").slice(-10)) && a.phone.replace(/\D/g, "").length >= 10;
   const valid = a.name.trim().length > 1 && phoneOk && pinOk && a.line1.trim() && a.city.trim();
@@ -58,6 +68,7 @@ export default function Checkout() {
     setTouched(true);
     if (!valid) return;
     localStorage.setItem(KEY, JSON.stringify(a));
+    s.saveAddress({ ...a, id: s.address && s.address.line1 === a.line1 && s.address.pin === a.pin ? s.address.id : undefined });
     setStep("summary");
     document.getElementById("m-screen")?.scrollTo({ top: 0 });
   };
@@ -110,7 +121,11 @@ export default function Checkout() {
           </section>
           <section className="ck-card">
             <h2 className="ck-h"><Icon name="pin" size={18} />{t("Address", "पता")}</h2>
-            <label className={"ck-f" + bad(pinOk)}><span>{india ? t("Pincode", "पिनकोड") : t("Postcode", "पोस्टकोड")}</span><input value={a.pin} onChange={(e) => setA({ ...a, pin: india ? e.target.value.replace(/\D/g, "").slice(0, 6) : e.target.value })} inputMode={india ? "numeric" : "text"} autoComplete="postal-code" /></label>
+            <label className={"ck-f ck-pin" + bad(pinOk)}><span>{india ? t("Pincode", "पिनकोड") : t("Postcode", "पोस्टकोड")}</span><input value={a.pin} onChange={(e) => setA({ ...a, pin: india ? e.target.value.replace(/\D/g, "").slice(0, 6) : e.target.value })} inputMode={india ? "numeric" : "text"} autoComplete="postal-code" />
+              {pinq.status === "loading" && <i className="ad-pin-st"><span className="ad-spin" />{t("Finding…", "खोज रहे…")}</i>}
+              {pinq.status === "found" && <i className="ad-pin-st ok"><Icon name="check" size={14} stroke={2.4} />{pinq.info!.city}, {pinq.info!.state}</i>}
+              {pinq.status === "missing" && <em className="ad-hint">{t("We couldn’t find this PIN. Please type the city and state.", "यह पिन नहीं मिला।")}</em>}
+            </label>
             <label className={"ck-f" + bad(!!a.line1.trim())}><span>{t("House no., building, street", "मकान, इमारत, गली")}</span><input value={a.line1} onChange={(e) => setA({ ...a, line1: e.target.value })} autoComplete="address-line1" /></label>
             <label className="ck-f"><span>{t("Area, landmark (optional)", "इलाका, लैंडमार्क")}</span><input value={a.area} onChange={(e) => setA({ ...a, area: e.target.value })} autoComplete="address-line2" /></label>
             <div className="ck-2">

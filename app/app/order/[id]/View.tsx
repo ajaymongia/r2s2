@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Order } from "@/lib/orders";
 import { money } from "@/lib/money";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { Mark } from "@/components/Logo";
 import { Celebrate } from "@/components/motion/Motion";
 import { Toran } from "@/components/Ornament";
@@ -12,7 +12,7 @@ export function AppOrderView({ o }: { o: Order }) {
   const steps = [
     { t: "Confirmed", d: "Size and colour locked in", icon: "check" },
     { t: "Hand-finishing", d: "Karigar checks every hook and seam", icon: "hand" },
-    { t: "Dispatch video", d: "Sent to you on WhatsApp", icon: "video" },
+    ...(o.total >= 2000 ? [{ t: "Dispatch video", d: "Sent to you on WhatsApp", icon: "video" }] : [{ t: "Packed in cloth", d: "Checked and wrapped at our Vrindavan studio", icon: "box" }]),
     { t: "On the way", d: o.currency === "INR" ? "Tracked delivery" : "Express, duties paid", icon: "truck" },
     { t: "Delivered", d: eta.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }), icon: "home" },
   ];
@@ -56,8 +56,8 @@ export function AppOrderView({ o }: { o: Order }) {
       </section>
 
       <div className="m-order-cta">
-        <Link href="/app/thakurji" className="m-btn ghost grow">Wardrobe</Link>
-        <Link href="/app" className="m-btn primary grow">Back to Aaj</Link>
+        <Link href="/app/orders" className="m-btn ghost grow">My orders</Link>
+        <Link href="/app" className="m-btn primary grow">Order more</Link>
       </div>
     </div>
   );
@@ -69,7 +69,7 @@ export function Missing({ id }: { id: string }) {
         <Mark size={80} />
         <b>Order {id}</b>
         <p>We could not find this order on this device.</p>
-        <Link href="/app" className="m-btn primary">Back to Aaj</Link>
+        <Link href="/app" className="m-btn primary">Back to home</Link>
       </div>
   );
 }

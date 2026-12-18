@@ -6,6 +6,7 @@ import type { Currency } from "@/lib/money";
 
 export interface Thakurji { id: string; deity: DeityId; name: string; fit: Exclude<FitSystem, "free" | "mukut">; heightIn: number }
 export interface CartItem { key: string; slug: string; size?: string; color?: string; qty: number }
+export interface Address { id: string; kind: "Home" | "Work" | "Other"; name: string; phone: string; line1: string; area: string; city: string; state: string; pin: string }
 export interface PlacedOrder { id: string; total: number; currency: Currency; date: string; slugs: string[] }
 
 interface State {
@@ -18,11 +19,18 @@ interface State {
   orders: PlacedOrder[];
   onboarded: boolean;
   reminders: { festivals: boolean; weekly: boolean; season: boolean };
-  user?: { name: string; phone: string };
+  user?: { name: string; phone: string; email?: string };
+  addresses: Address[];
+  addressId?: string;
+  upi: string[];
+  /** Each signed-in number keeps its own orders, addresses and UPI IDs on this device. Guests see none of them. */
+  vault?: Record<string, Personal>;
 }
+type Personal = Pick<State, "orders" | "addresses" | "addressId" | "upi"> & { user: NonNullable<State["user"]> };
+const NONE = { orders: [] as PlacedOrder[], addresses: [] as Address[], addressId: undefined as string | undefined, upi: [] as string[] };
 
 const DEFAULT: State = {
-  cart: [], wishlist: [], thakurjis: [], currency: "INR", lang: "en", orders: [], onboarded: false,
+  cart: [], wishlist: [], thakurjis: [], currency: "INR", lang: "en", orders: [], onboarded: false, addresses: [], upi: [],
   reminders: { festivals: true, weekly: false, season: true },
 };
 
@@ -44,8 +52,16 @@ interface Ctx extends State {
   addOrder: (o: PlacedOrder) => void;
   setOnboarded: (v: boolean) => void;
   setReminder: (k: keyof State["reminders"], v: boolean) => void;
-  signIn: (u: { name: string; phone: string }) => void;
+  signIn: (u: { name: string; phone: string; email?: string }) => void;
+  address?: Address;
+  saveAddress: (a: Omit<Address, "id"> & { id?: string }) => Address;
+  removeAddress: (id: string) => void;
+  setAddress: (id: string) => void;
+  addUpi: (id: string) => void;
+  removeUpi: (id: string) => void;
   signOut: () => void;
+  /** The saved profile for a number that has signed in on this device before. */
+  knownUser: (phone: string) => State["user"];
   bagOpen: boolean;
   setBagOpen: (v: boolean) => void;
   toast: string | null;
@@ -103,8 +119,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const api = useMemo<Ctx>(() => {
     const active = s.thakurjis.find((t) => t.id === s.activeId) ?? s.thakurjis[0];
+    const address = s.addresses.find((x) => x.id === s.addressId) ?? s.addresses[0];
     return {
-      ...s, ready, active, bagOpen, setBagOpen, toast, notify, add,
+      ...s, ready, active, address, bagOpen, setBagOpen, toast, notify, add,
       count: s.cart.reduce((n, c) => n + c.qty, 0),
       subtotal: s.cart.reduce((n, c) => n + (bySlug(c.slug)?.price ?? 0) * c.qty, 0),
       setQty: (key, qty) => setS((p) => ({ ...p, cart: qty <= 0 ? p.cart.filter((c) => c.key !== key) : p.cart.map((c) => (c.key === key ? { ...c, qty: Math.min(9, qty) } : c)) })),
@@ -126,8 +143,33 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addOrder: (o) => setS((p) => ({ ...p, orders: [o, ...p.orders] })),
       setOnboarded: (onboarded) => setS((p) => ({ ...p, onboarded })),
       setReminder: (k, v) => setS((p) => ({ ...p, reminders: { ...p.reminders, [k]: v } })),
-      signIn: (user) => setS((p) => ({ ...p, user })),
-      signOut: () => setS((p) => ({ ...p, user: undefined })),
+      signIn: (user) => setS((p) => {
+        if (p.user?.phone === user.phone) return { ...p, user }; // profile edit
+        const vault = { ...(p.vault ?? {}) };
+        if (p.user) vault[p.user.phone] = { user: p.user, orders: p.orders, addresses: p.addresses, addressId: p.addressId, upi: p.upi };
+        const saved = vault[user.phone];
+        // first sign-in on this device adopts anything left from before accounts existed
+        const mine = saved ? { orders: saved.orders, addresses: saved.addresses, addressId: saved.addressId, upi: saved.upi }
+          : p.user ? NONE : { orders: p.orders, addresses: p.addresses, addressId: p.addressId, upi: p.upi };
+        return { ...p, ...mine, user: { ...saved?.user, ...user, email: user.email ?? saved?.user.email }, vault };
+      }),
+      knownUser: (phone) => (s.user?.phone === phone ? s.user : s.vault?.[phone]?.user),
+      signOut: () => setS((p) => p.user ? ({
+        ...p, ...NONE, user: undefined,
+        vault: { ...(p.vault ?? {}), [p.user.phone]: { user: p.user, orders: p.orders, addresses: p.addresses, addressId: p.addressId, upi: p.upi } },
+      }) : p),
+      saveAddress: (a) => {
+        const item: Address = { ...a, id: a.id ?? Math.random().toString(36).slice(2, 8) };
+        setS((p) => {
+          const exists = p.addresses.some((x) => x.id === item.id);
+          return { ...p, addresses: exists ? p.addresses.map((x) => (x.id === item.id ? item : x)) : [...p.addresses, item], addressId: item.id };
+        });
+        return item;
+      },
+      removeAddress: (id) => setS((p) => ({ ...p, addresses: p.addresses.filter((x) => x.id !== id), addressId: p.addressId === id ? undefined : p.addressId })),
+      setAddress: (id) => setS((p) => ({ ...p, addressId: id })),
+      addUpi: (id) => setS((p) => ({ ...p, upi: p.upi.includes(id) ? p.upi : [...p.upi, id] })),
+      removeUpi: (id) => setS((p) => ({ ...p, upi: p.upi.filter((x) => x !== id) })),
     };
   }, [s, ready, bagOpen, toast, notify, add]);
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { PRODUCTS, SIZE_TABLES, bySlug, sizeLabel } from "@/lib/catalog";
 import { FESTIVALS } from "@/lib/festivals";
 import { REVIEWS } from "@/lib/community";

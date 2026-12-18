@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useStore, type Thakurji } from "@/components/Store";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { DEITIES, PRODUCTS, bySlug } from "@/lib/catalog";
 import { findSize } from "@/lib/sizing";
 import { CURRENCIES, money, type Currency } from "@/lib/money";
@@ -20,7 +20,8 @@ export default function ThakurjiTab() {
   return (
     <div className="m-page">
       <NavBar title={t("My Thakurji", "मेरे ठाकुर जी")} />
-      <header className="m-plain-head">
+      <header className="m-plain-head with-back">
+        <Link href="/app/account" className="m-back" aria-label={t("Back to account", "खाते पर वापस")}><Icon name="chevronLeft" size={24} /></Link>
         <h1>{t("My Thakurji", "मेरे ठाकुर जी")}</h1>
         <button className="m-icon-btn" onClick={() => setForm("new")} aria-label="Add a Thakurji"><Icon name="plus" size={22} /></button>
       </header>
@@ -60,7 +61,7 @@ export default function ThakurjiTab() {
       </div>
 
       <section className="m-sec">
-        <div className="m-sec-h"><h2>{t("Wardrobe", "अलमारी")}</h2><span className="m-sec-note">{owned.length} {t("pieces", "पोशाकें")}</span></div>
+        <div className="m-sec-h"><h2>{t("Wardrobe", "अलमारी")}</h2><span className="m-sec-note">{owned.length} {owned.length === 1 ? t("piece", "पोशाक") : t("pieces", "पोशाकें")}</span></div>
         {owned.length ? (
           <div className="m-rail">{owned.map((p) => <MCard key={p.slug} p={p} w={140} />)}</div>
         ) : (
@@ -68,7 +69,7 @@ export default function ThakurjiTab() {
         )}
       </section>
 
-      <section className="m-sec">
+      <section className="m-sec" id="saved">
         <div className="m-sec-h"><h2>{t("Saved", "सहेजे गए")}</h2><span className="m-sec-note">{saved.length}</span></div>
         {saved.length ? (
           <div className="m-rail">{saved.map((p) => <MCard key={p.slug} p={p} w={140} />)}</div>
@@ -77,59 +78,18 @@ export default function ThakurjiTab() {
         )}
       </section>
 
-      <section className="m-sec">
-        <div className="m-sec-h"><h2>{t("Orders", "ऑर्डर")}</h2></div>
-        <div className="m-group">
-          {s.orders.length ? s.orders.map((o) => (
-            <Link key={o.id} href={`/app/order/${o.id}`} className="m-row">
-              <span className="m-row-ico"><Icon name="box" size={18} /></span>
-              <span><b>{o.id}</b><em>{new Date(o.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · {money(o.total, o.currency)}</em></span>
-              <Icon name="chevronRight" size={18} />
-            </Link>
-          )) : <div className="m-row static"><span className="m-row-ico"><Icon name="box" size={18} /></span><span><b>{t("No orders yet", "अभी कोई ऑर्डर नहीं")}</b><em>{t("Tracking and dispatch videos appear here", "ट्रैकिंग यहाँ दिखेगी")}</em></span></div>}
-        </div>
-      </section>
-
       <section className="m-sec" id="reminders">
         <div className="m-sec-h"><h2>{t("Reminders on WhatsApp", "व्हाट्सएप पर याद")}</h2></div>
-        <div className="m-group">
+        {!s.user ? (
+          <Link href="/app/login?next=/app/thakurji" className="or-sign"><Icon name="bell" size={18} /><span>{t("Sign in with your mobile number to get reminders on WhatsApp", "व्हाट्सएप पर याद पाने के लिए साइन इन करें")}</span><Icon name="chevronRight" size={16} /></Link>
+        ) : <div className="m-group">
           {([["festivals", t("Festival order-by dates", "उत्सव की अंतिम तिथि"), t("A week before each one", "हर उत्सव से एक हफ़्ता पहले")], ["season", t("Seasonal wardrobe", "मौसम की पोशाक"), t("When it is time for velvet, or mulmul", "मखमल या मलमल का समय")], ["weekly", t("Saptahik poshak", "साप्ताहिक पोशाक"), t("Sunday evening, for the week ahead", "हर रविवार शाम")]] as const).map(([k, a, b]) => (
             <label key={k} className="m-row">
               <span><b>{a}</b><em>{b}</em></span>
               <input type="checkbox" className="m-toggle" checked={s.reminders[k]} onChange={(e) => s.setReminder(k, e.target.checked)} />
             </label>
           ))}
-        </div>
-      </section>
-
-      <section className="m-sec">
-        <div className="m-sec-h"><h2>{t("Settings", "सेटिंग")}</h2></div>
-        <div className="m-group">
-          <div className="m-row">
-            <span className="m-row-ico"><Icon name="globe" size={18} /></span>
-            <span><b>{t("Language", "भाषा")}</b></span>
-            <div className="m-seg mini">
-              <button className={s.lang === "en" ? "on" : ""} onClick={() => s.setLang("en")}>English</button>
-              <button className={s.lang === "hi" ? "on deva" : "deva"} onClick={() => s.setLang("hi")}>हिन्दी</button>
-            </div>
-          </div>
-          <button className="m-row" onClick={() => setCur(true)}>
-            <span className="m-row-ico"><Icon name="truck" size={18} /></span>
-            <span><b>{t("Deliver to", "डिलीवरी")}</b><em>{CURRENCIES[s.currency].country} · {s.currency}</em></span>
-            <Icon name="chevronRight" size={18} />
-          </button>
-          <Link href="/" className="m-row">
-            <span className="m-row-ico"><Icon name="home" size={18} /></span>
-            <span><b>{t("Open the website", "वेबसाइट खोलें")}</b><em>{t("Your bag and Thakurji come along", "आपका बैग साथ रहेगा")}</em></span>
-            <Icon name="chevronRight" size={18} />
-          </Link>
-          <button className="m-row" onClick={() => s.setOnboarded(false)}>
-            <span className="m-row-ico"><Icon name="refresh" size={18} /></span>
-            <span><b>{t("Replay the welcome", "स्वागत फिर देखें")}</b></span>
-            <Icon name="chevronRight" size={18} />
-          </button>
-        </div>
-        <p className="m-fine center">R2S2 · Radha Rani · Shyam Sundar · {t("Prototype", "प्रोटोटाइप")}</p>
+        </div>}
       </section>
 
       <Sheet open={!!form} onClose={() => setForm(null)} title={form === "new" ? t("Add a Thakurji", "ठाकुर जी जोड़ें") : form ? form.name : ""} tall>

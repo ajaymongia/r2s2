@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { POSTS, type Post } from "@/lib/community";
 import { bySlug, sizeLabel } from "@/lib/catalog";
 import { money } from "@/lib/money";
@@ -38,6 +38,7 @@ export default function Darshan() {
 
   return (
     <div className="m-dz">
+      <Link href="/app" className="m-dz-back" aria-label={t("Back", "वापस")}><Icon name="chevronLeft" size={24} /></Link>
       <div className="m-dz-top">
         <button className={tab === "foryou" ? "on" : ""} onClick={() => { setTab("foryou"); feed.current?.scrollTo({ top: 0 }); }}>{t("For you", "आपके लिए")}</button>
         <button className={tab === "mine" ? "on" : ""} onClick={() => { setTab("mine"); feed.current?.scrollTo({ top: 0 }); }} disabled={!s.active}>{s.active ? s.active.name : t("My Thakurji", "मेरे ठाकुर जी")}</button>

@@ -1,61 +1,78 @@
 "use client";
-import { shower } from "@/components/motion/petals";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useStore } from "@/components/Store";
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/components/DuoIcon";
 import { Mark } from "@/components/Logo";
-import { ThakurjiForm, useT, device } from "../_components/ui";
+import { useT } from "../_components/ui";
+
+/* First run: three tutorial slides, then sign in or sign up, then home. */
+const SLIDES = [
+  {
+    img: "/img/cr-karigar-hindu.jpg", photo: true, icon: "hand", bg: "#1C7C73",
+    en: ["Made by hand in Vrindavan", "Every poshak is stitched by karigar families in Vrindavan and Jaipur, with real gota, zari and makhmal."],
+    hi: ["वृंदावन में हाथ से बनी", "हर पोशाक वृंदावन और जयपुर के कारीगर परिवार सिलते हैं।"],
+  },
+  {
+    img: "/img/p/makhmal-moti-poshak.jpg", icon: "ruler", bg: "#22365C",
+    en: ["Sized in inches, fits the first time", "Save your Thakurji’s height once. We show only the poshak that fits, and exchange free within 10 days if it doesn’t."],
+    hi: ["इंच में नाप, पहली बार में सही", "ठाकुर जी की ऊँचाई एक बार सहेजें, हम सिर्फ़ सही पोशाक दिखाएँगे।"],
+  },
+  {
+    img: "/img/p/gulab-ittar.jpg", icon: "truck", bg: "#8C2F4B",
+    en: ["Temple ittar, and every order tracked", "Alcohol-free ittar from Kannauj. Follow each order from hand-finishing to your mandir."],
+    hi: ["मंदिर का इत्र, हर ऑर्डर ट्रैक", "कन्नौज का बिना अल्कोहल इत्र। हर ऑर्डर अपने मंदिर तक ट्रैक करें।"],
+  },
+];
 
 export default function Welcome() {
   const s = useStore();
   const t = useT();
   const router = useRouter();
-  const [step, setStep] = useState(0);
-  const done = () => { s.setOnboarded(true); router.replace("/app"); };
+  const [i, setI] = useState(0);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const last = i === SLIDES.length - 1;
+  const toLogin = () => router.push("/app/login?first=1");
+  const next = () => (last ? toLogin() : setI(i + 1));
 
   return (
-    <div className="m-welcome">
-      <div className={"m-welcome-bg" + (step > 0 ? " dim" : "")}>
-        <Image src="/img/p/shyam-dhoti-patka.jpg" alt="" fill sizes="430px" priority />
+    <div className="wl" style={{ ["--wl-bg" as string]: SLIDES[i].bg }}
+      onPointerDown={(e) => { start.current = { x: e.clientX, y: e.clientY }; }}
+      onPointerUp={(e) => {
+        const st = start.current; start.current = null; if (!st) return;
+        const dx = e.clientX - st.x;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - st.y)) { if (dx < 0) next(); else if (i > 0) setI(i - 1); }
+      }}>
+      <header className="wl-top">
+        <Mark size={36} />
+        <span className="wl-lang" role="radiogroup" aria-label="Language">
+          <button role="radio" aria-checked={s.lang === "en"} className={s.lang === "en" ? "on" : ""} onClick={() => s.setLang("en")}>EN</button>
+          <button role="radio" aria-checked={s.lang === "hi"} className={"deva" + (s.lang === "hi" ? " on" : "")} onClick={() => s.setLang("hi")}>हिं</button>
+        </span>
+        <button className="wl-skip" onClick={toLogin}>{t("Skip", "छोड़ें")}</button>
+      </header>
+
+      <div className="wl-stage">
+        {SLIDES.map((sl, k) => (
+          <figure key={sl.img} className={"wl-art" + (k === i ? " on" : k < i ? " past" : "") + (sl.photo ? " photo" : "")} aria-hidden={k !== i}>
+            <span className="wl-arch"><Image src={sl.img} alt="" fill sizes="320px" priority={k === 0} /></span>
+            <span className="wl-badge"><Icon name={sl.icon} size={26} /></span>
+          </figure>
+        ))}
       </div>
-      <div className="m-welcome-dots" aria-hidden>{[0, 1, 2].map((k) => <i key={k} className={k === step ? "on" : ""} />)}</div>
-      {step < 2 && <button className="m-welcome-skip" onClick={done}>{t("Skip", "छोड़ें")}</button>}
 
-      {step === 0 && (
-        <div className="m-welcome-in">
-          <Mark size={120} plate />
-          <h1>{t("Dress your Thakurji the way you would dress family.", "अपने ठाकुर जी को परिवार की तरह सजाएँ।")}</h1>
-          <p>{t("Poshak made by hand in Vrindavan and Jaipur, and temple ittar from Kannauj. Sized in inches, so it fits the first time.", "वृंदावन और जयपुर में हाथ से बनी पोशाक, और कन्नौज का इत्र।")}</p>
-          <div className="m-welcome-lang">
-            <button className={s.lang === "en" ? "on" : ""} onClick={() => s.setLang("en")}>English</button>
-            <button className={"deva" + (s.lang === "hi" ? " on" : "")} onClick={() => s.setLang("hi")}>हिन्दी</button>
-          </div>
-          <button className="m-btn light block" onClick={() => setStep(1)}>{t("Begin", "शुरू करें")} <Icon name="arrowRight" size={18} /></button>
+      <div className="wl-card">
+        <div className="wl-dots" aria-hidden>{SLIDES.map((_, k) => <i key={k} className={k === i ? "on" : ""} />)}</div>
+        <div className="wl-copy" key={i}>
+          <h1>{t(SLIDES[i].en[0], SLIDES[i].hi[0])}</h1>
+          <p>{t(SLIDES[i].en[1], SLIDES[i].hi[1])}</p>
         </div>
-      )}
-
-      {step === 1 && (
-        <div className="m-welcome-in top">
-          <h1 className="sm">{t("Who do you serve at home?", "आपके घर में कौन विराजमान हैं?")}</h1>
-          <p>{t("Measure from the base to the top of the head, leaving the crown out. We use this to show only what fits.", "आधार से सिर तक नापें, मुकुट छोड़कर।")}</p>
-          <ThakurjiForm dark onDone={(tj) => { s.setActive(tj.id); setStep(2); setTimeout(() => shower({ host: device(), count: 90 }), 200); }} />
+        <div className="wl-acts">
+          {i > 0 && <button className="wl-back" onClick={() => setI(i - 1)} aria-label={t("Back", "पीछे")}><Icon name="arrowLeft" size={20} /></button>}
+          <button className="m-btn primary grow" onClick={next}>{last ? t("Get started", "शुरू करें") : t("Next", "आगे")} <Icon name="arrowRight" size={18} /></button>
         </div>
-      )}
-
-      {step === 2 && (
-        <div className="m-welcome-in">
-          <span className="m-welcome-ok"><Icon name="check" size={34} stroke={2.4} /></span>
-          <h1>{s.active ? t(`${s.active.name} is all set.`, `${s.active.name} तैयार हैं।`) : t("All set.", "तैयार।")}</h1>
-          <p>{t("Turn on festival reminders and we’ll message you on WhatsApp a week before each order-by date.", "उत्सव से एक हफ़्ता पहले व्हाट्सएप पर याद दिलाएँगे।")}</p>
-          <label className="m-welcome-toggle">
-            <span><b>{t("Festival reminders", "उत्सव याद")}</b>{t("About twice a month. No offers.", "महीने में लगभग दो बार।")}</span>
-            <input type="checkbox" className="m-toggle" checked={s.reminders.festivals} onChange={(e) => s.setReminder("festivals", e.target.checked)} />
-          </label>
-          <button className="m-btn light block" onClick={done}>{t("Open the app", "ऐप खोलें")} <Icon name="arrowRight" size={18} /></button>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
