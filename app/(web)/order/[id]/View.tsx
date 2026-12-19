@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Order } from "@/lib/orders";
-import { money } from "@/lib/money";
+import { CURRENCIES, money } from "@/lib/money";
 import { Icon } from "@/components/Icon";
 import { Mark } from "@/components/Logo";
 import { Flourish, Mandala } from "@/components/Ornament";
@@ -12,7 +12,10 @@ export function OrderView({ o }: { o: Order }) {
   const steps = [
     { t: "Order confirmed", d: "We have your order and your Thakurji’s size.", done: true },
     { t: "Hand-finishing", d: "Your karigar checks seams, hooks and zari.", done: false },
-    { t: "Dispatch video", d: "A short video of your piece being packed, on WhatsApp.", done: false },
+    /* The packing video is for pieces above ₹2,000, as the shipping page says. */
+    (o.currency === "INR" ? o.total : o.total / CURRENCIES[o.currency].perInr) >= 2000
+      ? { t: "Dispatch video", d: "A short video of your piece being packed, on WhatsApp.", done: false }
+      : { t: "Packed in cloth", d: "Checked and wrapped at our Vrindavan studio.", done: false },
     { t: "On the way", d: o.currency === "INR" ? "Tracked delivery." : "Express, duties paid.", done: false },
     { t: "Delivered", d: `By ${eta}.`, done: false },
   ];

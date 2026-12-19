@@ -6,14 +6,12 @@ import { useStore, type Thakurji } from "@/components/Store";
 import { Icon } from "@/components/DuoIcon";
 import { DEITIES, PRODUCTS, bySlug } from "@/lib/catalog";
 import { findSize } from "@/lib/sizing";
-import { CURRENCIES, money, type Currency } from "@/lib/money";
 import { MCard, Sheet, ThakurjiForm, fitsThakurji, useT, NavBar } from "../_components/ui";
 
 export default function ThakurjiTab() {
   const s = useStore();
   const t = useT();
   const [form, setForm] = useState<null | "new" | Thakurji>(null);
-  const [cur, setCur] = useState(false);
   const owned = Array.from(new Set(s.orders.flatMap((o) => o.slugs))).map((x) => bySlug(x)).filter((x): x is NonNullable<typeof x> => !!x);
   const saved = s.wishlist.map((x) => bySlug(x)).filter((x): x is NonNullable<typeof x> => !!x);
 
@@ -101,17 +99,6 @@ export default function ThakurjiTab() {
         )}
       </Sheet>
 
-      <Sheet open={cur} onClose={() => setCur(false)} title={t("Deliver to", "डिलीवरी")}>
-        <div className="m-list">
-          {(Object.keys(CURRENCIES) as Currency[]).map((c) => (
-            <button key={c} className={"m-list-row" + (s.currency === c ? " on" : "")} onClick={() => { s.setCurrency(c); setCur(false); }}>
-              <span className="m-flag">{CURRENCIES[c].flag}</span>
-              <span><b>{CURRENCIES[c].country}</b><em>{c === "INR" ? t("Free delivery over ₹999 · pay on delivery", "₹999 से ऊपर मुफ़्त") : t(`Prices in ${c}, duties paid · 5–8 days`, `${c} में, शुल्क सहित`)}</em></span>
-              {s.currency === c && <Icon name="check" size={20} stroke={2.2} />}
-            </button>
-          ))}
-        </div>
-      </Sheet>
     </div>
   );
 }

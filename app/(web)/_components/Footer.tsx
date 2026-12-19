@@ -31,7 +31,7 @@ export function Footer() {
           <Link href="/size-guide">Measure your Thakurji</Link>
           <Link href="/size-guide#fit-promise">Fit Promise and exchanges</Link>
           <Link href="/festivals">Order-by dates</Link>
-          <Link href="/my-thakurji#orders">Track an order</Link>
+          <Link href="/account/orders">Track an order</Link>
           <Link href="/info/shipping">Shipping and delivery</Link>
           <Link href="/info/faq">FAQs</Link>
           <Link href="/info/contact">Contact us</Link>

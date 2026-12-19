@@ -10,7 +10,7 @@ import { CURRENCIES, convert, money } from "@/lib/money";
 import { sizeFor } from "@/lib/sizing";
 
 export function BagDrawer() {
-  const { cart, bagOpen, setBagOpen, setQty, remove, subtotal, currency, count, active } = useStore();
+  const { cart, bagOpen, setBagOpen, setQty, remove, subtotal, currency, count, active, user, ready } = useStore();
 
   useEffect(() => {
     document.body.style.overflow = bagOpen ? "hidden" : "";
@@ -87,7 +87,9 @@ export function BagDrawer() {
           <div className="w-bag-foot">
             <div className="w-bag-row total"><span>Subtotal</span><b>{money(subtotal, currency)}</b></div>
             <p className="w-bag-note">{currency === "INR" ? "Inclusive of GST. UPI, cards and net banking at checkout." : `Final price in ${currency}: duties and taxes are included, nothing to pay at the door.`}</p>
-            <Link href="/checkout" className="btn btn-kumkum btn-block" onClick={() => setBagOpen(false)}>Checkout <Icon name="lock" size={16} /></Link>
+            {ready && !user
+              ? <Link href="/login?next=%2Fcheckout" className="btn btn-kumkum btn-block" onClick={() => setBagOpen(false)}>Login to check out <Icon name="arrowRight" size={16} /></Link>
+              : <Link href="/checkout" className="btn btn-kumkum btn-block" onClick={() => setBagOpen(false)}>Checkout <Icon name="lock" size={16} /></Link>}
             <p className="w-bag-promise"><Icon name="refresh" size={16} /> Fit Promise: free exchange on any unused piece.</p>
           </div>
         )}

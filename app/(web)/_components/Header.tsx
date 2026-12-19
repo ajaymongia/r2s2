@@ -77,11 +77,11 @@ export function Header({ festivals }: { festivals: FestivalTeaser[] }) {
           <p className="rh-msg" role="status"><span key={tick % notes.length}>{notes[tick % notes.length]}</span></p>
           <nav className="rh-links" aria-label="Account and help">
             {ready && user ? (
-              <><Link href="/my-thakurji">Hi, {user.name.split(" ")[0]}</Link><button type="button" className="rh-link-btn" onClick={signOut}>Sign out</button></>
+              <><Link href="/account">Hi, {user.name.split(" ")[0]}</Link><button type="button" className="rh-link-btn" onClick={signOut}>Sign out</button></>
             ) : (
               <Link href={`/login?next=${encodeURIComponent(path)}`}>Login / Signup</Link>
             )}
-            <Link href="/my-thakurji#orders">Track order</Link>
+            <Link href={ready && user ? "/account/orders" : "/login?next=%2Faccount%2Forders"}>Track order</Link>
             <Link href="/info/contact">WhatsApp us</Link>
             <label className="rh-cur">
               <span aria-hidden>{CURRENCIES[currency].country} ({currency})</span>
@@ -103,7 +103,9 @@ export function Header({ festivals }: { festivals: FestivalTeaser[] }) {
             <Mark size={72} />
           </Link>
           <div className="rh-r">
-            {ready && user && <Link className="rh-ico" href="/my-thakurji" aria-label={`Your account, ${user.name}`} title={`Signed in as ${user.name}`}><Icon name="user" /></Link>}
+            {ready && user
+              ? <Link className="rh-ico" href="/account" aria-label={`Your account, ${user.name}`} title={`Signed in as ${user.name}`}><Icon name="user" /></Link>
+              : <Link className="rh-ico" href={`/login?next=${encodeURIComponent(path)}`} aria-label="Login or sign up" title="Login or sign up"><Icon name="user" /></Link>}
             <Link className="rh-ico rh-hide-s" href="/my-thakurji#saved" aria-label="Saved">
               <Icon name="heart" />{ready && wishlist.length > 0 && <i key={wishlist.length} className="w-badge pop-in">{wishlist.length}</i>}
             </Link>
@@ -198,8 +200,10 @@ export function Header({ festivals }: { festivals: FestivalTeaser[] }) {
             {[...NAV.filter((n) => n.label !== "Thakurji"), { label: "Winter wardrobe", href: "/collections/winter" }].map((n, k) => <Link key={n.label} href={n.href} className="fm-s" style={{ ["--k" as string]: k + 3 }} tabIndex={drawer ? 0 : -1}>{n.label}</Link>)}
             <p className="fm-h">Yours</p>
             {ready && user
-              ? <button type="button" className="fm-s" onClick={signOut} tabIndex={drawer ? 0 : -1}>Signed in as {user.name} · Sign out</button>
-              : <Link href="/login" className="fm-s" tabIndex={drawer ? 0 : -1}>Login / Signup</Link>}
+              ? <><Link href="/account" className="fm-s" tabIndex={drawer ? 0 : -1}><Icon name="user" size={16} /> My account · {user.name}</Link>
+                <Link href="/account/orders" className="fm-s" tabIndex={drawer ? 0 : -1}>My orders</Link>
+                <button type="button" className="fm-s" onClick={signOut} tabIndex={drawer ? 0 : -1}>Sign out</button></>
+              : <Link href={`/login?next=${encodeURIComponent(path)}`} className="fm-s" tabIndex={drawer ? 0 : -1}><Icon name="user" size={16} /> Login / Signup</Link>}
             <Link href="/size-guide" className="fm-s" tabIndex={drawer ? 0 : -1}><Icon name="ruler" size={16} /> Measure your Thakurji</Link>
             <Link href="/my-thakurji" className="fm-s" tabIndex={drawer ? 0 : -1}>My Thakurji{active ? ` · ${active.name}, ${active.heightIn}″` : ""}</Link>
             <Link href="/my-thakurji#saved" className="fm-s" tabIndex={drawer ? 0 : -1}>Saved</Link>

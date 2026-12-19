@@ -8,7 +8,7 @@ import { useStore } from "@/components/Store";
 import { Icon } from "@/components/DuoIcon";
 import { bySlug, sizeLabel } from "@/lib/catalog";
 import { CURRENCIES, money, shipping } from "@/lib/money";
-import { usePin } from "../_components/usePin";
+import { usePin } from "@/lib/usePin";
 import { useT } from "../_components/ui";
 import { PayGateway, type GatewayMethod } from "./PayGateway";
 

@@ -5,6 +5,7 @@ import "./web-ds.css";
 import "./web-live.css";
 import "./web-premium.css";
 import "./web-header.css";
+import "./web-account.css";
 import { Header, type FestivalTeaser } from "./_components/Header";
 import { Footer } from "./_components/Footer";
 import { BagDrawer, Toast } from "./_components/BagDrawer";

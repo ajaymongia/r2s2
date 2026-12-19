@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { bySlug, type DeityId, type FitSystem } from "@/lib/catalog";
 import type { Currency } from "@/lib/money";
+import { usePathname } from "next/navigation";
 
 export interface Thakurji { id: string; deity: DeityId; name: string; fit: Exclude<FitSystem, "free" | "mukut">; heightIn: number }
 export interface CartItem { key: string; slug: string; size?: string; color?: string; qty: number }
@@ -117,11 +118,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  /* The app is for India: prices there are always in ₹. The website keeps its own currency choice. */
+  const inApp = (usePathname() ?? "").startsWith("/app");
+
   const api = useMemo<Ctx>(() => {
     const active = s.thakurjis.find((t) => t.id === s.activeId) ?? s.thakurjis[0];
     const address = s.addresses.find((x) => x.id === s.addressId) ?? s.addresses[0];
     return {
-      ...s, ready, active, address, bagOpen, setBagOpen, toast, notify, add,
+      ...s, currency: inApp ? "INR" : s.currency, ready, active, address, bagOpen, setBagOpen, toast, notify, add,
       count: s.cart.reduce((n, c) => n + c.qty, 0),
       subtotal: s.cart.reduce((n, c) => n + (bySlug(c.slug)?.price ?? 0) * c.qty, 0),
       setQty: (key, qty) => setS((p) => ({ ...p, cart: qty <= 0 ? p.cart.filter((c) => c.key !== key) : p.cart.map((c) => (c.key === key ? { ...c, qty: Math.min(9, qty) } : c)) })),
@@ -171,7 +175,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addUpi: (id) => setS((p) => ({ ...p, upi: p.upi.includes(id) ? p.upi : [...p.upi, id] })),
       removeUpi: (id) => setS((p) => ({ ...p, upi: p.upi.filter((x) => x !== id) })),
     };
-  }, [s, ready, bagOpen, toast, notify, add]);
+  }, [s, ready, bagOpen, toast, notify, add, inApp]);
 
   return <StoreCtx.Provider value={api}>{children}</StoreCtx.Provider>;
 }

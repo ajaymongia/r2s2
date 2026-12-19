@@ -6,7 +6,6 @@ import { useStore, type Thakurji } from "@/components/Store";
 import { Icon } from "@/components/Icon";
 import { DEITIES, PRODUCTS, bySlug, deityName, type DeityId } from "@/lib/catalog";
 import { findSize } from "@/lib/sizing";
-import { money } from "@/lib/money";
 import { ProductCard } from "../_components/ProductCard";
 
 const FORM_LABEL = { seated: "Seated", standing: "Standing", devi: "Devi" } as const;
@@ -101,7 +100,7 @@ export default function MyThakurji() {
         {owned.length ? (
           <div className="pairs">{owned.map((p) => <ProductCard key={p!.slug} p={p!} />)}</div>
         ) : (
-          <p className="mt-empty">Pieces you order appear here, so you can plan the week’s shringar and get reminded when winter layers are due.</p>
+          <p className="mt-empty">{s.user ? "Pieces you order appear here, so you can plan the week’s shringar and get reminded when winter layers are due." : <>Pieces you order appear here once you <Link href="/login?next=%2Fmy-thakurji">log in</Link>.</>}</p>
         )}
       </section>
 
@@ -110,29 +109,12 @@ export default function MyThakurji() {
         {saved.length ? <div className="pairs">{saved.map((p) => <ProductCard key={p!.slug} p={p!} />)}</div> : <p className="mt-empty">Tap the heart on any piece to keep it here.</p>}
       </section>
 
-      <section className="sec mt-sec mt-two" id="orders">
-        <div>
-          <header className="sec-head"><p className="eyebrow">Orders</p><h2>Track an order</h2></header>
-          {s.orders.length ? (
-            <ul className="mt-orders">
-              {s.orders.map((o) => (
-                <li key={o.id}><Link href={`/order/${o.id}`}><b>{o.id}</b><span>{new Date(o.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · {money(o.total, "INR")}</span><Icon name="chevronRight" size={18} /></Link></li>
-              ))}
-            </ul>
-          ) : <p className="mt-empty">No orders yet.</p>}
-        </div>
-        <div>
-          <header className="sec-head"><p className="eyebrow">Reminders</p><h2>On WhatsApp</h2></header>
-          <div className="mt-rem">
-            {([["festivals", "Festival order-by dates", "A week before each one"], ["season", "Seasonal wardrobe", "When it is time for velvet, or for mulmul"], ["weekly", "Saptahik shringar", "A weekly plan from your own wardrobe"]] as const).map(([k, t, d]) => (
-              <label key={k} className="mt-switch">
-                <span><b>{t}</b>{d}</span>
-                <input type="checkbox" checked={s.reminders[k]} onChange={(e) => s.setReminder(k, e.target.checked)} />
-                <i aria-hidden />
-              </label>
-            ))}
-          </div>
-        </div>
+      <section className="sec mt-sec" id="orders">
+        <Link href={s.user ? "/account" : "/login?next=%2Faccount"} className="mt-acct">
+          <span className="mt-acct-ico"><Icon name={s.user ? "box" : "user"} size={24} /></span>
+          <span><b>{s.user ? "Orders, addresses and reminders" : "Login for orders, addresses and reminders"}</b>{s.user ? "They live in My account now: track an order, manage addresses and WhatsApp reminders." : "Thakurji sizes work without an account. Orders and addresses need you to log in."}</span>
+          <Icon name="chevronRight" size={20} />
+        </Link>
       </section>
     </div>
   );

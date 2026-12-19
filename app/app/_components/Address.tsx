@@ -1,13 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { usePin } from "./usePin";
+import { usePin } from "@/lib/usePin";
 import { useStore, type Address } from "@/components/Store";
 import { Icon } from "@/components/DuoIcon";
 import { useT } from "./ui";
 
-/** One line for headers and lists: "Gandhi Nagar, Jaipur 302015". */
-export const addrShort = (a: Address) => [a.area || a.line1, [a.city, a.pin].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-export const addrFull = (a: Address) => [a.line1, a.area, a.city, a.state, a.pin].filter(Boolean).join(", ");
+export { addrShort, addrFull } from "@/lib/address";
+import { addrFull } from "@/lib/address";
 
 const EMPTY: Omit<Address, "id"> = { kind: "Home", name: "", phone: "", line1: "", area: "", city: "", state: "", pin: "" };
 

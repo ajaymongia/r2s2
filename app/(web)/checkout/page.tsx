@@ -3,20 +3,20 @@ import { saveOrder } from "@/lib/orderCache";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
 import { Mark } from "@/components/Logo";
 import { bySlug, sizeLabel } from "@/lib/catalog";
-import { CURRENCIES, money, shipping, type Currency } from "@/lib/money";
+import { CURRENCIES, money, shipping } from "@/lib/money";
+import { fmtPhone } from "@/lib/address";
+import { AddressBook } from "../_components/AccountKit";
 
 type Pay = "upi" | "card" | "emi" | "netbanking" | "cod";
 
 export default function Checkout() {
   const s = useStore();
   const router = useRouter();
-  const [contact, setContact] = useState({ name: "", phone: "", email: "" });
-  const [addr, setAddr] = useState({ line1: "", city: "", pin: "" });
   const [gift, setGift] = useState(false);
   const [note, setNote] = useState("");
   const [hide, setHide] = useState(true);
@@ -32,8 +32,17 @@ export default function Checkout() {
   const codFee = pay === "cod" ? 49 : 0;
   const total = s.subtotal + ship + codFee;
 
+  /* Guests log in first; the login page then asks for an address if none is saved. */
+  useEffect(() => {
+    if (s.ready && !s.user && !busy) router.replace("/login?next=/checkout");
+  }, [s.ready, s.user, busy, router]);
+  const [upiId, setUpiId] = useState<string | null>(null);
+
   const place = async () => {
     setError(null);
+    const a = s.address;
+    if (!s.user) return;
+    if (!a) { setError("Add a delivery address first."); document.getElementById("co-delivery")?.scrollIntoView({ behavior: "smooth" }); return; }
     if (pay === "upi") { setBusy("upi"); await new Promise((r) => setTimeout(r, 1800)); }
     setBusy("placing");
     try {
@@ -41,7 +50,9 @@ export default function Checkout() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           lines: s.cart.map((c) => ({ slug: c.slug, size: c.size, color: c.color, qty: c.qty })),
-          contact, address: { ...addr, country: CURRENCIES[cur].country }, payment: pay, currency: cur,
+          contact: { name: a.name, phone: a.phone, email: s.user.email },
+          address: { line1: [a.line1, a.area].filter(Boolean).join(", "), city: [a.city, a.state].filter(Boolean).join(", "), pin: a.pin, country: CURRENCIES[cur].country },
+          payment: pay, currency: cur,
           gift: gift ? { note, hidePrices: hide } : null, channel: "web",
         }),
       });
@@ -57,7 +68,9 @@ export default function Checkout() {
     }
   };
 
-  if (s.ready && s.cart.length === 0 && !busy) {
+  if (!s.ready || (!s.user && !busy)) return <div className="co co-wait" aria-busy="true" />;
+
+  if (s.cart.length === 0 && !busy) {
     return (
       <div className="co-empty">
         <Mark size={72} />
@@ -83,25 +96,16 @@ export default function Checkout() {
 
         <section className="co-step">
           <h2><span>1</span> Contact</h2>
-          <div className="co-fields">
-            <label className="fld"><span>Full name</span><input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" /></label>
-            <label className="fld"><span>Mobile (for WhatsApp updates)</span><input value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} inputMode="tel" autoComplete="tel" placeholder={india ? "+91" : "+1"} /></label>
-            <label className="fld wide"><span>Email (optional)</span><input value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} type="email" autoComplete="email" /></label>
+          <div className="co-me">
+            <Icon name="user" size={20} />
+            <span><b>{s.user!.name}</b>{fmtPhone(s.user!.phone)}{s.user!.email ? ` · ${s.user!.email}` : ""} · order updates on WhatsApp</span>
+            <Link href="/account/profile">Edit</Link>
           </div>
         </section>
 
-        <section className="co-step">
-          <h2><span>2</span> Delivery</h2>
-          <div className="co-fields">
-            <label className="fld wide"><span>Country</span>
-              <select value={cur} onChange={(e) => { s.setCurrency(e.target.value as Currency); if (e.target.value !== "INR" && pay === "cod") setPay("upi"); }}>
-                {(Object.keys(CURRENCIES) as Currency[]).map((c) => <option key={c} value={c}>{CURRENCIES[c].country} · prices in {c}</option>)}
-              </select>
-            </label>
-            <label className="fld wide"><span>Address</span><input value={addr.line1} onChange={(e) => setAddr({ ...addr, line1: e.target.value })} autoComplete="street-address" /></label>
-            <label className="fld"><span>City</span><input value={addr.city} onChange={(e) => setAddr({ ...addr, city: e.target.value })} autoComplete="address-level2" /></label>
-            <label className="fld"><span>{india ? "Pincode" : "Postcode"}</span><input value={addr.pin} onChange={(e) => setAddr({ ...addr, pin: e.target.value })} autoComplete="postal-code" /></label>
-          </div>
+        <section className="co-step" id="co-delivery">
+          <h2><span>2</span> Delivery address</h2>
+          <AddressBook pick />
           {!india && <p className="co-hint"><Icon name="globe" size={16} /> Express from Vrindavan in 5–8 days. Duties and taxes are included in the price, so nothing is due at the door.</p>}
           <label className="co-gift">
             <input type="checkbox" checked={gift} onChange={(e) => setGift(e.target.checked)} />
@@ -129,11 +133,13 @@ export default function Checkout() {
           {pay === "upi" && (
             <div className="co-upi">
               <span>Pay with</span>
-              {["Google Pay", "PhonePe", "Paytm", "BHIM", "Any UPI ID"].map((a) => <span key={a} className="co-upi-app">{a}</span>)}
+              {s.upi.map((u) => <button type="button" key={u} className={"co-upi-app" + (upiId === u ? " on" : "")} onClick={() => setUpiId(upiId === u ? null : u)}>{u}</button>)}
+              {["Google Pay", "PhonePe", "Paytm", "BHIM", ...(s.upi.length ? [] : ["Any UPI ID"])].map((a) => <span key={a} className="co-upi-app">{a}</span>)}
             </div>
           )}
           {error && <p className="co-err" role="alert">{error}</p>}
-          <button className="btn btn-kumkum btn-block co-place" onClick={place} disabled={!!busy || !s.ready}>
+          {!s.address && <p className="co-hint"><Icon name="pin" size={16} /> Add a delivery address above to place the order.</p>}
+          <button className="btn btn-kumkum btn-block co-place" onClick={place} disabled={!!busy || !s.ready || !s.address}>
             <Icon name="lock" size={16} /> {pay === "cod" ? `Place order · ${money(total, cur)}` : `Pay ${money(total, cur)}`}
           </button>
           <p className="co-legal">Prototype checkout: no real payment is taken. By placing the order you agree to the Fit Promise terms.</p>
