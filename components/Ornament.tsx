@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { ARCH } from "./brandPaths";
 /* R2S2 ornament set: drawn, not downloaded. All colours come from currentColor or brand hues. */
 
 /** A woven zari border: two rules with a repeating four-petal motif. */
@@ -116,12 +118,27 @@ export function Diya({ size = 48, className = "" }: { size?: number; className?:
   );
 }
 
-/** Cusped jharokha arch outline that draws itself. Stretches to its box. */
+/** Gold line that follows the jharokha arch. Stretches to its box. */
 export function Jharokha({ className = "" }: { className?: string }) {
   return (
-    <svg className={"jharokha " + className} viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden focusable="false">
-      <path pathLength="1" vectorEffect="non-scaling-stroke"
-        d="M3 139 V58 A9 9 0 0 1 10.5 46 A10 10 0 0 1 18.5 32 A12 12 0 0 1 32.5 17 A15 15 0 0 1 50 4 A15 15 0 0 1 67.5 17 A12 12 0 0 1 81.5 32 A10 10 0 0 1 89.5 46 A9 9 0 0 1 97 58 V139" />
+    <svg className={"jharokha " + className} viewBox="0 0 80 124.8" preserveAspectRatio="none" aria-hidden focusable="false">
+      <path pathLength="1" vectorEffect="non-scaling-stroke" d={ARCH} />
     </svg>
   );
 }
+
+/** The jharokha from the brand book (page 50): maroon arch, gold inner line, one deity, always upright. */
+export function Arch({ src, alt, className = "", priority, sizes = "(max-width: 700px) 45vw, 420px" }: { src: string; alt: string; className?: string; priority?: boolean; sizes?: string }) {
+  return (
+    <span className={"archf " + className}>
+      <svg viewBox="0 0 80 124.8" preserveAspectRatio="none" aria-hidden focusable="false">
+        <path d={ARCH} fill="var(--arch, #7A1C2E)" />
+        <path d={ARCH} transform="translate(3.6 4.6) scale(.91 .955)" fill="none" stroke="#C9A24B" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <Image src={src} alt={alt} width={1000} height={1250} sizes={sizes} priority={priority} />
+    </span>
+  );
+}
+
+/** Bead border, used to finish an edge. */
+export const Beads = ({ className = "" }: { className?: string }) => <span className={"beads " + className} aria-hidden />;

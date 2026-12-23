@@ -1,17 +1,29 @@
-import Image from "next/image";
-/** The R2S2 emblem: peacock-feather chakra, bansuri and lotus, with राधा राधा श्याम श्याम.
- *  On dark surfaces pass `plate` so it sits on an ivory disc and the navy tagline stays legible. */
-export function Mark({ size = 40, className, plate }: { size?: number; color?: string; bg?: string; className?: string; plate?: boolean }) {
-  const h = Math.round((size * 1264) / 1238);
-  const img = <Image src={size > 120 ? "/brand/r2s2-logo.png" : "/brand/r2s2-logo-sm.png"} width={size} height={h} alt="R2S2, Radha Radha Shyam Shyam" className={plate ? undefined : className} priority={size >= 56} />;
-  return plate ? <span className={"logo-plate " + (className ?? "")}>{img}</span> : img;
+import { LETTER_R, MONO, WORD, WORD_ONLY } from "./brandPaths";
+
+/* Brand book v2, pages 15 to 22. One colour per ground: maroon on ivory, sandal or white; ivory or gold on maroon.
+   Never add a shadow, tilt it, outline it or put it on a busy picture. Colour comes from the text colour around it. */
+
+/** The logo at a given width. Under its smallest size (page 19) it steps down: stacked, monogram, small R tile. */
+export function Mark({ size = 64, className }: { size?: number; className?: string; plate?: boolean }) {
+  const cls = "r-logo " + (className ?? "");
+  if (size < 40) return (
+    <svg className={cls} width={size} height={size} viewBox="0 0 1000 1000" role="img" aria-label="R2S2">
+      <rect width="1000" height="1000" fill="#7A1C2E" /><path transform="translate(230 190) scale(1.771)" d={LETTER_R} fill="#C9A24B" fillRule="evenodd" />
+    </svg>
+  );
+  if (size < 64) return (
+    <svg className={cls} width={size} height={Math.round(size * 0.728)} viewBox="0 0 1000 728" role="img" aria-label="R2S2" fill="currentColor"><path d={MONO} fillRule="evenodd" /></svg>
+  );
+  return (
+    <svg className={cls} width={size} height={Math.round(size * 1.086)} viewBox="0 0 1000 1086" role="img" aria-label="R2S2" fill="currentColor"><path d={MONO} fillRule="evenodd" /><path d={WORD} fillRule="evenodd" /></svg>
+  );
 }
 
-export function Wordmark({ className, tagline = true }: { className?: string; tagline?: boolean }) {
+/** Horizontal logo for the website and app headers. 120 px is the smallest size. */
+export function LogoH({ width = 136, className }: { width?: number; className?: string }) {
   return (
-    <span className={"wordmark " + (className ?? "")}>
-      <span className="wm-name">R2S2</span>
-      {tagline && <span className="wm-tag">राधा राधा श्याम श्याम</span>}
-    </span>
+    <svg className={"r-logo " + (className ?? "")} width={width} height={Math.round(width / 2.996)} viewBox="0 0 2190 731" role="img" aria-label="R2S2" fill="currentColor">
+      <path d={MONO} fillRule="evenodd" /><path d="M1096 52h6v562h-6z" fill="#C9A24B" /><path transform="translate(1206 177)" d={WORD_ONLY} fillRule="evenodd" />
+    </svg>
   );
 }

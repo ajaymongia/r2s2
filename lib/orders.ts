@@ -1,5 +1,5 @@
 /* In-memory order store for the local prototype (resets when the server restarts). */
-import { bySlug } from "./catalog";
+import { bySlug, priceFor } from "./catalog";
 import { shipping, type Currency } from "./money";
 
 export interface OrderLine { slug: string; size?: string; color?: string; qty: number }
@@ -37,7 +37,7 @@ export function createOrder(input: {
     const p = bySlug(l.slug);
     if (!p) throw new OrderError(`Unknown product: ${l.slug}`);
     if (l.size && !p.sizes.includes(l.size)) throw new OrderError(`${p.name} is not made in size ${l.size}.`);
-    return { ...l, qty: Math.max(1, Math.min(9, Math.floor(l.qty || 1))), name: p.name, price: p.price, img: p.images[0] };
+    return { ...l, slug: p.slug, qty: Math.max(1, Math.min(9, Math.floor(l.qty || 1))), name: p.name, price: priceFor(p, l.size), img: p.images[0] };
   });
   const hasCustom = lines.some((l) => bySlug(l.slug)?.madeToOrder);
   if (input.payment === "cod" && (input.currency !== "INR" || hasCustom)) {

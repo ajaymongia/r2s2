@@ -1,3 +1,5 @@
+import { BRAND_ICONS } from "./brandPaths";
+
 /* Line icons, 24px grid, rounded corners and joins. Drawn for R2S2 to match the app tab bar. */
 const P: Record<string, string> = {
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 2-4.1-4.1",
@@ -50,7 +52,13 @@ const P: Record<string, string> = {
   moon: "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z",
 };
 
+/* The twenty-four icons from the brand book (page 52), plus names already used in the code. */
+const ALIAS: Record<string, string> = { whatsapp: "chat", ittar: "diya", offer: "tag", card: "", account: "user", care: "ittar" };
+export const brandIcon = (name: string) => (name in ALIAS ? BRAND_ICONS[ALIAS[name]] : BRAND_ICONS[name]);
+
 export function Icon({ name, size = 20, stroke = 1.5, className, fill }: { name: keyof typeof P | string; size?: number; stroke?: number; className?: string; fill?: string }) {
+  const b = !fill || fill === "none" ? brandIcon(name) : undefined;
+  if (b) return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true"><path d={b} fillRule="evenodd" /></svg>;
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill={fill ?? "none"} stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
       <path d={P[name] ?? ""} />

@@ -1,7 +1,7 @@
 "use client";
 /* One store for both surfaces: the bag, wishlist and "My Thakurji" profile carry between web and app. */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { bySlug, type DeityId, type FitSystem } from "@/lib/catalog";
+import { bySlug, priceFor, type DeityId, type FitSystem } from "@/lib/catalog";
 import type { Currency } from "@/lib/money";
 import { usePathname } from "next/navigation";
 
@@ -75,7 +75,15 @@ const KEY = "r2s2.store.v1";
 /** Saved bags and wishlists can hold pieces that have since left the range: drop them on load. */
 function clean(saved: Partial<State>): State {
   const st: State = { ...DEFAULT, ...saved };
-  return { ...st, cart: (st.cart ?? []).filter((c) => !!bySlug(c.slug)), wishlist: (st.wishlist ?? []).filter((w) => !!bySlug(w)) };
+  /* Saved bags and wishlists from before the catalogue update move to the matching new piece, in a size it is made in */
+  const cart = (st.cart ?? []).flatMap((c) => {
+    const p = bySlug(c.slug);
+    if (!p) return [];
+    const size = c.size && p.sizes.includes(c.size) ? c.size : p.sizes.length === 1 || p.sizePrices ? p.sizes[0] : undefined;
+    return [{ ...c, slug: p.slug, size, key: c.slug === p.slug && size === c.size ? c.key : `${p.slug}|${size ?? ""}|${c.color ?? ""}` }];
+  });
+  const wishlist = Array.from(new Set((st.wishlist ?? []).map((w) => bySlug(w)?.slug).filter((w): w is string => !!w)));
+  return { ...st, cart, wishlist };
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -127,7 +135,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return {
       ...s, currency: inApp ? "INR" : s.currency, ready, active, address, bagOpen, setBagOpen, toast, notify, add,
       count: s.cart.reduce((n, c) => n + c.qty, 0),
-      subtotal: s.cart.reduce((n, c) => n + (bySlug(c.slug)?.price ?? 0) * c.qty, 0),
+      subtotal: s.cart.reduce((n, c) => n + (() => { const p = bySlug(c.slug); return p ? priceFor(p, c.size) : 0; })() * c.qty, 0),
       setQty: (key, qty) => setS((p) => ({ ...p, cart: qty <= 0 ? p.cart.filter((c) => c.key !== key) : p.cart.map((c) => (c.key === key ? { ...c, qty: Math.min(9, qty) } : c)) })),
       remove: (key) => setS((p) => ({ ...p, cart: p.cart.filter((c) => c.key !== key) })),
       clearCart: () => setS((p) => ({ ...p, cart: [] })),

@@ -1,4 +1,5 @@
-/* App icons: Phosphor, duotone weight (https://phosphoricons.com/?weight=duotone).
+import { brandIcon } from "./Icon";
+/* App icons: the brand book set first (page 52), then Phosphor at its regular weight, which is the same 1.5 px line on a 24 px grid.
    Same API as components/Icon so app screens can swap the import. The website keeps its line icons. */
 import type { Icon as PhIcon, IconWeight } from "@phosphor-icons/react";
 import {
@@ -19,13 +20,15 @@ const MAP: Record<string, PhIcon> = {
   account: UserCircle, receipt: Receipt, help: Question, work: Briefcase, locate: Crosshair, ittar: Drop,
 };
 
-/* Small glyphs (chevrons, close, plus, check) read better as plain bold lines; everything else is duotone. */
+/* Small glyphs (chevrons, close, plus, check) read better as plain bold lines; everything else is a 1.5 px line. */
 const PLAIN = new Set(["chevronDown", "chevronRight", "chevronLeft", "arrowRight", "arrowLeft", "close", "plus", "minus", "check", "more", "menu"]);
 
 export function Icon({ name, size = 20, stroke, className, fill, weight }: {
   name: string; size?: number; stroke?: number; className?: string; fill?: string; weight?: IconWeight;
 }) {
+  const b = !fill || fill === "none" ? brandIcon(name) : undefined;
+  if (b) return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true"><path d={b} fillRule="evenodd" /></svg>;
   const C = MAP[name] ?? Sparkle;
-  const w: IconWeight = weight ?? (fill && fill !== "none" ? "fill" : PLAIN.has(name) ? ((stroke ?? 1.5) >= 2 ? "bold" : "regular") : "duotone");
+  const w: IconWeight = weight ?? (fill && fill !== "none" ? "fill" : PLAIN.has(name) ? ((stroke ?? 1.5) >= 2 ? "bold" : "regular") : "regular");
   return <C size={size} weight={w} className={className} aria-hidden="true" />;
 }
