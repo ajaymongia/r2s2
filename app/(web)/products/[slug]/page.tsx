@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { PRODUCTS, bySlug, deityName, type Product, CATEGORIES } from "@/lib/catalog";
+import { LINES, PRODUCTS, bySlug, deityName, type Product, CATEGORIES } from "@/lib/catalog";
 import { POSTS, REVIEWS } from "@/lib/community";
 import { upcoming } from "@/lib/festivals";
 import { Icon } from "@/components/Icon";
@@ -28,6 +28,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) notFound();
+  if (p.slug !== slug) permanentRedirect(`/products/${p.slug}`);
 
   const pairs = (p.pairsWith ?? []).map((s) => bySlug(s)).filter(Boolean) as Product[];
   const more = PRODUCTS.filter((x) => x.slug !== p.slug && !pairs.includes(x) && (x.category === p.category || x.deities.some((d) => p.deities.includes(d)))).slice(0, 8);
@@ -40,8 +41,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <>
       <nav className="crumbs pdp-crumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span>/</span>
-        <Link href={`/collections/${d0}`}>{deityName(d0)}</Link><span>/</span>
         <Link href={`/collections/${p.category}`}>{CATEGORIES.find((c) => c.id === p.category)?.name}</Link><span>/</span>
+        {p.category === "poshak" && <><Link href={`/collections/${d0}`}>{deityName(d0)}</Link><span>/</span><Link href={`/collections/${p.line}`}>{LINES[p.line].name}</Link><span>/</span></>}
         <span aria-current="page">{p.name}</span>
       </nav>
       <ProductView p={p} festivals={fest} />

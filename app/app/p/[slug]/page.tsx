@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PRODUCTS, bySlug } from "@/lib/catalog";
 import { PView } from "./PView";
 
@@ -13,6 +13,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function AppProduct({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!bySlug(slug)) notFound();
+  const p = bySlug(slug);
+  if (!p) notFound();
+  if (p.slug !== slug) redirect(`/app/p/${p.slug}`);
   return <PView slug={slug} />;
 }

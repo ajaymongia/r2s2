@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/DuoIcon";
-import { bySlug, sizeLabel } from "@/lib/catalog";
+import { bySlug, priceFor, sizeLabel } from "@/lib/catalog";
 import { CURRENCIES, money, shipping } from "@/lib/money";
 import { usePin } from "@/lib/usePin";
 import { useT } from "../_components/ui";
@@ -162,7 +162,7 @@ export default function Checkout() {
                 <li key={c.key ?? c.slug}>
                   <span className="ck-img"><Image src={p.images[0]} alt="" fill sizes="64px" /></span>
                   <span className="ck-it"><b>{p.name}</b><em>{[c.size ? sizeLabel(p.fit, c.size) : null, c.color, `Qty ${c.qty}`].filter(Boolean).join(" · ")}</em>{p.madeToOrder && <small>{t("Made to order", "ऑर्डर पर")}</small>}</span>
-                  <b className="ck-pr">{money(p.price * c.qty, cur)}</b>
+                  <b className="ck-pr">{money(priceFor(p, c.size) * c.qty, cur)}</b>
                 </li>
               ))}
             </ul>
@@ -194,8 +194,8 @@ export default function Checkout() {
           <div className="m-buybar ck-buy">
             <div className="m-buybar-price"><b>{money(total, cur)}</b><span>{t("Final price", "अंतिम कीमत")}</span></div>
             {mode === "cod"
-              ? <button className="pd-btn solid" disabled={placing} onClick={() => place("cod")}>{placing ? t("Placing…", "हो रहा है…") : t("Place order", "ऑर्डर करें")}</button>
-              : <button className="pd-btn solid" onClick={() => setGateway(true)}><Icon name="lock" size={16} />{t(`Pay ${money(total, cur)}`, `${money(total, cur)} भुगतान`)}</button>}
+              ? <button className="pd-btn solid buy" disabled={placing} onClick={() => place("cod")}>{placing ? t("Placing…", "हो रहा है…") : t("Place order", "ऑर्डर करें")}</button>
+              : <button className="pd-btn solid buy" onClick={() => setGateway(true)}><Icon name="lock" size={16} />{t(`Pay ${money(total, cur)}`, `${money(total, cur)} भुगतान`)}</button>}
           </div>
         </>
       )}

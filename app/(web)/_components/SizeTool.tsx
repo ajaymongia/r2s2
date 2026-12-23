@@ -7,9 +7,9 @@ import { PRODUCTS, SIZE_TABLES, type DeityId } from "@/lib/catalog";
 import { findSize, type FitForm } from "@/lib/sizing";
 
 const FORMS: { form: FitForm; label: string; deity: DeityId; hint: string }[] = [
-  { form: "seated", label: "Laddu Gopal", deity: "laddu-gopal", hint: "Seated" },
-  { form: "standing", label: "Radha Krishna", deity: "radha-krishna", hint: "Standing" },
-  { form: "devi", label: "Mata Rani", deity: "devi", hint: "Devi" },
+  { form: "seated", label: "Thakur ji", deity: "thakur-ji", hint: "Seated" },
+  { form: "standing", label: "Vishnu ji", deity: "vishnu-ji", hint: "Standing" },
+  { form: "devi", label: "Durga Maa", deity: "durga-maa", hint: "Devi" },
 ];
 const RANGE: Record<FitForm, [number, number, number]> = { seated: [1.5, 12.5, 3.8], standing: [5, 26, 12], devi: [5, 27, 12], mukut: [1.5, 12.5, 4] };
 

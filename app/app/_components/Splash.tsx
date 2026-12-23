@@ -5,7 +5,7 @@ import { Mark } from "@/components/Logo";
 const KEY = "r2s2.appsplash";
 const HOLD = 2600;
 
-/** App launch screen: flat teal, the emblem on an ivory disc, a gold ring that draws itself.
+/** App launch screen: maroon with the kairi pattern and the stacked logo in gold (brand book page 58).
  *  Plays once per browser session; a tap skips it. */
 export function Splash({ onDone }: { onDone?: () => void }) {
   const [phase, setPhase] = useState<"off" | "in" | "out">("off");
@@ -35,14 +35,8 @@ export function Splash({ onDone }: { onDone?: () => void }) {
   return (
     <div className={"sp" + (phase === "out" ? " out" : "")} role="presentation" onClick={() => setPhase("out")}>
       <div className="sp-mid">
-        <span className="sp-emblem">
-          <svg className="sp-ring" viewBox="0 0 220 220" aria-hidden>
-            <circle cx="110" cy="110" r="106" />
-          </svg>
-          <span className="sp-disc"><Mark size={140} /></span>
-        </span>
-        <p className="sp-title">Poshak for your Thakurji</p>
-        <p className="sp-hindi deva">राधा राधा श्याम श्याम</p>
+        <Mark size={168} className="sp-logo" />
+        <p className="sp-title">Clothing for your Thakurji, made to measure</p>
       </div>
       <div className="sp-foot">
         <span className="sp-bar"><i /></span>

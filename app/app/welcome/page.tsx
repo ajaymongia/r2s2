@@ -4,23 +4,23 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/DuoIcon";
-import { Mark } from "@/components/Logo";
+import { LogoH } from "@/components/Logo";
 import { useT } from "../_components/ui";
 
 /* First run: three tutorial slides, then sign in or sign up, then home. */
 const SLIDES = [
   {
-    img: "/img/cr-karigar-hindu.jpg", photo: true, icon: "hand", bg: "#1C7C73",
+    img: "/img/cr-karigar-hindu.jpg", photo: true, icon: "hand", bg: "#7A1C2E",
     en: ["Made by hand in Vrindavan", "Every poshak is stitched by karigar families in Vrindavan and Jaipur, with real gota, zari and makhmal."],
     hi: ["वृंदावन में हाथ से बनी", "हर पोशाक वृंदावन और जयपुर के कारीगर परिवार सिलते हैं।"],
   },
   {
-    img: "/img/p/makhmal-moti-poshak.jpg", icon: "ruler", bg: "#22365C",
+    img: "/img/lg/makhmal-thakur-ji-front.webp", icon: "ruler", bg: "#7A1C2E",
     en: ["Sized in inches, fits the first time", "Save your Thakurji’s height once. We show only the poshak that fits, and exchange free within 10 days if it doesn’t."],
     hi: ["इंच में नाप, पहली बार में सही", "ठाकुर जी की ऊँचाई एक बार सहेजें, हम सिर्फ़ सही पोशाक दिखाएँगे।"],
   },
   {
-    img: "/img/p/gulab-ittar.jpg", icon: "truck", bg: "#8C2F4B",
+    img: "/img/p/gulab-ittar.webp", icon: "truck", bg: "#7A1C2E",
     en: ["Temple ittar, and every order tracked", "Alcohol-free ittar from Kannauj. Follow each order from hand-finishing to your mandir."],
     hi: ["मंदिर का इत्र, हर ऑर्डर ट्रैक", "कन्नौज का बिना अल्कोहल इत्र। हर ऑर्डर अपने मंदिर तक ट्रैक करें।"],
   },
@@ -45,7 +45,7 @@ export default function Welcome() {
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - st.y)) { if (dx < 0) next(); else if (i > 0) setI(i - 1); }
       }}>
       <header className="wl-top">
-        <Mark size={36} />
+        <LogoH width={120} />
         <span className="wl-lang" role="radiogroup" aria-label="Language">
           <button role="radio" aria-checked={s.lang === "en"} className={s.lang === "en" ? "on" : ""} onClick={() => s.setLang("en")}>EN</button>
           <button role="radio" aria-checked={s.lang === "hi"} className={"deva" + (s.lang === "hi" ? " on" : "")} onClick={() => s.setLang("hi")}>हिं</button>

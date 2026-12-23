@@ -6,7 +6,7 @@ import { rememberView } from "../../_components/Shop";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
-import { LINES, SIZE_TABLES, sizeLabel, sizeRow, type Product } from "@/lib/catalog";
+import { LINES, SIZE_TABLES, priceFor, sizeLabel, sizeRow, type Product } from "@/lib/catalog";
 import { money } from "@/lib/money";
 import { sizeFor, type FitForm } from "@/lib/sizing";
 import { SizeTool } from "../../_components/SizeTool";
@@ -21,7 +21,7 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
   const [img, setImg] = useState(0);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const [color, setColor] = useState(p.colors?.[0]?.name);
-  const [size, setSize] = useState<string | undefined>(p.sizes.length === 1 ? p.sizes[0] : undefined);
+  const [size, setSize] = useState<string | undefined>(p.sizes.length === 1 || p.sizePrices ? p.sizes[0] : undefined);
   const [autoPicked, setAutoPicked] = useState(false);
   const [finder, setFinder] = useState(false);
   const [open, setOpen] = useState<string | null>("set");
@@ -95,7 +95,7 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
                 className={"pdp-img" + (k === img ? " on" : "")}
                 style={zoom && k === img ? { transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined} />
             ))}
-            <span className="pdp-ref"><Icon name="ruler" size={14} /> Shown on a {p.refIdol}. Colour as it ships.</span>
+            {p.category === "poshak" && <span className="pdp-ref"><Icon name="ruler" size={14} /> Shown on a {p.refIdol}. Colour as it ships.</span>}
             {p.badge && <span className="pc-badge">{p.badge}</span>}
           </div>
           <div className="pdp-dots">{p.images.map((_, k) => <button key={k} aria-label={`Photo ${k + 1}`} className={k === img ? "on" : ""} onClick={() => setImg(k)} />)}</div>
@@ -110,9 +110,10 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
             <b>{p.rating.toFixed(1)}</b> · {p.reviews} reviews
           </a>
           <div className="pdp-price">
-            <b>{money(p.price, currency)}</b>
-            <span>{currency === "INR" ? <>Inclusive of GST</> : <>Duties and taxes paid · nothing due at the door</>}</span>
+            <b>{money(priceFor(p, size), currency)}</b>
+            <span>{currency === "INR" ? <>incl. GST</> : <>Duties and taxes paid · nothing due at the door</>}</span>
           </div>
+          {!p.madeToOrder && currency === "INR" && <p className="stk"><i aria-hidden />In stock. Pay on delivery available</p>}
           <p className="pdp-tag">{p.tagline}.</p>
 
           {p.colors && p.colors.length > 0 && (
@@ -123,6 +124,17 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
                   <button key={c.name} className={c.name === color ? "on" : ""} aria-label={c.name} aria-pressed={c.name === color} onClick={() => setColor(c.name)}>
                     <i style={{ background: c.hex }} />
                   </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {p.sizePrices && (
+            <div className="opt" id="size-block">
+              <div className="opt-h"><span>Bottle size</span></div>
+              <div className="sizes">
+                {p.sizes.map((s) => (
+                  <button key={s} className={s === size ? "on" : ""} aria-pressed={s === size} onClick={() => setSize(s)}>{s}</button>
                 ))}
               </div>
             </div>
@@ -161,7 +173,7 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
           )}
 
           <div className="pdp-atc" ref={atc}>
-            <button className="btn btn-kumkum btn-shine" onClick={addToBag}>{p.madeToOrder ? "Order to measure" : "Add to bag"} · {money(p.price, currency)}</button>
+            <button className="btn btn-kumkum buy" onClick={addToBag}>{p.madeToOrder ? "Order to measure" : "Add to bag"}, {money(priceFor(p, size), currency)}</button>
             <button className={"pdp-wish" + (saved ? " on" : "")} aria-pressed={saved} aria-label="Save" onClick={wish}>
               <Icon name="heart" size={20} fill={saved ? "currentColor" : "none"} />
             </button>
@@ -213,8 +225,8 @@ export function ProductView({ p, festivals }: { p: Product; festivals: { name: s
         <div className="pdp-sticky-in">
           <span className="pdp-sticky-img"><Image src={p.images[0]} alt="" fill sizes="48px" /></span>
           <span className="pdp-sticky-name"><b>{p.name}</b>{size ? sizeLabel(p.fit, size) : "Choose a size"}{color ? ` · ${color}` : ""}</span>
-          <b className="pdp-sticky-price">{money(p.price, currency)}</b>
-          <button className="btn btn-kumkum" onClick={addToBag} tabIndex={sticky ? 0 : -1}>Add to bag</button>
+          <b className="pdp-sticky-price">{money(priceFor(p, size), currency)}</b>
+          <button className="btn btn-kumkum buy" onClick={addToBag} tabIndex={sticky ? 0 : -1}>Add to bag</button>
         </div>
       </div>
 

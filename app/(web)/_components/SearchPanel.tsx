@@ -7,7 +7,7 @@ import { useStore } from "@/components/Store";
 import { money } from "@/lib/money";
 import type { Product } from "@/lib/catalog";
 
-const POPULAR = ["Woollen", "Velvet", "Gulab ittar", "Chandan", "Radha Krishna", "Navratri", "Gift set"];
+const POPULAR = ["Makhmal", "Dukul", "Gulab ittar", "Chandan", "Durga Maa", "Navratri", "R2S2 Special"];
 
 export function SearchPanel({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
@@ -55,7 +55,12 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
                 ))}
               </div>
             )}
-            {showing.products.length === 0 && <p className="w-search-empty">Nothing for “{q}” yet. Try a fabric, a festival or a Thakurji’s name.</p>}
+            {showing.products.length === 0 && (
+              <div className="w-search-none">
+                <p className="w-search-empty">Nothing for “{q}” yet. Try a fabric, a festival or a Thakurji’s name.</p>
+                <div className="w-search-pop"><span>Often searched</span>{POPULAR.map((p) => <button key={p} onClick={() => setQ(p)}>{p}</button>)}</div>
+              </div>
+            )}
             <div className="w-search-grid">
               {showing.products.map((p) => (
                 <Link key={p.slug} href={`/products/${p.slug}`} className="w-search-item">

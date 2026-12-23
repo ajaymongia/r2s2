@@ -1,45 +1,43 @@
 /* R2S2 · shared tokens. Website styles live in (web)/web.css, app styles in app/app.css */
 :root {
-  /* ---- R2S2 design system · oxblood #1C7C73 on ivory ---- */
-  /* neutrals: warm off-white canvas, white surfaces, ink text */
-  --ivory: #F5F6F7;            /* canvas */
-  --paper: #FAFAFB;            /* raised canvas */
-  --white: #FFFFFF;            /* surface */
-  --sunk: #EEF0F2;             /* sunken surface, inputs at rest */
-  --ink: #16181B;
-  --ink-2: #464B51;
-  --muted: #6E737A;
-  --line: rgba(20, 24, 28, .10);
-  --line-2: rgba(20, 24, 28, .18);
-  /* brand */
-  --kumkum: #1C7C73;           /* signature: actions, selection */
-  --kumkum-2: #135F58;
-  --kumkum-tint: #E2F0ED;
-  --indigo: #0F3B37;           /* midnight: depth, dark sections */
-  --indigo-2: #0A2826;
-  --indigo-tint: #E8EAF3;
-  --gold: #BE8E3C;             /* accent only: ornament, stars, highlights */
-  --gold-ink: #85612A;
-  --gold-soft: #EEDCB3;
-  --peacock: #0E6E60;          /* success */
-  --peacock-tint: #E1F1EC;
-  /* semantic */
-  --ok: #0E6E60; --ok-tint: #E1F1EC;
-  --warn: #A86411; --warn-tint: #FBEEDB;
-  --err: #B42F2A; --err-tint: #FBE6E4;
-  --info: #3653B8; --info-tint: #E7ECFA;
-  /* type */
-  --serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --sans: var(--font-instrument), system-ui, -apple-system, sans-serif;
-  --bodoni: var(--font-bodoni), "Bodoni Moda", serif;
-  --deva: var(--font-tiro), "Tiro Devanagari Hindi", serif;
+  /* ---- R2S2 brand book v2, December 2026. One job per colour (page 25) ---- */
+  --maroon: #7A1C2E; --maroon-2: #892F40; --ivory-c: #FBF5EA; --sandal: #F3E9D6; --saffron: #F29F3D; --brown: #2B1810; --tulsi: #3F7D4E;
+  --ivory: #FBF5EA;            /* chandan ivory: main background */
+  --paper: #FBF5EA;
+  --white: #FBF5EA;            /* surfaces sit on ivory and are drawn with a line */
+  --sunk: #F3E9D6;             /* sandal: panels, alternate sections */
+  --ink: #2B1810;              /* deep sandal brown: all body text */
+  --ink-2: #5F4A3E;
+  --muted: #705B4E;
+  --line: #E6DAC2;
+  --line-2: #CFBD9C;
+  --kumkum: #7A1C2E;           /* kumkum maroon: logo, header, footer, secondary actions */
+  --kumkum-2: #5F1423;
+  --kumkum-tint: #F3E9D6;
+  --indigo: #7A1C2E;
+  --indigo-2: #5F1423;
+  --indigo-tint: #F3E9D6;
+  --gold: #C9A24B;             /* temple gold: borders, icons, dividers. Never small text */
+  --gold-ink: #7A1C2E;
+  --gold-soft: #E4D0A5;
+  --peacock: #1E5A73;          /* links, Krishna collections */
+  --peacock-tint: #F3E9D6;
+  --ok: #3F7D4E; --ok-tint: #F3E9D6;
+  --warn: #7A5A1E; --warn-tint: #F3E9D6;
+  --err: #B3261E; --err-tint: #F6E2DC;
+  --info: #1E5A73; --info-tint: #F3E9D6;
+  --ground: linear-gradient(180deg, #FBF5EA 0%, #F3E9D6 52%, #EADBB6 100%); /* page 42: ivory to soft gold paper behind a product */
+  /* type: Prata for headings, Mukta for everything else, Tiro for Hindi headings */
+  --serif: var(--font-prata), Georgia, serif;
+  --sans: var(--font-mukta), "Noto Sans Devanagari", Arial, sans-serif;
+  --bodoni: var(--font-prata), Georgia, serif;
+  --deva: var(--font-mukta), "Noto Sans Devanagari", sans-serif;
+  --deva-h: var(--font-tiro), "Noto Serif Devanagari", serif;
   /* shape */
   --r-xs: 6px; --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-xl: 30px; --r-pill: 999px;
-  /* elevation: warm, soft, layered */
-  --sh-1: 0 1px 2px rgba(40, 24, 12, .06), 0 1px 1px rgba(40, 24, 12, .03);
-  --sh-2: 0 6px 18px -8px rgba(40, 24, 12, .18), 0 2px 5px -2px rgba(40, 24, 12, .08);
-  --sh-3: 0 28px 64px -24px rgba(30, 18, 10, .32), 0 10px 24px -12px rgba(30, 18, 10, .14);
-  --ring: 0 0 0 3px var(--ivory), 0 0 0 5px rgba(28, 124, 115, .45);
+  /* flat: no shadows */
+  --sh-1: none; --sh-2: none; --sh-3: none;
+  --ring: 0 0 0 2px var(--ivory), 0 0 0 4px var(--peacock);
   /* motion */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur: .22s;
@@ -52,7 +50,7 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--peacock); outline-offset: 2px; }
 .deva { font-family: var(--deva); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -63,7 +61,7 @@ input, select, textarea { font: inherit; color: inherit; }
 /* Shared toast */
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 200;
   background: var(--ink); color: var(--ivory); padding: 12px 18px; border-radius: 999px; font-size: 14px; display: flex; gap: 10px; align-items: center;
-  transition: opacity .25s var(--ease), transform .25s var(--ease); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+  transition: opacity .25s var(--ease), transform .25s var(--ease);  }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,7 +69,7 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* ============ Motion kit (shared by website and app) ============ */
-:root { --spring: cubic-bezier(.3, 1.45, .5, 1); --gold-foil: linear-gradient(100deg, #8A6420 0%, #D9B45A 22%, #FFF1C1 38%, #C99632 52%, #F3D58A 70%, #8A6420 100%); }
+:root { --spring: cubic-bezier(.3, 1.45, .5, 1); --gold-foil: linear-gradient(#C9A24B, #C9A24B); }
 
 /* scroll reveals: hidden only once JS has marked the page */
 .rv [data-reveal] { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform 1s var(--ease), clip-path 1.3s var(--ease); transition-delay: var(--d, 0s); }
@@ -136,11 +134,36 @@ input, select, textarea { font: inherit; color: inherit; }
   .mq-track, .mandala, .diya-flame, .diya-glow, .foil { animation: none !important; }
 }
 
-/* Sans-serif across the site and app (logo keeps its Bodoni mark) */
+/* ---------- Brand type (pages 33 to 39) ---------- */
 em, i, cite { font-style: normal; }
+:root { --display: var(--serif); }
+h1, h2 { font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: 0 !important; font-synthesis: none; }
+h3, h4 { font-family: var(--sans) !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.deva { line-height: 1.6; letter-spacing: 0 !important; }
+h1.deva, h2.deva, h1 .deva, h2 .deva { font-family: var(--deva-h); }
 
-/* ---------- Brand sans: Bricolage Grotesque headings, Hanken Grotesk text ---------- */
-:root { --display: var(--sans); }
-html[data-font="2"] { --sans: var(--font-hanken), system-ui, sans-serif; --display: var(--font-bricolage), system-ui, sans-serif; --display-ls: -.035em; --display-w: 500; }
-html[data-font]:not([data-font="0"]) :is(h1, h2, h3, .w-foot-mark span, .js-card b, .os-copy blockquote) { font-family: var(--display) !important; font-weight: var(--display-w) !important; letter-spacing: var(--display-ls) !important; }
-html[data-font]:not([data-font="0"]) .w-foot-mark span { font-weight: 600 !important; }
+/* ---------- Brand frames (pages 49 and 50) ---------- */
+.beads { display: block; width: 100%; height: 16px; border-block: 1px solid var(--gold);
+  background: radial-gradient(circle at 8px 7px, var(--gold) 3px, transparent 3.5px) 0 0 / 43px 14px repeat-x,
+    radial-gradient(circle at 18.75px 7px, var(--gold) 1.6px, transparent 2.1px) 0 0 / 43px 14px repeat-x,
+    radial-gradient(circle at 29.5px 7px, var(--gold) 1.6px, transparent 2.1px) 0 0 / 43px 14px repeat-x,
+    radial-gradient(circle at 40.25px 7px, var(--gold) 1.6px, transparent 2.1px) 0 0 / 43px 14px repeat-x; }
+.kairi { background: url(/brand/kairi.svg) center top / 96px 192px; }
+.archf { position: relative; display: block; aspect-ratio: 80 / 125; }
+.archf > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.archf > img { position: absolute; left: 50%; bottom: 2%; width: 108%; max-width: none; height: auto; transform: translateX(-50%); }
+
+.r-logo { display: block; }
+:where(.r-logo) { color: var(--maroon); }
+.stk { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 16px; line-height: 24px; color: var(--ok); font-weight: 500; }
+.stk i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.nf { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; background: var(--ivory); color: var(--ink); }
+.nf h1 { margin: 16px 0 0; font-size: 36px; line-height: 46px; color: var(--maroon); }
+.nf p { margin: 0; font-size: 18px; line-height: 30px; }
+.nf a { display: inline-grid; place-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--maroon); color: var(--ivory); font-weight: 600; }
+
+/* Real Laddu Gopal photos (public/img/lg) are shot on white: multiply lets the
+   white take on the ivory or sandal ground behind them, and contain keeps the whole murti in view */
+img:is([src*="/img/lg/"], [src*="%2Fimg%2Flg%2F"]) { mix-blend-mode: multiply; object-fit: contain !important; }
+/* product renders (public/img/p) are on pure white too: let the white take the ground behind them */
+img:is([src*="/img/p/"], [src*="%2Fimg%2Fp%2F"]) { mix-blend-mode: multiply; }

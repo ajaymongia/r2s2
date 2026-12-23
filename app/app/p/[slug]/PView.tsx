@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/DuoIcon";
-import { PRODUCTS, SIZE_TABLES, bySlug, sizeLabel } from "@/lib/catalog";
+import { PRODUCTS, SIZE_TABLES, bySlug, priceFor, sizeLabel } from "@/lib/catalog";
 import { FESTIVALS } from "@/lib/festivals";
 import { REVIEWS } from "@/lib/community";
 import { money } from "@/lib/money";
@@ -21,7 +21,7 @@ export function PView({ slug }: { slug: string }) {
   const sizeRef = useRef<HTMLDivElement>(null);
   const [img, setImg] = useState(0);
   const fit = fitsThakurji(p, s.active);
-  const [size, setSize] = useState<string | null>(p.fit === "free" ? null : fit ?? null);
+  const [size, setSize] = useState<string | null>(p.sizePrices ? p.sizes[0] : p.fit === "free" ? null : fit ?? null);
   const [color, setColor] = useState(p.colors?.[0]?.name);
   const [tab, setTab] = useState<"details" | "karigar" | "care">("details");
   const [guide, setGuide] = useState(false);
@@ -95,7 +95,8 @@ export function PView({ slug }: { slug: string }) {
         <h1>{p.name} <span className="deva">{p.hindi}</span></h1>
         <p className="pd-tag">{p.tagline}</p>
         <a href="#pd-reviews" className="pd-rating"><span className="m-card-rate">{p.rating.toFixed(1)}<Icon name="star" size={10} fill="currentColor" stroke={0} /></span><span>{p.reviews} {t("ratings", "रेटिंग")}</span></a>
-        <div className="pd-price"><b>{money(p.price, s.currency)}</b><span>{india ? t("Inclusive of GST", "GST सहित") : t("Duties and shipping included", "शुल्क सहित")}</span></div>
+        <div className="pd-price"><b>{money(priceFor(p, size ?? undefined), s.currency)}</b><span>{india ? t("incl. GST", "GST सहित") : t("Duties and shipping included", "शुल्क सहित")}</span></div>
+        {!p.madeToOrder && india && <p className="stk"><i aria-hidden />{t("In stock. Pay on delivery available", "उपलब्ध। डिलीवरी पर भुगतान")}</p>}
       </section>
 
       {/* ---------- size ---------- */}
@@ -129,7 +130,7 @@ export function PView({ slug }: { slug: string }) {
 
           {p.fit !== "free" && (
             <div className={"pd-opt" + (shake ? " shake" : "")} ref={sizeRef}>
-              <div className="pd-opt-h"><span>{p.fit === "mukut" ? t("Mukut size", "मुकुट नाप") : t("Idol height", "मूर्ति की ऊँचाई")}{size ? <>: <b>{sizeLabel(p.fit, size)}</b></> : null}</span><button onClick={() => setGuide(true)}>{t("Size chart", "नाप चार्ट")}</button></div>
+              <div className="pd-opt-h"><span>{p.fit === "mukut" ? t("Mukut size", "मुकुट नाप") : t("Idol height, base to head", "मूर्ति की ऊँचाई")}{size ? <>: <b>{sizeLabel(p.fit, size)}</b></> : null}</span><button onClick={() => setGuide(true)}>{t("Find my size", "मेरा नाप")}</button></div>
               <div className="pd-sizes">
                 {p.sizes.map((x) => (
                   <button key={x} className={(size === x ? "on" : "") + (fit === x ? " fits" : "")} onClick={() => setSize(x)} aria-pressed={size === x}>{sizeLabel(p.fit, x)}{fit === x && <em>{t("Fits", "सही")}</em>}</button>
@@ -137,6 +138,19 @@ export function PView({ slug }: { slug: string }) {
               </div>
             </div>
           )}
+        </section>
+      )}
+
+      {p.sizePrices && (
+        <section className="pd-sec">
+          <div className="pd-opt">
+            <div className="pd-opt-h"><span>{t("Bottle size", "बोतल")}{size ? <>: <b>{size}</b></> : null}</span></div>
+            <div className="pd-sizes">
+              {p.sizes.map((x) => (
+                <button key={x} className={size === x ? "on" : ""} onClick={() => setSize(x)} aria-pressed={size === x}>{x}</button>
+              ))}
+            </div>
+          </div>
         </section>
       )}
 
@@ -205,7 +219,7 @@ export function PView({ slug }: { slug: string }) {
 
       {pairs.length > 0 && (
         <section className="pd-sec">
-          <h2 className="pd-h">{t("Complete the look", "साथ में पहनाएँ")}</h2>
+          <h2 className="pd-h">{t("Complete the shringar", "साथ में पहनाएँ")}</h2>
           <div className="m-rail pd-rail">{pairs.map((x) => <MCard key={x.slug} p={x} w={150} />)}</div>
         </section>
       )}
@@ -219,11 +233,11 @@ export function PView({ slug }: { slug: string }) {
       {/* ---------- buy bar ---------- */}
       <div className="m-buybar pd-buy">
         {added ? (
-          <Link href="/app/bag" className="pd-btn line"><Icon name="check" size={18} stroke={2.4} /> {t(`Go to bag (${s.count})`, `बैग (${s.count})`)}</Link>
+          <Link href="/app/bag" className="pd-btn solid buy"><Icon name="check" size={18} stroke={2.4} /> {t(`Go to bag (${s.count})`, `बैग (${s.count})`)}</Link>
         ) : (
-          <button className="pd-btn line" onClick={add}><Icon name="bag" size={18} /> {t("Add to bag", "बैग में डालें")}</button>
+          <button className="pd-btn solid buy" onClick={add}>{t(`Add to bag, ${money(priceFor(p, size ?? undefined), s.currency)}`, `बैग में डालें, ${money(priceFor(p, size ?? undefined), s.currency)}`)}</button>
         )}
-        <button className="pd-btn solid" onClick={(e) => { if (add(e)) router.push("/app/bag"); }}>{t("Buy now", "अभी खरीदें")}</button>
+        <button className="pd-btn line" onClick={(e) => { if (add(e)) router.push("/app/bag"); }}>{t("Buy now", "अभी खरीदें")}</button>
       </div>
 
       <Sheet open={guide} onClose={() => setGuide(false)} title={table?.title ?? ""}>

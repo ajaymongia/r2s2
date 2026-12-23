@@ -18,7 +18,7 @@ import { Rail } from "./Rail";
 export function Reels({ posts }: { posts: Post[] }) {
   return (
     <div className="reels">
-      <Rail label="Shop the look">
+      <Rail label="Shop the shringar">
         {posts.map((p) => <div role="listitem" className="rail-item" key={p.id}><Reel post={p} /></div>)}
       </Rail>
     </div>
@@ -96,7 +96,7 @@ export function SevaPopup() {
       <button className="seva-scrim" aria-label="Close" onClick={close} />
       <div className="seva-card">
         <div className="seva-img">
-          <Image src="/img/p/rajkumar-zardozi-poshak.jpg" alt="" fill sizes="360px" />
+          <Image src="/img/lg/shwetambara-thakur-ji-front.webp" alt="" fill sizes="360px" />
           <span className="seva-gift"><Icon name="gift" size={18} /> A gift every year</span>
         </div>
         <div className="seva-body">

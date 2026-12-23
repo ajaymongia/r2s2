@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { burstFrom } from "@/components/motion/petals";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
-import { bySlug, sizeLabel } from "@/lib/catalog";
+import { DEITIES, bySlug, priceFor, sizeLabel } from "@/lib/catalog";
 import { CURRENCIES, convert, money } from "@/lib/money";
 import { sizeFor } from "@/lib/sizing";
 
@@ -43,16 +43,25 @@ export function BagDrawer() {
         </div>
         {cart.length > 0 && (
           <div className="w-bag-ship">
-            <p>{gap > 0 ? <>You are <b>{new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en", { style: "currency", currency, maximumFractionDigits: 0 }).format(gap)}</b> away from free {currency === "INR" ? "delivery" : "express shipping"}</> : <>Free {currency === "INR" ? "delivery" : "express shipping, duties paid"}</>}</p>
+            <p>{gap > 0 ? <>You are <b>{new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en", { style: "currency", currency, maximumFractionDigits: 0 }).format(gap)}</b> away from free {currency === "INR" ? "delivery" : "express shipping"}</> : <><b>Free {currency === "INR" ? "delivery" : "express shipping, duties paid"}</b> on this order</>}</p>
             <div className={"w-bag-meter" + (unlocked ? " done" : "")} ref={meter}><i style={{ width: pct + "%" }} /></div>
           </div>
         )}
         <div className="w-bag-list">
           {cart.length === 0 && (
             <div className="w-bag-empty">
-              <Icon name="bag" size={32} />
-              <p>Your bag is empty.</p>
-              <Link href="/collections/winter" className="btn btn-dark" onClick={() => setBagOpen(false)}>Shop the winter wardrobe</Link>
+              <span className="w-bag-empty-ico"><Icon name="bag" size={28} /></span>
+              <h3>Nothing in the bag yet</h3>
+              <p>Choose a Thakurji to see poshak in their size, or start with an ittar.</p>
+              <div className="w-bag-empty-dei">
+                {DEITIES.map((d) => (
+                  <Link key={d.id} href={`/collections/${d.id}`} onClick={() => setBagOpen(false)}>
+                    <span><Image src={d.img} alt="" fill sizes="64px" /></span>{d.name}
+                  </Link>
+                ))}
+              </div>
+              <Link href="/collections/poshak" className="btn btn-kumkum btn-block" onClick={() => setBagOpen(false)}>Shop all poshak</Link>
+              <Link href="/collections/ittar" className="link-arrow" onClick={() => setBagOpen(false)}>Browse ittar <Icon name="arrowRight" size={16} /></Link>
             </div>
           )}
           {cart.map((c) => {
@@ -63,7 +72,7 @@ export function BagDrawer() {
               <div key={c.key} className="w-bag-item">
                 <Link href={`/products/${p.slug}`} className="w-bag-img" onClick={() => setBagOpen(false)}><Image src={p.images[0]} alt="" fill sizes="96px" /></Link>
                 <div className="w-bag-info">
-                  <div className="w-bag-row"><b>{p.name}</b><span>{money(p.price * c.qty, currency)}</span></div>
+                  <div className="w-bag-row"><b>{p.name}</b><span>{money(priceFor(p, c.size) * c.qty, currency)}</span></div>
                   <p>{c.size ? sizeLabel(p.fit, c.size) : ""}{c.color ? ` · ${c.color}` : ""}{p.madeToOrder ? " · made to order" : ""}</p>
                   {active && c.size && c.size !== "Free" && (
                     fit === c.size
@@ -88,8 +97,8 @@ export function BagDrawer() {
             <div className="w-bag-row total"><span>Subtotal</span><b>{money(subtotal, currency)}</b></div>
             <p className="w-bag-note">{currency === "INR" ? "Inclusive of GST. UPI, cards and net banking at checkout." : `Final price in ${currency}: duties and taxes are included, nothing to pay at the door.`}</p>
             {ready && !user
-              ? <Link href="/login?next=%2Fcheckout" className="btn btn-kumkum btn-block" onClick={() => setBagOpen(false)}>Login to check out <Icon name="arrowRight" size={16} /></Link>
-              : <Link href="/checkout" className="btn btn-kumkum btn-block" onClick={() => setBagOpen(false)}>Checkout <Icon name="lock" size={16} /></Link>}
+              ? <Link href="/login?next=%2Fcheckout" className="btn btn-kumkum buy btn-block" onClick={() => setBagOpen(false)}>Login to check out <Icon name="arrowRight" size={16} /></Link>
+              : <Link href="/checkout" className="btn btn-kumkum buy btn-block" onClick={() => setBagOpen(false)}>Checkout <Icon name="lock" size={16} /></Link>}
             <p className="w-bag-promise"><Icon name="refresh" size={16} /> Fit Promise: free exchange on any unused piece.</p>
           </div>
         )}

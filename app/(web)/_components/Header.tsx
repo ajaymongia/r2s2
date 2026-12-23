@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
-import { Mark } from "@/components/Logo";
-import { DEITIES, LINES, POSHAK_LINES, deityName } from "@/lib/catalog";
+import { LogoH } from "@/components/Logo";
+import { DEITIES, LINES, POSHAK_LINES, PRODUCTS, deityName } from "@/lib/catalog";
 import { CURRENCIES, type Currency } from "@/lib/money";
 import { SearchPanel } from "./SearchPanel";
 
@@ -100,7 +100,7 @@ export function Header({ festivals }: { festivals: FestivalTeaser[] }) {
             <button className="rh-ico" aria-label="Search" aria-expanded={search} onClick={() => setSearch((v) => !v)}><Icon name="search" /></button>
           </div>
           <Link href="/" className="rh-logo" aria-label="R2S2 home">
-            <Mark size={72} />
+            <LogoH width={136} />
           </Link>
           <div className="rh-r">
             {ready && user
@@ -139,18 +139,18 @@ export function Header({ festivals }: { festivals: FestivalTeaser[] }) {
             )}
             {mega === "poshak" && (
               <div className="w-mega-in mega-cols">
-                <div><h4>By line</h4>{POSHAK_LINES.map((l) => <Link key={l} href={`/collections/${l}`}>{LINES[l].name} · {LINES[l].en.toLowerCase()}</Link>)}</div>
+                <div><h4>By poshak type</h4>{POSHAK_LINES.map((l) => <Link key={l} href={`/collections/${l}`}>{LINES[l].name} · {LINES[l].en.toLowerCase()}</Link>)}</div>
                 <div><h4>By Thakurji</h4>{DEITIES.map((d) => <Link key={d.id} href={`/collections/${d.id}`}>{d.name}</Link>)}</div>
                 <div><h4>By occasion</h4><Link href="/collections/winter">Winter wardrobe</Link><Link href="/collections/basant">Basant Panchami</Link><Link href="/collections/janmashtami">Janmashtami</Link><Link href="/collections/navratri">Navratri</Link><Link href="/collections/diwali">Diwali</Link></div>
-                <Link href="/collections/winter" className="mega-feature"><Image src="/img/p/kambal-oon-poshak.jpg" alt="" fill sizes="320px" /><span><em>Winter</em>Wool and velvet poshak <Icon name="arrowRight" size={16} /></span></Link>
+                <Link href="/collections/winter" className="mega-feature"><Image src="/img/lg/makhmal-thakur-ji-midnight-blue-front.webp" alt="" fill sizes="320px" /><span><em>Winter</em>Makhmal and Kousheyam <Icon name="arrowRight" size={16} /></span></Link>
               </div>
             )}
             {mega === "ittar" && (
               <div className="w-mega-in mega-cols">
-                <div><h4>Single ittar</h4><Link href="/products/gulab-ittar">Gulab · rose</Link><Link href="/products/chandan-ittar">Chandan · sandalwood</Link><Link href="/products/mogra-ittar">Mogra · jasmine</Link><Link href="/products/kewda-ittar">Kewda</Link><Link href="/products/khus-ittar">Khus · vetiver</Link></div>
-                <div><h4>To gift</h4><Link href="/products/ittar-chaukdi-gift-set">Ittar chaukdi gift set</Link><Link href="/collections/gifting">All gifting</Link></div>
+                <div className="mega-list2"><h4>Single ittar</h4>{PRODUCTS.filter((p) => p.category === "ittar" && p.slug !== "r2s2-special-ittar").map((p) => <Link key={p.slug} href={`/products/${p.slug}`}>{p.name.replace(" Ittar", "")}</Link>)}</div>
+                <div><h4>Our own</h4><Link href="/products/r2s2-special-ittar">R2S2 Special</Link><Link href="/collections/gifting">All gifting</Link></div>
                 <div><h4>How we make it</h4><p className="mega-p">Distilled the slow deg-bhapka way in Kannauj, into a sandalwood base. No alcohol, so it is fit to offer. A drop on the poshak, never on the murti.</p></div>
-                <Link href="/collections/ittar" className="mega-feature"><Image src="/img/p/ittar-chaukdi-gift-set.jpg" alt="" fill sizes="320px" /><span><em>Ittar</em>Temple ittar from Kannauj <Icon name="arrowRight" size={16} /></span></Link>
+                <Link href="/collections/ittar" className="mega-feature"><Image src="/img/p/ittar-chaukdi-gift-set.webp" alt="" fill sizes="320px" /><span><em>Ittar</em>Temple ittar from Kannauj <Icon name="arrowRight" size={16} /></span></Link>
               </div>
             )}
             {mega === "festivals" && (
@@ -178,7 +178,7 @@ export function Header({ festivals }: { festivals: FestivalTeaser[] }) {
       <div className={"fm" + (drawer ? " open" : "")} aria-hidden={!drawer} inert={!drawer} role="dialog" aria-label="Menu" aria-modal="true">
         <span className="fm-bloom" />
         <div className="fmenu-top">
-          <Mark size={56} />
+          <LogoH width={136} />
           <button className="fm-close" aria-label="Close menu" onClick={() => setDrawer(false)} tabIndex={drawer ? 0 : -1}><span>Close</span><Icon name="close" /></button>
         </div>
         <div className="fm-body">

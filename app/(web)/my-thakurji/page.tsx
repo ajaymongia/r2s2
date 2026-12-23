@@ -13,7 +13,7 @@ const FORM_LABEL = { seated: "Seated", standing: "Standing", devi: "Devi" } as c
 export default function MyThakurji() {
   const s = useStore();
   const [adding, setAdding] = useState(false);
-  const [draft, setDraft] = useState<{ deity: DeityId; name: string; heightIn: number }>({ deity: "laddu-gopal", name: "", heightIn: 4 });
+  const [draft, setDraft] = useState<{ deity: DeityId; name: string; heightIn: number }>({ deity: "thakur-ji", name: "", heightIn: 4 });
   const [edit, setEdit] = useState<string | null>(null);
 
   const fitOf = (d: DeityId): Thakurji["fit"] => {
@@ -24,7 +24,7 @@ export default function MyThakurji() {
     s.saveThakurji({ deity: draft.deity, name: draft.name.trim() || deityName(draft.deity), fit: fitOf(draft.deity), heightIn: draft.heightIn });
     s.notify("Saved. Product pages now show what fits.");
     setAdding(false);
-    setDraft({ deity: "laddu-gopal", name: "", heightIn: 4 });
+    setDraft({ deity: "thakur-ji", name: "", heightIn: 4 });
   };
   const owned = Array.from(new Set(s.orders.flatMap((o) => o.slugs))).map((x) => bySlug(x)).filter(Boolean);
   const saved = s.wishlist.map((x) => bySlug(x)).filter(Boolean);
@@ -90,7 +90,7 @@ export default function MyThakurji() {
           <button className="mt-card mt-add" onClick={() => setAdding(true)}>
             <Icon name="plus" size={28} />
             <b>Add a Thakurji</b>
-            <span>Laddu Gopal, a Radha Krishna pair, Mata Rani…</span>
+            <span>Thakur ji, Durga Maa, Ganesh ji…</span>
           </button>
         )}
       </section>

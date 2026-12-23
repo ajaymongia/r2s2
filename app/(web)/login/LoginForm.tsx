@@ -76,7 +76,7 @@ export function LoginForm() {
   return (
     <section className={"lg" + (step === "address" ? " lg-wide" : "")}>
       <div className="lg-art">
-        <Image src="/img/p/yugal-makhmal-set.jpg" alt="" fill sizes="(max-width: 900px) 0px, 45vw" priority />
+        <Image src="/img/p/yugal-makhmal-set.webp" alt="" fill sizes="(max-width: 900px) 0px, 45vw" priority />
         <div className="lg-art-cap">
           <b>{checkout ? "One step from checkout" : "Your R2S2 account"}</b>
           <ul>

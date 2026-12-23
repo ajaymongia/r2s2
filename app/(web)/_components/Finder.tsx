@@ -9,9 +9,9 @@ import { findSize, type FitForm } from "@/lib/sizing";
 
 type Form = Exclude<FitForm, "mukut">;
 const FORMS: { form: Form; label: string; deity: DeityId; img: string; range: [number, number, number] }[] = [
-  { form: "seated", label: "Laddu Gopal", deity: "laddu-gopal", img: "/img/p/grishma-mulmul-jhabla.jpg", range: [1.5, 12.5, 3.8] },
-  { form: "standing", label: "Radha Krishna", deity: "radha-krishna", img: "/img/p/yugal-rajsi-tissue-set.jpg", range: [5, 26, 12] },
-  { form: "devi", label: "Mata Rani", deity: "devi", img: "/img/p/devi-banarasi-tissue-lehenga.jpg", range: [5, 27, 12] },
+  { form: "seated", label: "Thakur ji", deity: "thakur-ji", img: "/img/lg/suksmavastram-thakur-ji-front.webp", range: [1.5, 12.5, 3.8] },
+  { form: "standing", label: "Vishnu ji", deity: "vishnu-ji", img: "/img/p/shyam-dhoti-patka.webp", range: [5, 26, 12] },
+  { form: "devi", label: "Durga Maa", deity: "durga-maa", img: "/img/p/devi-banarasi-tissue-lehenga.webp", range: [5, 27, 12] },
 ];
 
 /* Homepage size finder. The idol on the left is drawn to scale against an inch ruler,

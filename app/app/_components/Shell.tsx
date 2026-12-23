@@ -182,7 +182,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }, []);
 
   const dark = path.startsWith("/app/darshan");
-  const teal = path === "/app";
   const hideTabs = path.startsWith("/app/p/") || path === "/app/welcome" || path === "/app/login" || path.startsWith("/app/order/") || path.startsWith("/app/checkout");
   const active = (href: string) => (href === "/app" ? path === "/app" : path.startsWith(href));
 
@@ -190,11 +189,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="m-stage">
       <aside className="m-aside">
         <Link href="/" className="m-aside-back"><Icon name="arrowLeft" size={16} /> Website</Link>
-        <Mark size={84} plate />
+        <Mark size={96} />
         <h1>The R2S2 app</h1>
         <p>For the daily seva, not just the shopping. Built mobile-first for the homes that dress their Thakurji every morning.</p>
         <ul>
-          <li><Icon name="calendar" size={18} /> Festival countdowns with order-by dates</li>
+          <li><Icon name="calendar" size={18} /> Festival dates with order-by dates</li>
           <li><Icon name="lotus" size={18} /> My Thakurji: sizes, wardrobe, weekly plan</li>
           <li><Icon name="play" size={18} /> Darshan: today’s poshak, shoppable</li>
           <li><Icon name="video" size={18} /> Free video sizing consults</li>
@@ -204,7 +203,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="m-device">
         <div className="m-notch" aria-hidden />
-        <div className={"m-status" + (splash || dark || teal || path.startsWith("/app/order/") ? " light" : "")} aria-hidden>
+        <div className={"m-status" + " light"} aria-hidden>
           <span>{time}</span>
           <span className="m-status-r">
             <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor" /><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor" /><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor" /><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor" /></svg>

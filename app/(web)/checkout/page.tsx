@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/Icon";
 import { Mark } from "@/components/Logo";
-import { bySlug, sizeLabel } from "@/lib/catalog";
+import { bySlug, priceFor, sizeLabel } from "@/lib/catalog";
 import { CURRENCIES, money, shipping } from "@/lib/money";
 import { fmtPhone } from "@/lib/address";
 import { AddressBook } from "../_components/AccountKit";
@@ -139,7 +139,7 @@ export default function Checkout() {
           )}
           {error && <p className="co-err" role="alert">{error}</p>}
           {!s.address && <p className="co-hint"><Icon name="pin" size={16} /> Add a delivery address above to place the order.</p>}
-          <button className="btn btn-kumkum btn-block co-place" onClick={place} disabled={!!busy || !s.ready || !s.address}>
+          <button className="btn btn-kumkum buy btn-block co-place" onClick={place} disabled={!!busy || !s.ready || !s.address}>
             <Icon name="lock" size={16} /> {pay === "cod" ? `Place order · ${money(total, cur)}` : `Pay ${money(total, cur)}`}
           </button>
           <p className="co-legal">Prototype checkout: no real payment is taken. By placing the order you agree to the Fit Promise terms.</p>
@@ -156,7 +156,7 @@ export default function Checkout() {
               <li key={c.key}>
                 <span className="co-sum-img"><Image src={p.images[0]} alt="" fill sizes="64px" /><i>{c.qty}</i></span>
                 <span className="co-sum-name"><b>{p.name}</b>{c.size ? sizeLabel(p.fit, c.size) : ""}{c.color ? ` · ${c.color}` : ""}</span>
-                <span>{money(p.price * c.qty, cur)}</span>
+                <span>{money(priceFor(p, c.size) * c.qty, cur)}</span>
               </li>
             );
           })}

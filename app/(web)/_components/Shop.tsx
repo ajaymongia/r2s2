@@ -118,7 +118,7 @@ export function QuickView({ slug, onClose }: { slug: string; onClose: () => void
             </div>
           )}
           <div className="qv-actions">
-            <button className="btn btn-kumkum" onClick={(e) => addIt(e)}><Icon name="bag" size={18} /> Add to bag</button>
+            <button className="btn btn-kumkum buy" onClick={(e) => addIt(e)}><Icon name="bag" size={18} /> Add to bag</button>
             <button className="btn btn-line" onClick={(e) => addIt(e, true)}>Buy now</button>
             <button className={"qv-wish" + (saved ? " on" : "")} aria-pressed={saved} aria-label={saved ? "Remove from saved" : "Save"} onClick={(e) => { if (!saved) burstFrom(e.currentTarget, { count: 12, power: 6, kinds: ["heart", "heart", "rose"] }); toggleWish(p.slug); }}>
               <Icon name="heart" size={20} fill={saved ? "currentColor" : "none"} />

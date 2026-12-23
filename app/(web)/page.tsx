@@ -1,13 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "@/components/Icon";
-import { Mark } from "@/components/Logo";
 import { Jharokha, Mandala } from "@/components/Ornament";
 import { CountUp } from "@/components/motion/Motion";
 import { DEITIES, PRODUCTS, bySlug, type Product } from "@/lib/catalog";
 import { REVIEWS } from "@/lib/community";
 import { festivalInfo, fmtDate, upcoming } from "@/lib/festivals";
-import { BannerHero, type Banner } from "./_components/BannerHero";
+import { BrandHero } from "./_components/BrandHero";
+import { BannerSlider } from "./_components/BannerSlider";
 import { OptIn } from "./_components/OptIn";
 import { HomeEdit, PoshakEdit, ShringarExplorer, WinterBand } from "./_components/Live";
 import { RecentlyViewed } from "./_components/Shop";
@@ -16,27 +16,22 @@ export const revalidate = 3600;
 
 export default function Home() {
   const now = new Date();
-  const fests = upcoming(now).slice(0, 7).map((f) => ({ f, i: festivalInfo(f, now) }));
+  const fests = upcoming(now).filter((f) => !f.quiet).slice(0, 7).map((f) => ({ f, i: festivalInfo(f, now) }));
   const next = fests.find((x) => x.i.indiaOpen) ?? fests[0];
 
-  const banners: Banner[] = [
-    { src: "/img/banners/laddu-gopal-divine-poshak.webp", mobileSrc: "/img/banners/laddu-gopal-divine-poshak-m.webp", href: "/collections/laddu-gopal", label: "Divine Poshak for Laddu Gopal",
-      alt: "Handcrafted for Laddu Gopal: Divine Poshak in festive gota-patti and soft mulmul. Shop the collection." },
-    { src: "/img/banners/mata-rani-royal-poshak.webp", mobileSrc: "/img/banners/mata-rani-royal-poshak-m.webp", href: "/collections/devi", label: "Royal Poshak for Mata Rani",
-      alt: "Handcrafted for Mata Rani: Royal Poshak in royal makhmal and warm woollen. Shop the collection." },
-  ];
 
 
 
   return (
     <>
-      <BannerHero banners={banners} />
+      <BannerSlider />
+      <BrandHero />
 
       <section className="bi" id="intro" data-reveal>
         <h2>Poshak for your Thakurji</h2>
-        <p className="bi-sub">Made to measure · <span className="deva">राधा राधा श्याम श्याम</span></p>
+        <p className="bi-sub">Clothing for your Thakurji, made to measure</p>
         <div className="bi-body">
-          <p>R2S2 dresses the Thakurji in your home: poshak and temple ittar for Laddu Gopal, Radha Krishna, Mata Rani and every murti you serve.</p>
+          <p>R2S2 dresses the Thakurji in your home: poshak and temple ittar for Thakur ji, Durga Maa, Laxmi ji, Kuber ji, Vishnu ji, Hanuman ji, Shanker ji and Ganesh ji.</p>
           <p>Every piece is measured in inches, from 2″ to 24″, and cut from Banarasi silk, velvet, wool and zari.</p>
           <p>Each one is finished by hand in Vrindavan, Jaipur, Varanasi or Lucknow, and travels with a card naming the karigar who made it.</p>
         </div>
@@ -76,10 +71,10 @@ export default function Home() {
 
       <section className="sec pe">
         <header className="sec-head split" data-reveal>
-          <div><p className="eyebrow">लड्डू गोपाल जी</p><h2>Laddu Gopal ji collection</h2></div>
-          <Link href="/collections/laddu-gopal" className="link-arrow">All {PRODUCTS.filter((p) => p.deities.includes("laddu-gopal")).length} pieces <Icon name="arrowRight" size={18} /></Link>
+          <div><p className="eyebrow">ठाकुर जी</p><h2>Thakur ji collection</h2></div>
+          <Link href="/collections/thakur-ji" className="link-arrow">All {PRODUCTS.filter((p) => p.deities.includes("thakur-ji")).length} pieces <Icon name="arrowRight" size={18} /></Link>
         </header>
-        <HomeEdit edit="laddu-gopal" tabs={["all", "designer", "luxe", "woollen", "velvet", "summer", "ittar"]} />
+        <HomeEdit edit="thakur-ji" tabs={["all", "shwetambara", "dukul", "suksmavastram", "makhmal", "meghambra-duklam", "kousheyam", "ittar"]} />
       </section>
 
       <WinterBand />
@@ -138,7 +133,6 @@ export default function Home() {
             <span className="ki-tag"><Icon name="hand" size={16} /> 9 days of zardozi</span>
           </div>
           <div className="karigar-copy" data-reveal="right">
-            <Mark size={64} />
             <p className="eyebrow">Made by hand, and signed</p>
             <h2>Every piece names the hands that made it</h2>
             <p>A karigar card travels with each poshak: the workshop, the craft, the town and how many days it took. Zari, stones and plating are disclosed piece by piece, so you always know what you are offering.</p>
@@ -155,7 +149,7 @@ export default function Home() {
       <section className="sec pv">
         <header className="sec-head split" data-reveal>
           <div><p className="eyebrow">Reviews</p><h2>What homes say after the first darshan</h2></div>
-          <Link href="/products/rajkumar-zardozi-poshak#reviews" className="link-u">Read more reviews <Icon name="arrowRight" size={16} /></Link>
+          <Link href="/products/shwetambara-thakur-ji#reviews" className="link-u">Read more reviews <Icon name="arrowRight" size={16} /></Link>
         </header>
         <div className="pv-grid" data-stagger>
           {REVIEWS.slice(0, 3).map((r, k) => (

@@ -34,11 +34,11 @@ export default function Festivals() {
                     <span className="fp-in">{i.daysLeft === 0 ? "Today" : `In ${i.daysLeft} days`}</span>
                     <h3>{f.name} <span className="deva">{f.hindi}</span></h3>
                     <p>{f.blurb}</p>
-                    <div className="fp-by">
+                    {!f.quiet && <div className="fp-by">
                       <span className={i.indiaOpen ? "ok" : "late"}><Icon name="truck" size={16} /> India: {i.indiaOpen ? `order by ${fmtDate(i.orderIndia, { weekday: "short", day: "numeric", month: "short" })}` : "express dispatch only"}</span>
                       <span className={i.abroadOpen ? "ok" : "late"}><Icon name="globe" size={16} /> Abroad: {i.abroadOpen ? `order by ${fmtDate(i.orderAbroad, { weekday: "short", day: "numeric", month: "short" })}` : "closed for this festival"}</span>
-                    </div>
-                    <Link href={`/collections/${f.collection}`} className="link-arrow">Shop the edit <Icon name="arrowRight" size={16} /></Link>
+                    </div>}
+                    {!f.quiet && <Link href={`/collections/${f.collection}`} className="link-arrow">Shop the edit <Icon name="arrowRight" size={16} /></Link>}
                   </div>
                 </article>
               ))}

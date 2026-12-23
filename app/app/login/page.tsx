@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useStore } from "@/components/Store";
@@ -41,12 +40,7 @@ export default function Login() {
     <div className="lg">
       <div className="lg-hero">
         {!first && <button className="lg-x" onClick={() => router.back()} aria-label={t("Close", "बंद करें")}><Icon name="close" size={20} /></button>}
-        <div className="lg-plates" aria-hidden>
-          <span className="lg-plate a"><Image src="/img/p/gota-phool-poshak.jpg" alt="" fill sizes="120px" priority /></span>
-          <span className="lg-plate b"><Image src="/img/p/yugal-makhmal-set.jpg" alt="" fill sizes="150px" priority /></span>
-          <span className="lg-plate c"><Image src="/img/p/gulab-ittar.jpg" alt="" fill sizes="120px" priority /></span>
-        </div>
-        <Mark size={64} plate />
+        <Mark size={96} />
       </div>
       <div className="lg-card">
         {askAddr ? (

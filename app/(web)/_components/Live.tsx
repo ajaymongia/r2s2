@@ -52,7 +52,7 @@ export function PoshakEdit() {
         <button role="tab" aria-selected={line === "all"} className={line === "all" ? "on" : ""} onClick={() => setLine("all")}>All <sup>{pool.length}</sup></button>
         {POSHAK_LINES.filter((l) => count(l) > 0).map((l) => (
           <button key={l} role="tab" aria-selected={line === l} className={line === l ? "on" : ""} onClick={() => setLine(l)}>
-            {LINES[l].name} <span>· {LINES[l].en}</span> <sup>{count(l)}</sup>
+            {LINES[l].name} <sup>{count(l)}</sup>
           </button>
         ))}
       </div>
@@ -165,24 +165,24 @@ export function WordLines({ text, em = [] }: { text: string; em?: string[] }) {
   );
 }
 
-/* ---------- Tabbed product grid for the home edits (New in and bestsellers, Laddu Gopal ji) ---------- */
+/* ---------- Tabbed product grid for the home edits (New in and bestsellers, Thakur ji) ---------- */
 type EditKey = "all" | "new" | "best" | LineId;
 const EDIT_TEST: Record<EditKey, (p: Product) => boolean> = {
   all: () => true,
   new: (p) => p.badge === "New",
   best: (p) => p.badge === "Bestseller",
-  designer: (p) => p.line === "designer", luxe: (p) => p.line === "luxe", woollen: (p) => p.line === "woollen", velvet: (p) => p.line === "velvet", summer: (p) => p.line === "summer",
+  ...(Object.fromEntries(POSHAK_LINES.map((l) => [l, (p: Product) => p.line === l])) as Record<Exclude<LineId, "ittar">, (p: Product) => boolean>),
   ittar: (p) => p.category === "ittar",
 };
 const EDIT_LABEL: Partial<Record<EditKey, string>> = { all: "All", new: "New in", best: "Bestsellers", ittar: "Ittar" };
-export function HomeEdit({ edit, tabs, limit = 8 }: { edit: "new-in" | "laddu-gopal"; tabs: EditKey[]; limit?: number }) {
+export function HomeEdit({ edit, tabs, limit = 8 }: { edit: "new-in" | "thakur-ji"; tabs: EditKey[]; limit?: number }) {
   const [tab, setTab] = useState<EditKey>(tabs[0]);
-  const pool = useMemo(() => PRODUCTS.filter((p) => (edit === "new-in" ? p.badge === "New" || p.badge === "Bestseller" : p.deities.includes("laddu-gopal"))), [edit]);
+  const pool = useMemo(() => PRODUCTS.filter((p) => (edit === "new-in" ? p.badge === "New" || p.badge === "Bestseller" : p.deities.includes("thakur-ji"))), [edit]);
   const count = (k: EditKey) => pool.filter(EDIT_TEST[k]).length;
   const shown = pool.filter(EDIT_TEST[tab]).slice(0, limit);
   return (
     <>
-      <div className="pe-filters" role="tablist" aria-label={edit === "new-in" ? "New in and bestsellers" : "Laddu Gopal ji collection"}>
+      <div className="pe-filters" role="tablist" aria-label={edit === "new-in" ? "New in and bestsellers" : "Thakur ji collection"}>
         {tabs.filter((k) => count(k) > 0).map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
             {EDIT_LABEL[k] ?? LINES[k as LineId].name} <sup>{count(k)}</sup>

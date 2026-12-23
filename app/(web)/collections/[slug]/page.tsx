@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { COLLECTIONS, CATEGORIES, DEITIES, PRODUCTS, collectionBySlug } from "@/lib/catalog";
 import { CollectionView } from "./CollectionView";
@@ -20,6 +20,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
   const sp = await searchParams;
   const c = collectionBySlug(slug);
   if (!c) notFound();
+  if (c.slug !== slug) permanentRedirect(`/collections/${c.slug}`);
   const items = PRODUCTS.filter(c.match);
   const isDeity = DEITIES.some((d) => d.id === slug);
   const related = isDeity

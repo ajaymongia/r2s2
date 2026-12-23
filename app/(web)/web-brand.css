@@ -1,0 +1,214 @@
+/* ============ Brand book v2 on the website. Loaded last. ============ */
+.w, body { background: var(--ivory); color: var(--ink); }
+.w h1, .w h2 { color: var(--maroon); text-wrap: balance; }
+.w h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.22; }
+.w h2 { font-size: clamp(24px, 3vw, 36px); line-height: 1.3; }
+.w h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.35; }
+.eyebrow { color: var(--ink-2); font-weight: 500; }
+
+/* buttons: saffron only to buy, maroon for everything else */
+.btn { min-height: 48px;  font-size: 16px; font-weight: 600; letter-spacing: .2px; }
+.btn-kumkum, .btn-kumkum:hover, .btn-dark, .conc-btn, .w-drawer-measure { background: var(--maroon); color: var(--ivory-c); }
+.btn-kumkum:hover, .btn-dark:hover { background: #5F1423; }
+.btn-kumkum.buy { background: var(--saffron); color: var(--brown); }
+.btn-kumkum.buy:hover { background: #E08C28; color: var(--brown); }
+.btn-line { border: 1.5px solid var(--maroon); color: var(--maroon); background: transparent; }
+.btn-line:hover { background: var(--sandal); color: var(--maroon); }
+.btn-light { background: var(--ivory-c); color: var(--maroon); }
+.btn-shine::after { content: none; }
+.link-u, .link-arrow, .opt-link, .bi-link { color: var(--peacock); text-decoration: underline; text-underline-offset: 4px; background: none !important; font-weight: 500; }
+
+/* header */
+.rh-util { background: var(--sandal); color: var(--brown); }
+.rh-util :is(a, .rh-link-btn, .rh-cur):not(:focus-visible), .rh-util :is(a, .rh-link-btn, .rh-cur):hover { color: var(--brown); }
+.rh-social a:hover { background: rgba(122, 28, 46, .08); }
+.rh { background: var(--maroon); border-bottom: 1px solid var(--maroon); --rh-ink: #FBF5EA; }
+.rh.scrolled { border-bottom-color: var(--gold); }
+.rh-main { height: 76px; }
+.rh.scrolled .rh-main { height: 60px; }
+.rh-logo, .rh-ico, .rh-ico:hover { color: var(--ivory-c); }
+.rh-ico { width: 48px; height: 48px; }
+.rh-ico:hover { background: rgba(251, 245, 234, .1); }
+.rh-nav { border-top: 1px solid var(--maroon-2); }
+.rh-nav-a, .rh-nav-a:hover, .rh-nav-a.on, .rh-nav-a.here { color: var(--ivory-c); font-size: 16px; font-weight: 500; }
+.rh-nav-a::after { background: var(--gold); }
+.rh-nav-h { background: var(--maroon-2); color: var(--ivory-c);  }
+.rh .rh-ico .w-badge, .rh .w-badge { background: var(--saffron); color: var(--brown); min-width: 18px; height: 18px; line-height: 18px; border-radius: 999px; box-shadow: none; }
+.rh :focus-visible, .w-foot :focus-visible { outline-color: var(--ivory-c); }
+.w-mega, .w-search { color: var(--ink); --rh-ink: #2B1810; background: var(--ivory-c); }
+.rh-offer { --rh-ink: #2B1810; background: var(--ivory-c); }
+.rh-offer u { color: var(--peacock); }
+.fmenu-top .r-logo { color: var(--ivory-c); }
+.fm-bloom { background: var(--maroon); }
+
+/* hero */
+.bhero { background: var(--sandal); overflow: hidden; }
+.bhero-in { max-width: 1200px; margin: 0 auto; padding: 56px var(--pad) 0; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.w .bhero h1 { margin: 0; font-size: clamp(36px, 5.2vw, 64px); line-height: 1.125; max-width: 11em; }
+.bhero-copy { padding-bottom: 56px; }
+.bhero-copy p { margin: 20px 0 32px; font-size: 18px; line-height: 30px; max-width: 30em; }
+.bhero-act { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.bhero-arch { width: min(100%, 340px); justify-self: center; }
+@media (max-width: 700px) {
+  .bhero-in { grid-template-columns: 1fr 42%; gap: 8px; padding: 24px 16px 0; align-items: end; }
+  .w .bhero h1 { font-size: 30px; line-height: 38px; }
+  .bhero-copy { padding-bottom: 24px; }
+  .bhero-copy p { font-size: 16px; line-height: 26px; margin: 12px 0 20px; }
+  .bhero-act { gap: 12px; flex-direction: column; align-items: flex-start; }
+}
+
+/* pictures of deities and poshak: ivory to soft gold paper, nothing cropped */
+.pc-media, .pdp-main, .pdp-thumbs button, .deity-arch, .md-arch, .uc-img, .mf-img, .pdp-sticky-img, .fm-img, .lg-art { background: var(--ground); }
+.deity-halo, .deity-jh, .chakra { display: none; }
+.deity-frame .deity-arch, .md-arch { border-radius: 0; border: 0; -webkit-mask: url(/brand/arch.svg) center / 100% 100% no-repeat; mask: url(/brand/arch.svg) center / 100% 100% no-repeat; }
+.deity-frame, .deity-frame .deity-arch, .md-arch { aspect-ratio: 80 / 125; }
+.pc-badge, .pc-badge.is-fest, .pc-badge.mto { background: var(--ivory-c); color: var(--maroon); border: 1px solid var(--gold);  }
+.pc-name { color: var(--ink); font-weight: 500; }
+.pc-price { font-weight: 600; }
+
+/* product page */
+.pdp-info h1 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.24; }
+.pdp-price b { font-family: var(--sans); font-weight: 600; font-size: 28px; line-height: 36px; }
+.pdp-price span { font-size: 14px; }
+.sizes button { min-width: 52px; min-height: 48px;  border: 1px solid var(--line-2); background: var(--ivory-c); color: var(--ink); }
+.sizes button.on { background: var(--maroon); border-color: var(--maroon); color: var(--ivory-c); }
+.pdp-dots button.on { background: var(--maroon); }
+
+/* bands that were gradients */
+.w-note, .ribbon, .promise, .col-editorial, .remind { background: var(--maroon); color: var(--ivory-c); }
+.w :is(.promise, .col-editorial, .remind) :is(h2, h3, p, .eyebrow) { color: var(--ivory-c); }
+.st-result { background: var(--ivory-c); }
+
+/* footer */
+.w-foot { background: var(--maroon); color: var(--ivory-c); }
+.w-foot :is(a, span, p, h4, b) { color: var(--ivory-c); }
+.w-foot svg { color: var(--gold); }
+.w-foot .w-foot-brand .r-logo { color: var(--ivory-c); }
+.w-foot-promise, .w-foot-main, .w-foot-base { border-color: var(--maroon-2); }
+
+/* ---------- second pass ---------- */
+.w h1, .w h2 { line-height: 1.28 !important; }
+.w .bhero h1 { line-height: 1.16 !important; }
+.w :is(.pc-media, .pdp-main, .pdp-thumbs button, .uc-img, .mf-img, .pdp-sticky-img, .fp-img, .os-img, .os-hero-img, .col-hero-img, .st-img, .pdp-ugc-img) { background: var(--ground); }
+.w .pdp-main { border: 0; }
+.uc-img img, .fp-img img, .mf-img img { object-fit: contain; }
+.w .deity-frame .deity-arch, .w .md-arch { background: var(--ground); border-radius: 0; -webkit-mask: url(/brand/arch.svg) center / 100% 100% no-repeat; mask: url(/brand/arch.svg) center / 100% 100% no-repeat; }
+.w .deity-frame .deity-arch img, .w .md-arch img { object-fit: contain !important; object-position: 50% 100%; padding: 26% 6% 6%; }
+.w .link-arrow { border: 0; padding: 8px 0; color: var(--peacock); }
+.bi-link { color: var(--peacock); }
+.wb-cta, .wb-cta:hover { background: var(--ivory-c); color: var(--maroon); }
+.wb-eye { color: var(--ivory-c); }
+.sec.pe:nth-of-type(odd) { background: var(--sandal); }
+.fp-item { border: 1px solid var(--line); border-top: 4px solid var(--fc); }
+.fp-item::before { content: none; }
+.fp-img { margin: 0; }
+:is(.opt-fit.ok, .pdp-pin .ok, .rv-ver, .fp-by .ok, .w-bag-fit.ok, .w-bag-promise, .pc-fit) svg { color: var(--ok); }
+.pdp-sticky-in { background: var(--ivory-c); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--line-2); }
+
+:is(.acw-tile-ico, .acw-nav a.on, .acw-side a.on) { background: var(--sandal) !important; }
+.rh .r-logo, .w-foot .r-logo { color: var(--ivory-c); }
+.sec.pe { padding-block: 72px; margin-block: 0; }
+.sec.pe:nth-of-type(odd) { box-shadow: 0 0 0 100vmax var(--sandal); clip-path: inset(0 -100vmax); }
+@media (max-width: 700px) { .sec.pe { padding-block: 40px; } }
+.or-stage, .acw .ow-stage { color: var(--ink); }
+.lg-card > .r-logo { margin-bottom: 24px; }
+.mega-feature { background: var(--ground); }
+.mega-feature::after { content: none; }
+.mega-feature > span { left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--maroon); color: var(--ivory-c); }
+.mega-feature img { object-fit: contain; padding-bottom: 56px; }
+
+/* ---------- eight Thakurji (client sheet) ---------- */
+.w .mega-deity { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px 20px; align-items: end; }
+.w .mega-deity .md-item { min-width: 0; }
+.w .mega-deity .md-arch { width: 100%; max-width: 132px; margin: 0 auto; }
+.w .mega-deity .md-item b { white-space: nowrap; }
+.w .mega-deity .md-help { grid-column: 1 / -1; display: flex; align-items: center; justify-self: center; padding: 12px 20px; margin-top: 8px; }
+.w .mega-deity .md-help b { display: inline; margin: 0 6px 0 0; }
+@media (min-width: 961px) { .w .deity-row { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .w .mega-deity { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.w .mega-feature { align-self: stretch; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; background: var(--sandal); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.w .mega-feature img { padding: 16px 16px 84px; }
+.w .mega-feature > span { position: relative; width: 100%; border-radius: 0; padding: 14px 18px; font-size: 17px; }
+.mega-cols .mega-list2 { columns: 2; column-gap: 24px; }
+.mega-cols .mega-list2 h4 { column-span: all; }
+
+/* ---------- hover: every button's rising fill is paired with a readable text colour ---------- */
+.w .btn.btn-kumkum, .w .btn.btn-dark { --btn-fill: #5F1423; }
+.w .btn.btn-kumkum:hover, .w .btn.btn-dark:hover { color: var(--ivory-c); }
+.w .btn.btn-kumkum.buy { --btn-fill: #E08C28; background: var(--saffron); color: var(--brown); }
+.w .btn.btn-kumkum.buy:hover, .w .btn.btn-kumkum.buy:focus-visible { color: var(--brown); background: var(--saffron); }
+.w .btn.btn-line { --btn-fill: var(--maroon); background: transparent; }
+.w .btn.btn-line:hover, .w .btn.btn-line:focus-visible { color: var(--ivory-c); border-color: var(--maroon); background: transparent; }
+.w .btn.btn-light { --btn-fill: var(--sandal); }
+.w .btn.btn-light:hover { color: var(--maroon); }
+.w .btn.btn-ghost-light { --btn-fill: var(--ivory-c); }
+.w .btn.btn-ghost-light:hover { color: var(--maroon); }
+.w .ha-btn { --btn-fill: var(--maroon); }
+.w .ha-btn:hover { color: var(--ivory-c); }
+.w .btn:disabled::before, .w .btn[aria-disabled="true"]::before { display: none; }
+/* free delivery reached: say so, and turn the meter tulsi */
+.w-bag-meter.done i { background: var(--tulsi); }
+.w-bag-ship p b { color: var(--maroon); }
+/* text links: no rising fill; hover darkens the ink and tightens the underline */
+.w .link-arrow::before { display: none !important; }
+.w .link-arrow:hover, .w .link-arrow:focus-visible { color: #143F52 !important; text-decoration-thickness: 2px; }
+.w .col-editorial .link-arrow { padding: 8px 16px; text-decoration: none; }
+.w .col-editorial .link-arrow:hover, .w .col-editorial:hover .link-arrow { color: #7A1C2E !important; background: #D8B866 !important; }
+/* empty bag: a way forward, not a dead end */
+.w-bag-empty { padding: 40px 8px 24px; gap: 12px; color: var(--ink-2); }
+.w-bag-empty-ico { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--sandal); color: var(--maroon); }
+.w-bag-empty h3 { font-family: var(--serif, inherit); font-size: 24px; font-weight: 400; color: var(--maroon); margin: 4px 0 0; }
+.w-bag-empty p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; max-width: 300px; }
+.w-bag-empty-dei { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; width: 100%; margin: 4px 0 12px; }
+.w-bag-empty-dei a { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.w-bag-empty-dei a:hover { color: var(--maroon); }
+.w-bag-empty-dei span { position: relative; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--sandal); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s var(--ease); }
+.w-bag-empty-dei a:hover span { box-shadow: inset 0 0 0 2px var(--maroon); }
+.w-bag-empty-dei img { object-fit: contain; padding: 6px; }
+.w-bag-empty .btn { min-width: 0; }
+.w-search-none .w-search-pop { margin-top: 14px; }
+.w-search-pop button:hover { background: var(--maroon); color: var(--ivory-c); border-color: var(--maroon); }
+.w :is(.ha-photo, .js-img, .yugal-img, .sx-stage, .col-hero-img, .os-hero-img, .os-img, .mega-feature, .ha-media) img[src*="%2Fimg%2Flg%2F"] { object-fit: contain !important; }
+.w .cat img:is([src*="/img/lg/"], [src*="%2Fimg%2Flg%2F"]) { top: 18px !important; height: calc(100% - 150px) !important; }
+.w .cat-big img:is([src*="/img/lg/"], [src*="%2Fimg%2Flg%2F"]) { height: calc(100% - 210px) !important; }
+
+/* ---------- banner slider (desktop and tablet); phones keep the brand hero ---------- */
+.bslide { position: relative; max-width: 1440px; margin: 0 auto; padding: 24px 24px 0; }
+.bslide-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--r-lg); aspect-ratio: 1920 / 720; background: var(--sandal); }
+.bslide-track::-webkit-scrollbar { display: none; }
+.bslide-item { position: relative; flex: 0 0 100%; scroll-snap-align: start; }
+.bslide-item img { object-fit: cover; object-position: center; }
+.bslide-item:focus-visible { outline: 3px solid var(--saffron); outline-offset: -3px; }
+.bslide-arrow { position: absolute; top: calc(50% + 12px); transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(251, 245, 234, .92); color: var(--maroon); border: 1px solid var(--line); opacity: 0; transition: opacity .25s var(--ease), background-color .2s var(--ease); }
+.bslide-arrow.prev { left: 40px; } .bslide-arrow.next { right: 40px; }
+.bslide:hover .bslide-arrow, .bslide-arrow:focus-visible { opacity: 1; }
+.bslide-arrow:hover { background: var(--maroon); color: var(--ivory-c); }
+.bslide-dots { display: flex; justify-content: center; gap: 8px; padding: 14px 0 0; }
+.bslide-dots button { position: relative; width: 8px; height: 8px; border-radius: 999px; background: var(--line-2, #D9C9A8); overflow: hidden; transition: width .3s var(--ease), background-color .3s var(--ease); }
+.bslide-dots button.on { width: 36px; background: rgba(122, 28, 46, .25); }
+.bslide-dots button i { position: absolute; inset: 0; background: var(--maroon); transform-origin: left; animation: bslideFill 6s linear forwards; }
+@keyframes bslideFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (min-width: 761px) { .bslide + .bhero { display: none; } }
+@media (max-width: 760px) { .bslide { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bslide-dots button i { animation: none; transform: none; } .bslide-track { scroll-behavior: auto; } }
+/* the real photos are framed tight: give the murti air inside cards and thumbs */
+.w :is(.pc-media, .pdp-thumbs button, .uc-img, .mf-img, .pdp-sticky-img, .w-search-img, .w-bag-item) img[src*="%2Fimg%2Flg%2F"] { padding: 6% 5% 3%; }
+/* hover swap: the photos are blended onto the ground, so the first must fade out or the two show through each other */
+.pc:hover .pc-media:has(.pc-alt) .pc-img:not(.pc-alt), .pc:focus-within .pc-media:has(.pc-alt) .pc-img:not(.pc-alt) { opacity: 0; }
+.pc:focus-within .pc-alt { opacity: 1; }
+/* Thakurji row: name, Hindi and count read as one tight label */
+.w .deity { gap: 0; }
+.w .deity b { margin-top: 16px; line-height: 1.3; }
+.w .deity .deva { line-height: 1.4; margin-top: 2px; }
+.w .deity .deity-n { margin-top: 8px; line-height: 1.3; }
+
+/* ---- spacing audit 2026-12-23 ---- */
+/* a section that runs into a coloured band needs its own bottom space, or its last line sits on the band */
+.w .sec:has(+ .sec.pe:nth-of-type(odd)), .w .sec:has(+ :is(.wb, .karigar, .remind)) { padding-bottom: clamp(56px, 7vw, 96px); }
+.w .sec:has(+ .wb) { padding-bottom: clamp(24px, 3vw, 48px); }
+/* arches: the ground started on the page colour, so the dome vanished and only a box showed */
+.w .deity-frame .deity-arch { background: linear-gradient(180deg, #F3E9D6 0%, #EEE0C4 55%, #E6D3A8 100%); }
+.w .deity-frame .deity-arch img { padding: 30% 8% 7%; }
+/* brand intro to "Whom do you dress?" was 184px against ~110 everywhere else */
+.w .bi { padding-bottom: clamp(16px, 2vw, 24px); }

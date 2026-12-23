@@ -23,7 +23,7 @@ export default function Account() {
 
   const initials = (s.user?.name ?? "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "R";
   const help: { k: Panel; icon: string; en: string; hi: string }[] = [
-    { k: "faq", icon: "more", en: "Questions, answered", hi: "सवाल-जवाब" },
+    { k: "faq", icon: "chat", en: "Questions, answered", hi: "सवाल-जवाब" },
     { k: "shipping", icon: "truck", en: "Shipping and delivery", hi: "शिपिंग और डिलीवरी" },
     { k: "returns", icon: "refresh", en: "Exchanges: the Fit Promise", hi: "बदलाव: फ़िट प्रॉमिस" },
     { k: "contact", icon: "hand", en: "Talk to a sevak", hi: "सेवक से बात करें" },

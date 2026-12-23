@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useStore } from "@/components/Store";
 import { Icon } from "@/components/DuoIcon";
-import { PRODUCTS, bySlug, sizeLabel } from "@/lib/catalog";
+import { PRODUCTS, bySlug, priceFor, sizeLabel } from "@/lib/catalog";
 import { CURRENCIES, convert, money } from "@/lib/money";
 import { MCard, Qty, fitsThakurji, useT, NavBar } from "../_components/ui";
 
@@ -57,7 +57,7 @@ export default function Bag() {
                 {warn ? <em className="warn"><Icon name="ruler" size={12} /> {t(`${s.active!.name} needs ${fit ? sizeLabel(p.fit, fit) : "a custom size"}`, "नाप जाँचें")}</em> : fit && c.size === fit ? <em className="ok"><Icon name="check" size={12} stroke={2.4} /> {t(`Fits ${s.active!.name}`, "सही नाप")}</em> : null}
                 <div className="m-bag-row">
                   <Qty value={c.qty} onChange={(v) => (v < 1 ? s.remove(c.key) : s.setQty(c.key, v))} />
-                  <b>{money(p.price * c.qty, cur)}</b>
+                  <b>{money(priceFor(p, c.size) * c.qty, cur)}</b>
                 </div>
               </div>
             </li>
@@ -79,7 +79,7 @@ export default function Bag() {
 
       <div className="m-buybar bg-bar">
         <div className="m-buybar-price"><b>{money(s.subtotal, cur)}</b><span>{t("+ delivery at checkout", "+ डिलीवरी")}</span></div>
-        <Link href={s.user ? "/app/checkout" : "/app/login?next=/app/checkout"} className="m-btn primary grow">{s.user ? t("Continue", "आगे बढ़ें") : t("Sign in to check out", "साइन इन करके आगे बढ़ें")} <Icon name="arrowRight" size={18} /></Link>
+        <Link href={s.user ? "/app/checkout" : "/app/login?next=/app/checkout"} className="m-btn primary buy grow">{s.user ? t("Continue", "आगे बढ़ें") : t("Sign in to check out", "साइन इन करके आगे बढ़ें")} <Icon name="arrowRight" size={18} /></Link>
       </div>
     </div>
   );

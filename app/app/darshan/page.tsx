@@ -55,7 +55,7 @@ export default function Darshan() {
               </div>
               <div className="m-dz-side">
                 <button className={on ? "on" : ""} onClick={(e) => { if (!on) burstFrom(e.currentTarget, { host: device(), count: 12, power: 6, kinds: ["heart", "heart", "rose"] }); like(p.id); }} aria-label="Like" aria-pressed={on}><Icon name="heart" size={28} fill={on ? "currentColor" : "none"} /><span>{(p.likes + (on ? 1 : 0)).toLocaleString("en-IN")}</span></button>
-                <button onClick={() => { s.toggleWish(p.products[0]); s.notify(s.wishlist.includes(p.products[0]) ? t("Removed from saved", "हटाया") : t("Look saved to Thakurji", "सहेजा गया")); }} aria-label="Save look"><Icon name="lotus" size={28} /><span>{t("Save", "सहेजें")}</span></button>
+                <button onClick={() => { s.toggleWish(p.products[0]); s.notify(s.wishlist.includes(p.products[0]) ? t("Removed from saved", "हटाया") : t("Shringar saved", "सहेजा गया")); }} aria-label="Save look"><Icon name="lotus" size={28} /><span>{t("Save", "सहेजें")}</span></button>
                 <button onClick={async () => { try { await navigator.clipboard.writeText(location.origin + "/app/darshan#" + p.id); s.notify(t("Link copied", "लिंक कॉपी हुआ")); } catch { /* blocked */ } }} aria-label="Share"><Icon name="share" size={26} /><span>{t("Share", "शेयर")}</span></button>
               </div>
               <div className="m-dz-copy">
@@ -63,7 +63,7 @@ export default function Darshan() {
                 <p>{p.caption}</p>
                 <button className="m-dz-shop" onClick={() => setShop(p)}>
                   {first && <span className="m-dz-thumb"><Image src={first.images[0]} alt="" fill sizes="40px" /></span>}
-                  <span><b>{t("Shop this look", "यह श्रृंगार खरीदें")}</b>{p.products.length} {t(p.products.length === 1 ? "piece" : "pieces", "चीज़ें")}{first ? ` · ${t("from", "से")} ${money(Math.min(...p.products.map((x) => bySlug(x)?.price ?? 0)), s.currency)}` : ""}</span>
+                  <span><b>{t("Shop this shringar", "यह श्रृंगार खरीदें")}</b>{p.products.length} {t(p.products.length === 1 ? "piece" : "pieces", "चीज़ें")}{first ? ` · ${t("from", "से")} ${money(Math.min(...p.products.map((x) => bySlug(x)?.price ?? 0)), s.currency)}` : ""}</span>
                   <Icon name="chevronRight" size={18} />
                 </button>
               </div>
@@ -78,7 +78,7 @@ export default function Darshan() {
         </div>
       </div>
 
-      <Sheet open={!!shop} onClose={() => setShop(null)} title={t("In this look", "इस श्रृंगार में")} dark>
+      <Sheet open={!!shop} onClose={() => setShop(null)} title={t("In this shringar", "इस श्रृंगार में")} dark>
         {shop && (
           <div className="m-list">
             {shop.products.map((slug) => {

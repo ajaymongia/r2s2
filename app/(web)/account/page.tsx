@@ -16,7 +16,7 @@ export default function AccountOverview() {
   ];
   return (
     <>
-      <header className="acw-head"><h1>Radhe Radhe, {s.user.name.split(" ")[0]}</h1><p>Your orders, addresses and payment methods in one place.</p></header>
+      <header className="acw-head"><h1>My account</h1><p>{s.user.name}, here are your orders, addresses and payment methods.</p></header>
       <div className="acw-tiles">
         {tiles.map((x) => <Link key={x.t} href={x.href} className="acw-tile"><span className="acw-tile-ico"><Icon name={x.icon} size={22} /></span><b>{x.t}</b><em>{x.d}</em></Link>)}
       </div>

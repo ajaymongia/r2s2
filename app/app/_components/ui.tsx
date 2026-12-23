@@ -27,10 +27,8 @@ export const formOf = (d: DeityId): Thakurji["fit"] => {
   return f === "standing" || f === "devi" ? f : "seated";
 };
 
-/* ---------- compact nav bar: glass that fades in as the large title scrolls under it ---------- */
-export function NavBar({ title }: { title: string }) {
-  return <div className="m-navbar" aria-hidden><span className="m-navbar-t">{title}</span></div>;
-}
+/* The page header is a solid maroon bar (brand book page 57), so no second bar is needed on scroll. */
+export function NavBar(_: { title: string }) { return null; }
 
 /* ---------- bottom sheet ---------- */
 export function Sheet({ open, onClose, title, children, tall, dark }: {
@@ -106,7 +104,7 @@ export function HeightDial({ fit, value, onChange, dark }: { fit: Thakurji["fit"
       <div className="m-dial-row">
         <button onClick={() => set(value - 0.25)} aria-label="Shorter" className="m-dial-btn"><Icon name="minus" size={20} /></button>
         <div className="m-dial-val" aria-live="polite">
-          <b>{value.toFixed(value % 1 ? 2 : 1).replace(/0$/, "")}<i>″</i></b>
+          <b>{String(Number(value.toFixed(2)))}<i>″</i></b>
           <span>{(value * 2.54).toFixed(1)} cm · base to head</span>
         </div>
         <button onClick={() => set(value + 0.25)} aria-label="Taller" className="m-dial-btn"><Icon name="plus" size={20} /></button>
@@ -123,7 +121,7 @@ export function HeightDial({ fit, value, onChange, dark }: { fit: Thakurji["fit"
 export function ThakurjiForm({ onDone, dark, initial }: { onDone: (t: Thakurji) => void; dark?: boolean; initial?: Thakurji }) {
   const s = useStore();
   const t = useT();
-  const [deity, setDeity] = useState<DeityId>(initial?.deity ?? "laddu-gopal");
+  const [deity, setDeity] = useState<DeityId>(initial?.deity ?? "thakur-ji");
   const [name, setName] = useState(initial?.name ?? "");
   const [h, setH] = useState(initial?.heightIn ?? 4);
   const fit = formOf(deity);

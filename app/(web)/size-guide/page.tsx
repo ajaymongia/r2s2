@@ -15,7 +15,7 @@ export default function SizeGuide() {
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Measure your Thakurji</span></nav>
           <p className="eyebrow">Size guide · साइज़ गाइड</p>
           <h1>Measure once. Every poshak fits after that.</h1>
-          <p className="lede">Shops sell Laddu Gopal poshak as “No. 0” to “No. 14”, but their numbers disagree: one popular seller’s No. 4 fits a 3.4″ idol, another’s fits 3.5–3.8″. So R2S2 sizes everything by your Thakurji’s height in inches, and keeps the market number only as a cross-reference.</p>
+          <p className="lede">Shops sell Laddu Gopal ji poshak as “No. 0” to “No. 14”, but their numbers disagree: one popular seller’s No. 4 fits a 3.4″ idol, another’s fits 3.5–3.8″. So R2S2 sizes everything by your Thakurji’s height in inches, and keeps the market number only as a cross-reference.</p>
         </div>
         <ol className="sg-steps">
           <li><span>1</span><b>Measure base to head</b>From where the idol sits on its base to the top of the head.</li>
@@ -26,7 +26,7 @@ export default function SizeGuide() {
 
       <section className="sg-tool">
         <div className="sg-tool-img">
-          <Image src="/img/p/rajkumar-zardozi-poshak.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 35vw" />
+          <Image src="/img/lg/shwetambara-thakur-ji-front.webp" alt="" fill sizes="(max-width: 900px) 100vw, 35vw" />
           <span className="sg-tool-cap">Not sure? Send a photo with a ruler on WhatsApp and a stylist confirms the size in about 15 minutes.</span>
         </div>
         <div className="sg-tool-body">
