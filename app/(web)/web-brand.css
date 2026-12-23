@@ -172,26 +172,6 @@
 .w .cat img:is([src*="/img/lg/"], [src*="%2Fimg%2Flg%2F"]) { top: 18px !important; height: calc(100% - 150px) !important; }
 .w .cat-big img:is([src*="/img/lg/"], [src*="%2Fimg%2Flg%2F"]) { height: calc(100% - 210px) !important; }
 
-/* ---------- banner slider (desktop and tablet); phones keep the brand hero ---------- */
-.bslide { position: relative; max-width: 1440px; margin: 0 auto; padding: 24px 24px 0; }
-.bslide-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--r-lg); aspect-ratio: 1920 / 720; background: var(--sandal); }
-.bslide-track::-webkit-scrollbar { display: none; }
-.bslide-item { position: relative; flex: 0 0 100%; scroll-snap-align: start; }
-.bslide-item img { object-fit: cover; object-position: center; }
-.bslide-item:focus-visible { outline: 3px solid var(--saffron); outline-offset: -3px; }
-.bslide-arrow { position: absolute; top: calc(50% + 12px); transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(251, 245, 234, .92); color: var(--maroon); border: 1px solid var(--line); opacity: 0; transition: opacity .25s var(--ease), background-color .2s var(--ease); }
-.bslide-arrow.prev { left: 40px; } .bslide-arrow.next { right: 40px; }
-.bslide:hover .bslide-arrow, .bslide-arrow:focus-visible { opacity: 1; }
-.bslide-arrow:hover { background: var(--maroon); color: var(--ivory-c); }
-.bslide-dots { display: flex; justify-content: center; gap: 8px; padding: 14px 0 0; }
-.bslide-dots button { position: relative; width: 8px; height: 8px; border-radius: 999px; background: var(--line-2, #D9C9A8); overflow: hidden; transition: width .3s var(--ease), background-color .3s var(--ease); }
-.bslide-dots button.on { width: 36px; background: rgba(122, 28, 46, .25); }
-.bslide-dots button i { position: absolute; inset: 0; background: var(--maroon); transform-origin: left; animation: bslideFill 6s linear forwards; }
-@keyframes bslideFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (min-width: 761px) { .bslide + .bhero { display: none; } }
-@media (max-width: 760px) { .bslide { display: none; } }
-@media (prefers-reduced-motion: reduce) { .bslide-dots button i { animation: none; transform: none; } .bslide-track { scroll-behavior: auto; } }
 /* the real photos are framed tight: give the murti air inside cards and thumbs */
 .w :is(.pc-media, .pdp-thumbs button, .uc-img, .mf-img, .pdp-sticky-img, .w-search-img, .w-bag-item) img[src*="%2Fimg%2Flg%2F"] { padding: 6% 5% 3%; }
 /* hover swap: the photos are blended onto the ground, so the first must fade out or the two show through each other */

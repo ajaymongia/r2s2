@@ -4,7 +4,8 @@ import { burstFrom } from "@/components/motion/petals";
 import { LogoH, Mark } from "@/components/Logo";
 import { Beads } from "@/components/Ornament";
 import { money } from "@/lib/money";
-import { AppBanners } from "./_components/AppBanners";
+import { BannerSlider } from "@/components/BannerSlider";
+import { mobileSlides } from "@/lib/banners";
 import { AddressPicker, addrShort } from "./_components/Address";
 import { PromoRail, type Promo } from "./_components/PromoRail";
 import Image from "next/image";
@@ -124,7 +125,7 @@ export default function Aaj() {
         <Icon name="chevronDown" size={18} />
       </button>
 
-      <AppBanners />
+      <BannerSlider slides={mobileSlides(true)} className="bslide-app" sizes="(max-width: 480px) 100vw, 480px" />
 
       {/* ---------- shop by deity, with the brand icons ---------- */}
       <nav className="dg" aria-label={t("Shop by deity", "ठाकुर जी के अनुसार")}>

@@ -167,3 +167,28 @@ h1.deva, h2.deva, h1 .deva, h2 .deva { font-family: var(--deva-h); }
 img:is([src*="/img/lg/"], [src*="%2Fimg%2Flg%2F"]) { mix-blend-mode: multiply; object-fit: contain !important; }
 /* product renders (public/img/p) are on pure white too: let the white take the ground behind them */
 img:is([src*="/img/p/"], [src*="%2Fimg%2Fp%2F"]) { mix-blend-mode: multiply; }
+/* ---------- banner slider (website and app); banners come from the client's Figma ---------- */
+.bslide { position: relative; max-width: 1440px; margin: 0 auto; padding: 24px 24px 0; }
+.bslide-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--r-lg); aspect-ratio: 1920 / 720; background: var(--sandal); }
+.bslide-track::-webkit-scrollbar { display: none; }
+.bslide-item { position: relative; flex: 0 0 100%; scroll-snap-align: start; }
+.bslide-item img { object-fit: cover; object-position: center; }
+.bslide-item:focus-visible { outline: 3px solid var(--saffron); outline-offset: -3px; }
+.bslide-arrow { position: absolute; top: calc(50% + 12px); transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(251, 245, 234, .92); color: var(--maroon); border: 1px solid var(--line); opacity: 0; transition: opacity .25s var(--ease), background-color .2s var(--ease); }
+.bslide-arrow.prev { left: 40px; } .bslide-arrow.next { right: 40px; }
+.bslide:hover .bslide-arrow, .bslide-arrow:focus-visible { opacity: 1; }
+.bslide-arrow:hover { background: var(--maroon); color: var(--ivory-c); }
+.bslide-dots { display: flex; justify-content: center; gap: 8px; padding: 14px 0 0; }
+.bslide-dots button { position: relative; width: 8px; height: 8px; border-radius: 999px; background: var(--line-2, #D9C9A8); overflow: hidden; border: 0; padding: 0; cursor: pointer; transition: width .3s var(--ease), background-color .3s var(--ease); }
+.bslide-dots button.on { width: 36px; background: rgba(122, 28, 46, .25); }
+.bslide-dots button i { position: absolute; inset: 0; background: var(--maroon); transform-origin: left; animation: bslideFill 6s linear forwards; }
+@keyframes bslideFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* phone banners are tall (4:5); swipe to move, so no arrows */
+.bslide-m .bslide-track, .bslide-app .bslide-track { aspect-ratio: 4 / 5; }
+.bslide-m .bslide-arrow, .bslide-app .bslide-arrow { display: none; }
+.bslide-m, .bslide-app { padding: 16px 16px 0; }
+.bslide-app { padding-bottom: 8px; }
+@media (max-width: 760px) { .bslide-d { display: none; } }
+@media (min-width: 761px) { .bslide-m { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bslide-dots button i { animation: none; transform: none; } .bslide-track { scroll-behavior: auto; } }

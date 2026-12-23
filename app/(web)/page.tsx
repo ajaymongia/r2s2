@@ -6,8 +6,8 @@ import { CountUp } from "@/components/motion/Motion";
 import { DEITIES, PRODUCTS, bySlug, type Product } from "@/lib/catalog";
 import { REVIEWS } from "@/lib/community";
 import { festivalInfo, fmtDate, upcoming } from "@/lib/festivals";
-import { BrandHero } from "./_components/BrandHero";
-import { BannerSlider } from "./_components/BannerSlider";
+import { BannerSlider } from "@/components/BannerSlider";
+import { DESKTOP_SLIDES, mobileSlides } from "@/lib/banners";
 import { OptIn } from "./_components/OptIn";
 import { HomeEdit, PoshakEdit, ShringarExplorer, WinterBand } from "./_components/Live";
 import { RecentlyViewed } from "./_components/Shop";
@@ -24,8 +24,8 @@ export default function Home() {
 
   return (
     <>
-      <BannerSlider />
-      <BrandHero />
+      <BannerSlider slides={DESKTOP_SLIDES} className="bslide-d" sizes="(max-width: 1440px) 100vw, 1440px" />
+      <BannerSlider slides={mobileSlides(false)} className="bslide-m" sizes="100vw" />
 
       <section className="bi" id="intro" data-reveal>
         <h2>Poshak for your Thakurji</h2>
