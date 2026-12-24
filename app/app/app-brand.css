@@ -155,3 +155,24 @@
 .m-deity-pick button span { font-size: 13px; white-space: nowrap; }
 .m-cat img:is([src*="/img/lg/"], [src*="%2Fimg%2Flg%2F"]) { left: 40% !important; width: 60% !important; top: 6px !important; height: calc(100% - 12px) !important; }
 :is(.m-card-img, .m-bag-img, .hm-tile-img, .sp-line-img, .sp-edit-img) img[src*="%2Fimg%2Flg%2F"] { padding: 6% 5% 3%; }
+
+/* ============ Android app (the APK): behave like a native Android app, not a web page ============ */
+html.is-android, html.is-android body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+html.is-android body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.is-android :is(input, textarea, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; }
+html.is-android img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+html.is-android .m-screen { scrollbar-width: none; }
+html.is-android .m-screen::-webkit-scrollbar { display: none; }
+/* Material ripple */
+.rp { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .14; transform: scale(0); animation: rpIn .45s cubic-bezier(.2, 0, 0, 1) forwards; z-index: 0; }
+.rp.out { opacity: 0; transition: opacity .3s; }
+@keyframes rpIn { to { transform: scale(1); } }
+/* Material 3 bottom navigation: the active icon sits in a tinted pill; no iOS lens line on top */
+html.is-android .m-tabs-ind, html.is-android .m-tabs a::before { display: none; }
+html.is-android .m-tabs a .m-tab-ico { position: relative; display: grid; place-items: center; width: 56px; height: 30px; border-radius: 999px; transition: background-color .25s cubic-bezier(.2, 0, 0, 1); }
+html.is-android .m-tabs a.on .m-tab-ico { background: rgba(122, 28, 46, .12); }
+html.is-android .m-tabs a { overflow: visible !important; }
+html.is-android .m-tabs a .rp { display: none; }
+@media (prefers-reduced-motion: reduce) { .rp { animation: none; display: none; } }
+/* the badge sits on the icon's top-right corner, inside the pill */
+html.is-android .m-tabs .m-tab-ico i { top: -4px; right: auto; left: calc(50% + 4px); }

@@ -23,6 +23,36 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const { ready, onboarded, count, lang, toast } = useStore();
   const [time, setTime] = useState("9:41");
   const [splash, setSplash] = useState(true);
+  /* Inside the Android app (the APK adds "R2S2App" to the user agent) the screens follow Android:
+     the system back gesture instead of an edge swipe, Material transitions, ripples and the native splash. */
+  const [android, setAndroid] = useState(false);
+  useEffect(() => {
+    const a = /R2S2App/.test(navigator.userAgent);
+    setAndroid(a);
+    document.documentElement.classList.toggle("is-android", a);
+    if (a) setSplash(false); // the native splash already showed the logo
+  }, []);
+  /* Material ripple: a soft circle grows from the touch point on anything tappable */
+  useEffect(() => {
+    if (!android) return;
+    const down = (e: PointerEvent) => {
+      const t = (e.target as HTMLElement | null)?.closest<HTMLElement>("a, button, [role=button], [role=tab], label");
+      if (!t || t.closest(".bslide-track, input, textarea, select") || (t as HTMLButtonElement).disabled) return;
+      const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+      const cs = getComputedStyle(t);
+      if (cs.position === "static") t.style.position = "relative";
+      if (cs.overflow === "visible") t.style.overflow = "hidden";
+      const dot = document.createElement("span");
+      dot.className = "rp";
+      dot.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+      t.appendChild(dot);
+      const end = () => { dot.classList.add("out"); setTimeout(() => dot.remove(), 300); };
+      window.addEventListener("pointerup", end, { once: true });
+      window.addEventListener("pointercancel", end, { once: true });
+    };
+    document.addEventListener("pointerdown", down, { passive: true });
+    return () => document.removeEventListener("pointerdown", down);
+  }, [android]);
 
   /* Tab bar: the lens answers on press, and can be dragged across the bar like iOS; let go to switch. */
   const lens = useRef<HTMLSpanElement>(null);
@@ -94,10 +124,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
     depth.current = dir === "push" ? depth.current + 1 : Math.max(0, depth.current - 1);
     const isTab = (p: string) => TABS.some((t) => t.href === p);
     const fade = dir === "none" || reducedMotion() || (dir === "push" && isTab(path) && isTab(from));
+    const droid = document.documentElement.classList.contains("is-android");
     const kf = fade ? [{ opacity: 0 }, { opacity: 1 }]
+      : droid ? (dir === "pop" ? [{ transform: "translate3d(0,-2%,0)", opacity: 0 }, { transform: "none", opacity: 1 }]
+        : [{ transform: "translate3d(0,6%,0)", opacity: 0 }, { transform: "none", opacity: 1 }])
       : dir === "pop" ? [{ transform: "translate3d(-24%,0,0)", opacity: 0.5 }, { transform: "none", opacity: 1 }]
       : [{ transform: "translate3d(36%,0,0)", opacity: 0 }, { transform: "none", opacity: 1 }];
-    el.animate(kf, { duration: fade ? 200 : 440, easing: "cubic-bezier(.2, .9, .25, 1)" });
+    el.animate(kf, { duration: fade ? 200 : droid ? 300 : 440, easing: droid ? "cubic-bezier(.2, 0, 0, 1)" : "cubic-bezier(.2, .9, .25, 1)" });
   }, [path]);
 
   /* ---- scroll progress drives the glass nav bars and the large-title hand-off (--sy, 0 to 1) ---- */
@@ -120,7 +153,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
     const standalone = window.matchMedia("(display-mode: standalone)").matches;
-    setEdge(!ios || standalone); // iOS Safari already owns this gesture in the browser
+    const droidApp = /R2S2App/.test(navigator.userAgent);
+    setEdge(!droidApp && (!ios || standalone)); // iOS Safari and Android's back gesture already own this edge
   }, []);
   const sw = useRef({ x0: 0, y0: 0, id: -1, on: false, dx: 0, hist: [] as { x: number; t: number }[], stop: () => {} });
   const hint = useRef<HTMLSpanElement>(null);
@@ -214,7 +248,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           {ready ? children : <div className="m-splash"><Mark size={96} /></div>}
         </div>
         {canBack && edge && <span className="m-edge" aria-hidden onPointerDown={edgeDown} onPointerMove={edgeMove} onPointerUp={edgeUp} onPointerCancel={edgeUp} />}
-        {canBack && <span ref={hint} className="m-back-hint" aria-hidden><Icon name="chevronLeft" size={20} stroke={2} /></span>}
+        {canBack && !android && <span ref={hint} className="m-back-hint" aria-hidden><Icon name="chevronLeft" size={20} stroke={2} /></span>}
         {!hideTabs && (
           <nav className={"m-tabs" + (dark ? " dark" : "")} aria-label="App"
             onPointerDown={tabDown} onPointerMove={tabMove} onPointerUp={tabUp} onPointerCancel={tabCancel}
