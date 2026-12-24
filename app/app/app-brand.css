@@ -176,3 +176,78 @@ html.is-android .m-tabs a .rp { display: none; }
 @media (prefers-reduced-motion: reduce) { .rp { animation: none; display: none; } }
 /* the badge sits on the icon's top-right corner, inside the pill */
 html.is-android .m-tabs .m-tab-ico i { top: -4px; right: auto; left: calc(50% + 4px); }
+
+/* ============ iOS design: Liquid Glass. Everywhere except the Android APK, which keeps Material. ============ */
+html:not(.is-android) .m-stage {
+  --glass-ivory: rgba(251, 245, 234, .56);
+  --glass-maroon: rgba(122, 28, 46, .9);
+  --glass-blur: blur(24px) saturate(190%);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(255, 255, 255, .34);
+  --glass-lift: 0 12px 32px -10px rgba(43, 24, 16, .32), 0 2px 8px rgba(43, 24, 16, .08);
+  --tabs-h: 100px;
+}
+@media (max-width: 600px) { html:not(.is-android) .m-stage { --tabs-h: calc(84px + var(--hib) * .5); } }
+
+/* Tab bar: a floating capsule of glass with a lens that slides to the active tab */
+html:not(.is-android) .m-tabs, html:not(.is-android) .m-tabs.dark {
+  left: 14px; right: 14px; bottom: calc(var(--hib) * .5 + 8px); height: 64px; padding: 0 5px; align-items: center;
+  border: 0; border-radius: 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 55%), var(--glass-ivory);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+}
+html:not(.is-android) .m-tabs a { height: 100%; justify-content: center; gap: 2px; padding: 0; font-size: 12px; font-weight: 600; color: rgba(43, 24, 16, .72); }
+html:not(.is-android) .m-tabs a.on { color: var(--maroon); }
+html:not(.is-android) .m-tabs a::before { content: none; }
+html:not(.is-android) .m-tabs .m-tabs-ind, html:not(.is-android) .m-tabs.dark .m-tabs-ind {
+  display: block; position: absolute; z-index: 0; top: 5px; bottom: auto; left: 5px; height: 54px; border-radius: 27px;
+  width: calc((100% - 10px) / 5); transform: translateX(calc(var(--ti, 0) * 100%));
+  background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .12)), rgba(122, 28, 46, .1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(122, 28, 46, .08);
+  transition: transform .5s cubic-bezier(.3, 1.25, .5, 1), opacity .25s, scale .25s cubic-bezier(.2, .9, .25, 1);
+}
+html:not(.is-android) .m-tabs .m-tabs-ind.scrub { scale: 1.14 1.12; background: rgba(255, 255, 255, .55); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(122, 28, 46, .16), 0 6px 18px -6px rgba(43, 24, 16, .3); }
+html:not(.is-android) .m-tab-ico i { top: -6px; right: -12px; }
+/* dark screens (Darshan): smoked glass */
+html:not(.is-android) .m-tabs.dark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 55%), rgba(43, 24, 16, .5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .1), 0 12px 32px -10px rgba(0, 0, 0, .5);
+}
+html:not(.is-android) .m-tabs.dark a { color: rgba(251, 245, 234, .66); }
+html:not(.is-android) .m-tabs.dark a.on { color: #FBF5EA; }
+html:not(.is-android) .m-tabs.dark .m-tabs-ind, html:not(.is-android) .m-tabs.dark .m-tabs-ind.scrub { background: rgba(251, 245, 234, .18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); }
+html:not(.is-android) .m-toast { bottom: calc(var(--tabs-h) + 8px); }
+
+/* Top bars: brand maroon as tinted glass, so content scrolls visibly beneath them */
+html:not(.is-android) :is(.m-plain-head, .m-shop-head, .pd-bar, .ck-bar, .hm-search-wrap) {
+  background: var(--glass-maroon); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-bottom: 0; box-shadow: inset 0 -.5px 0 rgba(251, 245, 234, 0); transition: box-shadow .2s;
+}
+html:not(.is-android) .is-scrolled :is(.m-plain-head, .m-shop-head, .pd-bar, .ck-bar, .hm-search-wrap) { box-shadow: inset 0 -.5px 0 rgba(201, 162, 75, .7); }
+html:not(.is-android) .hm-search-wrap::before { background: var(--maroon); }
+html:not(.is-android) .m-shop-head .m-search, html:not(.is-android) .hm-search-wrap .m-search { background: rgba(251, 245, 234, .94); box-shadow: inset 0 1px 0 #fff; }
+
+/* Buy bars: a floating glass capsule over the content */
+html:not(.is-android) .m-buybar {
+  left: 12px; right: 12px; bottom: calc(var(--hib) * .5 + 8px); padding: 10px 10px 10px 18px; border: 0; border-radius: 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, 0) 60%), rgba(251, 245, 234, .7);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+}
+html:not(.is-android) .m-buybar :is(.m-btn, .pd-btn) { border-radius: 999px; }
+html:not(.is-android) .has-bar .m-buybar { bottom: calc(var(--tabs-h) - var(--hib) * .5 + 2px); padding-bottom: 10px; }
+
+/* Round glass buttons on photos (back, share, wishlist) */
+html:not(.is-android) :is(.m-glass, .m-card-wish) {
+  background: rgba(251, 245, 234, .55); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px rgba(255, 255, 255, .3), 0 4px 12px -4px rgba(43, 24, 16, .25);
+}
+
+/* Sheets: rounded glass card with a grabber, like iOS */
+html:not(.is-android) .m-sheet-panel { border-radius: 28px 28px 0 0; }
+
+@media (prefers-reduced-transparency: reduce) {
+  html:not(.is-android) :is(.m-tabs, .m-buybar, .m-glass, .m-card-wish) { background: #FBF5EA; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html:not(.is-android) .m-tabs.dark { background: #2B1810; }
+  html:not(.is-android) :is(.m-plain-head, .m-shop-head, .pd-bar, .ck-bar, .hm-search-wrap) { background: var(--maroon); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
